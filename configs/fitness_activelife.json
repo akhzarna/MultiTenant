@@ -1,0 +1,13 @@
+{
+    "app_id": "fitness_activelife",
+    "app_name": "ActiveLife Wellness",
+    "template": "fitness",
+    "theme": {
+        "primary_color": "#0ea5e9",
+        "secondary_color": "#e0f2fe"
+    },
+    "admob_banner_id": "ca-app-pub-3940256099942544/1061622002",
+    "database_file": "D:\\6th semester\\PDC\\lab-final\\assets_input\\fitness_activelife.json",
+    "launcher_icon": "D:\\6th semester\\PDC\\lab-final\\assets_input\\fitness_activelife_logo.png",
+    "splash_screen": "D:\\6th semester\\PDC\\lab-final\\assets_input\\fitness_activelife_splash.png"
+}

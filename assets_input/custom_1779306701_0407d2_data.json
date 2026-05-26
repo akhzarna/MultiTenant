@@ -1,0 +1,32 @@
+{
+  "mode": "custom",
+  "config": {
+    "app_id": "custom_app_001456",
+    "app_name": "test",
+    "template": "todo",
+    "theme": {
+      "primary_color": "#6366f1",
+      "secondary_color": "#10b981"
+    },
+    "admob_banner_id": "ca-app-pub-3940256099942544/6300978111",
+    "database": {
+      "tasks": [
+        {
+          "title": "Setup project workspace",
+          "category": "Work",
+          "completed": false
+        },
+        {
+          "title": "Review documentation",
+          "category": "Study",
+          "completed": true
+        },
+        {
+          "title": "Buy groceries",
+          "category": "Personal",
+          "completed": false
+        }
+      ]
+    }
+  }
+}

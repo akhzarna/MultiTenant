@@ -1,0 +1,13 @@
+{
+    "app_id": "todo_master",
+    "app_name": "Master Study Planner",
+    "template": "todo",
+    "theme": {
+        "primary_color": "#06b6d4",
+        "secondary_color": "#f43f5e"
+    },
+    "admob_banner_id": "ca-app-pub-3940256099942544/1015597461",
+    "database_file": "D:\\6th semester\\PDC\\lab-final\\assets_input\\todo_master.json",
+    "launcher_icon": "D:\\6th semester\\PDC\\lab-final\\assets_input\\todo_master_logo.png",
+    "splash_screen": "D:\\6th semester\\PDC\\lab-final\\assets_input\\todo_master_splash.png"
+}

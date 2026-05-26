@@ -1,0 +1,32 @@
+{
+  "app_id": "custom_app_1",
+  "app_name": "test1",
+  "template": "todo",
+  "theme": {
+    "primary_color": "#d1d1d2",
+    "secondary_color": "#351c45"
+  },
+  "admob_banner_id": "ca-app-pub-3940256099942544/6300978111",
+  "database": {
+    "tasks": [
+      {
+        "title": "Setup project workspace",
+        "category": "Work",
+        "completed": false
+      },
+      {
+        "title": "Review documentation",
+        "category": "Study",
+        "completed": true
+      },
+      {
+        "title": "Buy groceries",
+        "category": "Personal",
+        "completed": false
+      }
+    ]
+  },
+  "database_file": "D:\\6th semester\\PDC\\lab-final\\assets_input\\custom_db_custom_app_1.json",
+  "launcher_icon": "templates/flutter_quran_base/assets/images/logo.png",
+  "splash_screen": "templates/flutter_quran_base/assets/images/splash.png"
+}

@@ -1,0 +1,11 @@
+{
+  "app_id": "quiz_brainteaser",
+  "app_name": "BrainTeaser Science Quiz",
+  "template": "quiz",
+  "theme": {
+    "primary_color": "#0369a1",
+    "secondary_color": "#e0f2fe"
+  },
+  "admob_banner_id": "ca-app-pub-3940256099942544/1040272020",
+  "database_file": "assets/quran.json"
+}

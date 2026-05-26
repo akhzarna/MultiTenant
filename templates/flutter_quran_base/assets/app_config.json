@@ -1,0 +1,11 @@
+{
+  "app_id": "quran_base",
+  "app_name": "Quran Base App",
+  "template": "quran",
+  "theme": {
+    "primary_color": "#1b4d3e",
+    "secondary_color": "#c49a45"
+  },
+  "admob_banner_id": "ca-app-pub-3940256099942544/6300978111",
+  "database_file": "assets/quran.json"
+}

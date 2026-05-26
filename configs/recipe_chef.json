@@ -1,0 +1,13 @@
+{
+    "app_id": "recipe_chef",
+    "app_name": "ChefSpecial Fine Dining",
+    "template": "recipe",
+    "theme": {
+        "primary_color": "#7c2d12",
+        "secondary_color": "#ffedd5"
+    },
+    "admob_banner_id": "ca-app-pub-3940256099942544/1007075247",
+    "database_file": "D:\\6th semester\\PDC\\lab-final\\assets_input\\recipe_chef.json",
+    "launcher_icon": "D:\\6th semester\\PDC\\lab-final\\assets_input\\recipe_chef_logo.png",
+    "splash_screen": "D:\\6th semester\\PDC\\lab-final\\assets_input\\recipe_chef_splash.png"
+}

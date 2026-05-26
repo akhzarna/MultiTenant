@@ -1,0 +1,65 @@
+{
+  "workouts": [
+    {
+      "name": "Hypertrophy Upper Body",
+      "duration": "45 mins",
+      "calories": 280,
+      "exercises": [
+        {
+          "name": "Dumbbell Bench Press",
+          "sets": 4,
+          "reps": 10
+        },
+        {
+          "name": "Lat Pulldown Wide-Grip",
+          "sets": 4,
+          "reps": 12
+        },
+        {
+          "name": "Overhead Shoulder Press",
+          "sets": 3,
+          "reps": 10
+        },
+        {
+          "name": "Seated Cable Rows",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "name": "Bicep Dumbbell Curls",
+          "sets": 3,
+          "reps": 15
+        }
+      ],
+      "image": "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=500&auto=format&fit=crop"
+    },
+    {
+      "name": "Heavy Legs Power Day",
+      "duration": "50 mins",
+      "calories": 350,
+      "exercises": [
+        {
+          "name": "Barbell Squats",
+          "sets": 5,
+          "reps": 5
+        },
+        {
+          "name": "Romanian Deadlifts",
+          "sets": 4,
+          "reps": 8
+        },
+        {
+          "name": "Leg Press Machine",
+          "sets": 3,
+          "reps": 12
+        },
+        {
+          "name": "Standing Calf Raises",
+          "sets": 4,
+          "reps": 15
+        }
+      ],
+      "image": "https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=500&auto=format&fit=crop"
+    }
+  ]
+}

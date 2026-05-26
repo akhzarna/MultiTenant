@@ -1,0 +1,13 @@
+{
+    "app_id": "todo_quick",
+    "app_name": "Quick Tasks Manager",
+    "template": "todo",
+    "theme": {
+        "primary_color": "#6366f1",
+        "secondary_color": "#10b981"
+    },
+    "admob_banner_id": "ca-app-pub-3940256099942544/1052891906",
+    "database_file": "D:\\6th semester\\PDC\\lab-final\\assets_input\\todo_quick.json",
+    "launcher_icon": "D:\\6th semester\\PDC\\lab-final\\assets_input\\todo_quick_logo.png",
+    "splash_screen": "D:\\6th semester\\PDC\\lab-final\\assets_input\\todo_quick_splash.png"
+}

@@ -1,0 +1,34 @@
+{
+  "notes": [
+    {
+      "title": "Project Planning Checklist",
+      "content": "- Create GitHub repository staging branch.\n- Set up worker subprocess threads.\n- Test Flutter compiler outputs on Android simulator environment.",
+      "category": "Work",
+      "date": "May 20"
+    },
+    {
+      "title": "Grocery Checklist",
+      "content": "1. Lactose-free milk\n2. Whole grain oats\n3. Raw organic honey\n4. Fuji apples\n5. Fresh spinach baby leaves",
+      "category": "Personal",
+      "date": "May 20"
+    },
+    {
+      "title": "Gym Workout Log",
+      "content": "- Squats: 5x5 @ 225lbs\n- Bench Press: 4x8 @ 185lbs\n- Shoulder Press: 3x10 @ 95lbs",
+      "category": "Health",
+      "date": "May 19"
+    },
+    {
+      "title": "Lecture 6 Notes: PDC",
+      "content": "Shared memory architectures require robust synchronization locks (Mutex, Semaphores) to prevent race conditions during thread executions.",
+      "category": "Study",
+      "date": "May 18"
+    },
+    {
+      "title": "Gift Ideas",
+      "content": "- Mom: Leather purse or silk scarf.\n- Dad: Bluetooth speaker or gardening tool set.",
+      "category": "Personal",
+      "date": "May 15"
+    }
+  ]
+}

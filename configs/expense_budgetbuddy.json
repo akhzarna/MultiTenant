@@ -1,0 +1,13 @@
+{
+    "app_id": "expense_budgetbuddy",
+    "app_name": "BudgetBuddy Tracker",
+    "template": "expense",
+    "theme": {
+        "primary_color": "#4f46e5",
+        "secondary_color": "#e0e7ff"
+    },
+    "admob_banner_id": "ca-app-pub-3940256099942544/1089366862",
+    "database_file": "D:\\6th semester\\PDC\\lab-final\\assets_input\\expense_budgetbuddy.json",
+    "launcher_icon": "D:\\6th semester\\PDC\\lab-final\\assets_input\\expense_budgetbuddy_logo.png",
+    "splash_screen": "D:\\6th semester\\PDC\\lab-final\\assets_input\\expense_budgetbuddy_splash.png"
+}

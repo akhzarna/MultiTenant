@@ -1,0 +1,31 @@
+{
+  "articles": [
+    {
+      "title": "PDC Scaffolding Sandbox Launches",
+      "description": "Department releases modular isolation testing suite.",
+      "content": "Parallel and Distributed Computing department launches the multi-tenant scaffolding sandbox today. The system enables automated concurrent compilation of standalone tenant configurations safely using sandbox queues.",
+      "category": "Education",
+      "author": "Prof. Alan Smith",
+      "date": "May 20",
+      "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500&auto=format&fit=crop"
+    },
+    {
+      "title": "Edge Computing Trends 2026",
+      "description": "Decentralized architecture dominates cloud setups.",
+      "content": "Modern edge computing framework integrations demonstrate a massive shift away from raw centralized cloud databases towards high-performance localized device networks, yielding sub-millisecond response times.",
+      "category": "Technology",
+      "author": "Alice Lee",
+      "date": "May 18",
+      "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=500&auto=format&fit=crop"
+    },
+    {
+      "title": "Quantum Computing Breakthrough",
+      "description": "Researchers achieve stable logical qubits.",
+      "content": "A combined team of quantum physics laboratories reports successful fault-tolerant logical qubits operation, reducing error rates by a factor of 100 and paving the way for commercial scale quantum applications.",
+      "category": "Science",
+      "author": "Dr. Ray Miller",
+      "date": "May 15",
+      "image": "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=500&auto=format&fit=crop"
+    }
+  ]
+}

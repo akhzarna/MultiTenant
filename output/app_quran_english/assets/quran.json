@@ -1,0 +1,150 @@
+{
+  "surahs": [
+    {
+      "number": 1,
+      "name": "Al-Fatihah",
+      "arabic_name": "الفاتحة",
+      "english_name": "The Opening",
+      "revelation_type": "Meccan",
+      "verses": [
+        {
+          "number": 1,
+          "arabic": "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
+          "text": "In the name of Allah, the Most Gracious, the Most Merciful."
+        },
+        {
+          "number": 2,
+          "arabic": "ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ",
+          "text": "All praise is due to Allah, the Lord of all the worlds."
+        },
+        {
+          "number": 3,
+          "arabic": "ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
+          "text": "The Most Gracious, the Most Merciful."
+        },
+        {
+          "number": 4,
+          "arabic": "مَٰلِكِ يَوۡمِ ٱلدِّينِ",
+          "text": "Master of the Day of Judgment."
+        },
+        {
+          "number": 5,
+          "arabic": "إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ",
+          "text": "You alone we worship, and You alone we ask for help."
+        },
+        {
+          "number": 6,
+          "arabic": "ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ",
+          "text": "Guide us to the straight path."
+        },
+        {
+          "number": 7,
+          "arabic": "صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ",
+          "text": "The path of those upon whom You have bestowed Your favor, not of those who have earned Your anger, nor of those who are astray."
+        }
+      ]
+    },
+    {
+      "number": 112,
+      "name": "Al-Ikhlas",
+      "arabic_name": "الإخلاص",
+      "english_name": "The Sincerity",
+      "revelation_type": "Meccan",
+      "verses": [
+        {
+          "number": 1,
+          "arabic": "قُلۡ هُوَ ٱللَّهُ أَحَدٌ",
+          "text": "Say: He is Allah, the One and Only;"
+        },
+        {
+          "number": 2,
+          "arabic": "ٱللَّهُ ٱلصَّمَدُ",
+          "text": "Allah, the Eternal, Absolute;"
+        },
+        {
+          "number": 3,
+          "arabic": "لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ",
+          "text": "He begetteth not, nor is He begotten;"
+        },
+        {
+          "number": 4,
+          "arabic": "وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ",
+          "text": "And there is none like unto Him.\""
+        }
+      ]
+    },
+    {
+      "number": 113,
+      "name": "Al-Falaq",
+      "arabic_name": "الفلق",
+      "english_name": "The Daybreak",
+      "revelation_type": "Meccan",
+      "verses": [
+        {
+          "number": 1,
+          "arabic": "قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ",
+          "text": "Say: I seek refuge with the Lord of the Dawn"
+        },
+        {
+          "number": 2,
+          "arabic": "مِن شَرِّ مَا خَلَقَ",
+          "text": "From the mischief of created things;"
+        },
+        {
+          "number": 3,
+          "arabic": "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+          "text": "From the mischief of Darkness as it overspreads;"
+        },
+        {
+          "number": 4,
+          "arabic": "وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِي ٱلۡعُقَدِ",
+          "text": "From the mischief of those who blow on knots;"
+        },
+        {
+          "number": 5,
+          "arabic": "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+          "text": "And from the mischief of the envious one as he practices envy.\""
+        }
+      ]
+    },
+    {
+      "number": 114,
+      "name": "An-Nas",
+      "arabic_name": "الناس",
+      "english_name": "Mankind",
+      "revelation_type": "Meccan",
+      "verses": [
+        {
+          "number": 1,
+          "arabic": "قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ",
+          "text": "Say: I seek refuge with the Lord and Cherisher of Mankind,"
+        },
+        {
+          "number": 2,
+          "arabic": "مَلِكِ ٱلنَّاسِ",
+          "text": "The King of Mankind,"
+        },
+        {
+          "number": 3,
+          "arabic": "إِلَٰهِ ٱلنَّاسِ",
+          "text": "The God of Mankind,"
+        },
+        {
+          "number": 4,
+          "arabic": "مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ",
+          "text": "From the mischief of the Whisperer who withdraws,"
+        },
+        {
+          "number": 5,
+          "arabic": "ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ",
+          "text": "Who whispers into the hearts of Mankind,"
+        },
+        {
+          "number": 6,
+          "arabic": "مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ",
+          "text": "Among Jinns and among Men.\""
+        }
+      ]
+    }
+  ]
+}

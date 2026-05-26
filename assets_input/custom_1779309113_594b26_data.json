@@ -1,0 +1,402 @@
+{
+  "id": "quran_app",
+  "name": "Noor Al-Quran",
+  "niche": "study",
+  "layoutType": 3,
+  "primaryColor": "#1b7a4e",
+  "secondaryColor": "#0d4f30",
+  "accentColor": "#c9a227",
+  "bgColor": "#060e0a",
+  "textColor": "#e8f0eb",
+  "fontFamily": "Outfit",
+  "splashImage": "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?w=400&h=200&fit=crop",
+  "nicheImages": {
+    "splash": [
+      "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?w=400&h=200&fit=crop",
+      "https://images.unsplash.com/photo-1585036156171-384164a8c159?w=400&h=200&fit=crop"
+    ],
+    "items": [
+      "https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=100&h=100&fit=crop",
+      "https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?w=100&h=100&fit=crop"
+    ]
+  },
+  "data": [
+    {
+      "id": 1,
+      "name": "Al-Fatiha (الفاتحة)",
+      "icon": "📖",
+      "progress": 100,
+      "totalLessons": 7,
+      "completedLessons": 7,
+      "difficulty": "Beginner",
+      "category": "Makki",
+      "description": "The Opening - 7 Ayahs. The most recited Surah, obligatory in every unit of prayer."
+    },
+    {
+      "id": 2,
+      "name": "Al-Baqarah (البقرة)",
+      "icon": "🕌",
+      "progress": 35,
+      "totalLessons": 286,
+      "completedLessons": 100,
+      "difficulty": "Advanced",
+      "category": "Madani",
+      "description": "The Cow - 286 Ayahs. Longest Surah containing Ayat al-Kursi and guidance on law."
+    },
+    {
+      "id": 3,
+      "name": "Aal-E-Imran (آل عمران)",
+      "icon": "🌙",
+      "progress": 22,
+      "totalLessons": 200,
+      "completedLessons": 44,
+      "difficulty": "Advanced",
+      "category": "Madani",
+      "description": "The Family of Imran - 200 Ayahs. Stories of Maryam, Isa, and the Battle of Uhud."
+    },
+    {
+      "id": 4,
+      "name": "An-Nisa (النساء)",
+      "icon": "⚖️",
+      "progress": 10,
+      "totalLessons": 176,
+      "completedLessons": 18,
+      "difficulty": "Advanced",
+      "category": "Madani",
+      "description": "The Women - 176 Ayahs. Laws of inheritance, marriage, and justice."
+    },
+    {
+      "id": 5,
+      "name": "Al-Maidah (المائدة)",
+      "icon": "🍽️",
+      "progress": 5,
+      "totalLessons": 120,
+      "completedLessons": 6,
+      "difficulty": "Intermediate",
+      "category": "Madani",
+      "description": "The Table Spread - 120 Ayahs. Dietary laws, contracts, and the covenant."
+    },
+    {
+      "id": 6,
+      "name": "Yasin (يس)",
+      "icon": "💚",
+      "progress": 60,
+      "totalLessons": 83,
+      "completedLessons": 50,
+      "difficulty": "Intermediate",
+      "category": "Makki",
+      "description": "Yasin - 83 Ayahs. The Heart of the Quran, themes of resurrection and prophethood."
+    },
+    {
+      "id": 7,
+      "name": "Ar-Rahman (الرحمن)",
+      "icon": "🌺",
+      "progress": 75,
+      "totalLessons": 78,
+      "completedLessons": 58,
+      "difficulty": "Intermediate",
+      "category": "Madani",
+      "description": "The Most Merciful - 78 Ayahs. Beauty of creation and blessings of Allah."
+    },
+    {
+      "id": 8,
+      "name": "Al-Mulk (الملك)",
+      "icon": "👑",
+      "progress": 85,
+      "totalLessons": 30,
+      "completedLessons": 26,
+      "difficulty": "Beginner",
+      "category": "Makki",
+      "description": "The Dominion - 30 Ayahs. Protection from punishment, sovereignty of Allah."
+    },
+    {
+      "id": 9,
+      "name": "Al-Kahf (الكهف)",
+      "icon": "🏔️",
+      "progress": 40,
+      "totalLessons": 110,
+      "completedLessons": 44,
+      "difficulty": "Intermediate",
+      "category": "Makki",
+      "description": "The Cave - 110 Ayahs. Four great stories: Sleepers, Garden Owner, Musa & Khidr, Dhul-Qarnayn."
+    },
+    {
+      "id": 10,
+      "name": "Al-Waqi'ah (الواقعة)",
+      "icon": "⚡",
+      "progress": 70,
+      "totalLessons": 96,
+      "completedLessons": 67,
+      "difficulty": "Intermediate",
+      "category": "Makki",
+      "description": "The Event - 96 Ayahs. Day of Judgment and three groups of people."
+    },
+    {
+      "id": 11,
+      "name": "Al-Ikhlas (الإخلاص)",
+      "icon": "✨",
+      "progress": 100,
+      "totalLessons": 4,
+      "completedLessons": 4,
+      "difficulty": "Beginner",
+      "category": "Makki",
+      "description": "The Sincerity - 4 Ayahs. Pure monotheism, equal to one-third of the Quran."
+    },
+    {
+      "id": 12,
+      "name": "Al-Falaq (الفلق)",
+      "icon": "🌅",
+      "progress": 100,
+      "totalLessons": 5,
+      "completedLessons": 5,
+      "difficulty": "Beginner",
+      "category": "Makki",
+      "description": "The Daybreak - 5 Ayahs. Seeking refuge from evil and darkness."
+    },
+    {
+      "id": 13,
+      "name": "An-Nas (الناس)",
+      "icon": "🤲",
+      "progress": 100,
+      "totalLessons": 6,
+      "completedLessons": 6,
+      "difficulty": "Beginner",
+      "category": "Makki",
+      "description": "Mankind - 6 Ayahs. Seeking refuge from the whisperer."
+    },
+    {
+      "id": 14,
+      "name": "Al-Muzzammil (المزمل)",
+      "icon": "🌃",
+      "progress": 55,
+      "totalLessons": 20,
+      "completedLessons": 11,
+      "difficulty": "Beginner",
+      "category": "Makki",
+      "description": "The Enshrouded One - 20 Ayahs. Night prayer and devotion."
+    },
+    {
+      "id": 15,
+      "name": "Ad-Duha (الضحى)",
+      "icon": "☀️",
+      "progress": 90,
+      "totalLessons": 11,
+      "completedLessons": 10,
+      "difficulty": "Beginner",
+      "category": "Makki",
+      "description": "The Morning Hours - 11 Ayahs. Comfort to the Prophet ﷺ and gratitude."
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Read Juz 1 — Al-Fatiha to Al-Baqarah:141",
+      "subject": "Daily Tilawah",
+      "due": "Today",
+      "priority": "high",
+      "done": false
+    },
+    {
+      "id": 2,
+      "title": "Memorize Surah Al-Mulk (Ayah 1-10)",
+      "subject": "Hifz",
+      "due": "Today",
+      "priority": "high",
+      "done": false
+    },
+    {
+      "id": 3,
+      "title": "Review Surah Yasin (Last 20 Ayahs)",
+      "subject": "Revision",
+      "due": "Today",
+      "priority": "medium",
+      "done": true
+    },
+    {
+      "id": 4,
+      "title": "Listen to Tafsir Al-Baqarah (Part 5)",
+      "subject": "Tafsir",
+      "due": "Tomorrow",
+      "priority": "medium",
+      "done": false
+    },
+    {
+      "id": 5,
+      "title": "Read translation of Surah An-Nisa",
+      "subject": "Translation",
+      "due": "Tomorrow",
+      "priority": "low",
+      "done": false
+    },
+    {
+      "id": 6,
+      "title": "Memorize Surah Al-Ikhlas, Al-Falaq, An-Nas",
+      "subject": "Hifz",
+      "due": "Today",
+      "priority": "high",
+      "done": true
+    },
+    {
+      "id": 7,
+      "title": "Complete Juz 30 (Amma) Review",
+      "subject": "Revision",
+      "due": "This Week",
+      "priority": "medium",
+      "done": false
+    },
+    {
+      "id": 8,
+      "title": "Study Tajweed Rules: Idgham & Ikhfa",
+      "subject": "Tajweed",
+      "due": "This Week",
+      "priority": "high",
+      "done": false
+    },
+    {
+      "id": 9,
+      "title": "Read Surah Al-Kahf (Friday)",
+      "subject": "Weekly Sunnah",
+      "due": "Friday",
+      "priority": "medium",
+      "done": false
+    },
+    {
+      "id": 10,
+      "title": "Recite Ayat al-Kursi after every Salah",
+      "subject": "Daily Adhkar",
+      "due": "Daily",
+      "priority": "high",
+      "done": true
+    },
+    {
+      "id": 11,
+      "title": "Memorize Dua Qunoot for Witr",
+      "subject": "Duas",
+      "due": "This Week",
+      "priority": "low",
+      "done": false
+    },
+    {
+      "id": 12,
+      "title": "Record recitation of Surah Ar-Rahman",
+      "subject": "Practice",
+      "due": "Tomorrow",
+      "priority": "medium",
+      "done": false
+    }
+  ],
+  "flashcards": [
+    {
+      "id": 1,
+      "front": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+      "back": "In the name of Allah, the Most Gracious, the Most Merciful — Al-Fatiha 1:1",
+      "mastered": true,
+      "category": "Al-Fatiha"
+    },
+    {
+      "id": 2,
+      "front": "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+      "back": "All praise is due to Allah, Lord of the worlds — Al-Fatiha 1:2",
+      "mastered": true,
+      "category": "Al-Fatiha"
+    },
+    {
+      "id": 3,
+      "front": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ",
+      "back": "Allah! There is no god but He, the Living, the Self-Subsisting — Ayat al-Kursi 2:255",
+      "mastered": false,
+      "category": "Al-Baqarah"
+    },
+    {
+      "id": 4,
+      "front": "إِنَّ مَعَ الْعُسْرِ يُسْرًا",
+      "back": "Indeed, with hardship comes ease — Ash-Sharh 94:6",
+      "mastered": true,
+      "category": "Ash-Sharh"
+    },
+    {
+      "id": 5,
+      "front": "قُلْ هُوَ اللَّهُ أَحَدٌ",
+      "back": "Say: He is Allah, the One — Al-Ikhlas 112:1",
+      "mastered": true,
+      "category": "Al-Ikhlas"
+    },
+    {
+      "id": 6,
+      "front": "فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "back": "So which of the favors of your Lord would you deny? — Ar-Rahman 55:13",
+      "mastered": false,
+      "category": "Ar-Rahman"
+    },
+    {
+      "id": 7,
+      "front": "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ",
+      "back": "And your Lord is going to give you, and you will be satisfied — Ad-Duha 93:5",
+      "mastered": false,
+      "category": "Ad-Duha"
+    },
+    {
+      "id": 8,
+      "front": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+      "back": "You alone we worship, and You alone we ask for help — Al-Fatiha 1:5",
+      "mastered": true,
+      "category": "Al-Fatiha"
+    },
+    {
+      "id": 9,
+      "front": "رَبِّ زِدْنِي عِلْمًا",
+      "back": "My Lord, increase me in knowledge — Ta-Ha 20:114",
+      "mastered": false,
+      "category": "Duas"
+    },
+    {
+      "id": 10,
+      "front": "وَمَا خَلَقْتُ الْجِنَّ وَالْإِنسَ إِلَّا لِيَعْبُدُونِ",
+      "back": "I did not create jinn and humans except to worship Me — Adh-Dhariyat 51:56",
+      "mastered": false,
+      "category": "Adh-Dhariyat"
+    },
+    {
+      "id": 11,
+      "front": "فَاذْكُرُونِي أَذْكُرْكُمْ",
+      "back": "So remember Me; I will remember you — Al-Baqarah 2:152",
+      "mastered": true,
+      "category": "Al-Baqarah"
+    },
+    {
+      "id": 12,
+      "front": "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ",
+      "back": "Indeed, We have granted you Al-Kawthar — Al-Kawthar 108:1",
+      "mastered": false,
+      "category": "Al-Kawthar"
+    },
+    {
+      "id": 13,
+      "front": "وَقُل رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
+      "back": "And say: My Lord, have mercy upon them as they brought me up when I was small — Al-Isra 17:24",
+      "mastered": false,
+      "category": "Duas"
+    },
+    {
+      "id": 14,
+      "front": "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",
+      "back": "Allah does not burden a soul beyond that it can bear — Al-Baqarah 2:286",
+      "mastered": true,
+      "category": "Al-Baqarah"
+    },
+    {
+      "id": 15,
+      "front": "تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ",
+      "back": "Blessed is He in whose hand is dominion — Al-Mulk 67:1",
+      "mastered": false,
+      "category": "Al-Mulk"
+    }
+  ],
+  "features": {
+    "enableSearch": true,
+    "enableCharts": false,
+    "enableTimer": true,
+    "enableNotifications": true,
+    "enableDarkMode": true
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "products": [
+    {
+      "title": "Vanguard Leather Wallet",
+      "price": 34.99,
+      "rating": 4.5,
+      "description": "Handcrafted genuine leather bi-fold wallet containing RFID blocking tech, 8 card slots, and an easy-access ID window.",
+      "image": "https://images.unsplash.com/photo-1627124718414-037f7736e6c2?w=500&auto=format&fit=crop"
+    },
+    {
+      "title": "SwiftRun Athletic Shoes",
+      "price": 89.99,
+      "rating": 4.7,
+      "description": "Breathable running shoes built with shock-absorbing foam midsoles, slip-resistant rubber outsoles, and recycled mesh upper bodies.",
+      "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&auto=format&fit=crop"
+    },
+    {
+      "title": "Apex Canvas Travel Backpack",
+      "price": 55.0,
+      "rating": 4.4,
+      "description": "Water-resistant canvas backpack with dedicated 15.6-inch laptop compartment, padded shoulder straps, and modular compression belts.",
+      "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&auto=format&fit=crop"
+    },
+    {
+      "title": "Solstice Polarized Sunglasses",
+      "price": 29.99,
+      "rating": 4.2,
+      "description": "Lightweight UV400 protective sunglasses featuring scratch-resistant polarized lenses and durable polycarbonate frames.",
+      "image": "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500&auto=format&fit=crop"
+    },
+    {
+      "title": "Titanium Quartz Men's Watch",
+      "price": 145.0,
+      "rating": 4.6,
+      "description": "Classic watch forged from aerospace titanium alloy, containing sapphire glass displays, water resistance up to 50 meters, and luminous dials.",
+      "image": "https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=500&auto=format&fit=crop"
+    }
+  ]
+}

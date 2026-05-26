@@ -1,0 +1,61 @@
+{
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Buy groceries",
+      "description": "Milk, eggs, bread, and fruit",
+      "due_date": "2026-06-01",
+      "priority": "high",
+      "completed": false,
+      "tags": [
+        "shopping",
+        "weekly"
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Finish project report",
+      "description": "Add final graphics and executive summary",
+      "due_date": "2026-06-03",
+      "priority": "medium",
+      "completed": false,
+      "tags": [
+        "work"
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Gym session",
+      "description": "Leg day – squats, lunges, deadlifts",
+      "due_date": "2026-06-02",
+      "priority": "low",
+      "completed": false,
+      "tags": [
+        "health",
+        "fitness"
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Call Mom",
+      "description": "Catch up and plan weekend visit",
+      "due_date": "2026-06-01",
+      "priority": "high",
+      "completed": false,
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Read a book",
+      "description": "Finish ‘The Pragmatic Programmer’",
+      "due_date": "2026-06-07",
+      "priority": "low",
+      "completed": false,
+      "tags": [
+        "learning"
+      ]
+    }
+  ]
+}

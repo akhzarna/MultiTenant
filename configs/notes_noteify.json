@@ -1,0 +1,13 @@
+{
+    "app_id": "notes_noteify",
+    "app_name": "Noteify Diary",
+    "template": "notes",
+    "theme": {
+        "primary_color": "#0f172a",
+        "secondary_color": "#f8fafc"
+    },
+    "admob_banner_id": "ca-app-pub-3940256099942544/1069863650",
+    "database_file": "D:\\6th semester\\PDC\\lab-final\\assets_input\\notes_noteify.json",
+    "launcher_icon": "D:\\6th semester\\PDC\\lab-final\\assets_input\\notes_noteify_logo.png",
+    "splash_screen": "D:\\6th semester\\PDC\\lab-final\\assets_input\\notes_noteify_splash.png"
+}

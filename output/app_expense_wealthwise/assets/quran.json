@@ -1,0 +1,59 @@
+{
+  "budget": 600.0,
+  "transactions": [
+    {
+      "title": "Starbucks Coffee",
+      "amount": -6.2,
+      "category": "Food",
+      "date": "May 20"
+    },
+    {
+      "title": "Subway Gourmet Lunch",
+      "amount": -14.5,
+      "category": "Food",
+      "date": "May 19"
+    },
+    {
+      "title": "Freelance Design Invoice",
+      "amount": 250.0,
+      "category": "Income",
+      "date": "May 18"
+    },
+    {
+      "title": "Netflix Premium Plan",
+      "amount": -15.99,
+      "category": "Entertainment",
+      "date": "May 17"
+    },
+    {
+      "title": "Uber Cab Ride",
+      "amount": -22.4,
+      "category": "Transport",
+      "date": "May 15"
+    },
+    {
+      "title": "Gas Utility Bill",
+      "amount": -45.0,
+      "category": "Bills",
+      "date": "May 12"
+    },
+    {
+      "title": "Weekly Grocery Trip",
+      "amount": -89.5,
+      "category": "Groceries",
+      "date": "May 10"
+    },
+    {
+      "title": "Mobile App Store Purchase",
+      "amount": -4.99,
+      "category": "Entertainment",
+      "date": "May 08"
+    },
+    {
+      "title": "Gym Membership Fee",
+      "amount": -30.0,
+      "category": "Health",
+      "date": "May 05"
+    }
+  ]
+}

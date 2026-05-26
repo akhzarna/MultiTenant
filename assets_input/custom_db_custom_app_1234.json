@@ -1,0 +1,19 @@
+{
+  "tasks": [
+    {
+      "title": "Setup project workspace",
+      "category": "Work",
+      "completed": false
+    },
+    {
+      "title": "Review documentation",
+      "category": "Study",
+      "completed": true
+    },
+    {
+      "title": "Buy groceries",
+      "category": "Personal",
+      "completed": false
+    }
+  ]
+}

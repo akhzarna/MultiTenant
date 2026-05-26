@@ -1,0 +1,28 @@
+{
+  "notes": [
+    {
+      "title": "App Project Architecture",
+      "content": "A multi-tenant build generation tool compiling custom Flutter templates dynamically inside isolation wrappers.",
+      "category": "Ideas",
+      "date": "May 20"
+    },
+    {
+      "title": "Read List Books 2026",
+      "content": "- Designing Data-Intensive Applications\n- Clean Architecture\n- The Pragmatic Programmer",
+      "category": "Reading",
+      "date": "May 19"
+    },
+    {
+      "title": "Weekend To-do Items",
+      "content": "- Wash bedsheets.\n- Clean keyboard switches.\n- Cook vegetable soup batch.",
+      "category": "Personal",
+      "date": "May 18"
+    },
+    {
+      "title": "Car Maintenance Schedule",
+      "content": "Need to schedule oil change and tire rotation before the road trip on the 28th.",
+      "category": "Errands",
+      "date": "May 14"
+    }
+  ]
+}

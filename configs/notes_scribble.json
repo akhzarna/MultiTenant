@@ -1,0 +1,13 @@
+{
+    "app_id": "notes_scribble",
+    "app_name": "Scribble Notes",
+    "template": "notes",
+    "theme": {
+        "primary_color": "#78350f",
+        "secondary_color": "#fef3c7"
+    },
+    "admob_banner_id": "ca-app-pub-3940256099942544/1012534977",
+    "database_file": "D:\\6th semester\\PDC\\lab-final\\assets_input\\notes_scribble.json",
+    "launcher_icon": "D:\\6th semester\\PDC\\lab-final\\assets_input\\notes_scribble_logo.png",
+    "splash_screen": "D:\\6th semester\\PDC\\lab-final\\assets_input\\notes_scribble_splash.png"
+}

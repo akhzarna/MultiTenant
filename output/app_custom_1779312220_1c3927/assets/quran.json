@@ -1,0 +1,21 @@
+{
+  "appName": "HealthTracker",
+  "title": "Your Health Companion",
+  "description": "Monitor your health and wellness journey",
+  "themeColor": "#4ECDC4",
+  "features": [
+    "Health Metrics Dashboard",
+    "Appointment Scheduling",
+    "Medication Reminders",
+    "Doctor Consultation",
+    "Health Reports"
+  ],
+  "environment": {
+    "apiUrl": "https://api.healthtracker.example.com",
+    "environment": "production"
+  },
+  "identity": {
+    "tenantId": "health001",
+    "region": "eu-west"
+  }
+}

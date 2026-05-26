@@ -1,0 +1,13 @@
+{
+    "app_id": "news_tech",
+    "app_name": "TechPulse Daily",
+    "template": "news",
+    "theme": {
+        "primary_color": "#0f172a",
+        "secondary_color": "#38bdf8"
+    },
+    "admob_banner_id": "ca-app-pub-3940256099942544/1071770172",
+    "database_file": "D:\\6th semester\\PDC\\lab-final\\assets_input\\news_tech.json",
+    "launcher_icon": "D:\\6th semester\\PDC\\lab-final\\assets_input\\news_tech_logo.png",
+    "splash_screen": "D:\\6th semester\\PDC\\lab-final\\assets_input\\news_tech_splash.png"
+}

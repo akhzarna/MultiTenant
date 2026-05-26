@@ -1,0 +1,11 @@
+{
+  "app_id": "news_daily",
+  "app_name": "DailyChronicle University",
+  "template": "news",
+  "theme": {
+    "primary_color": "#1e1b4b",
+    "secondary_color": "#e0e7ff"
+  },
+  "admob_banner_id": "ca-app-pub-3940256099942544/1078730551",
+  "database_file": "assets/quran.json"
+}

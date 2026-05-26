@@ -1,0 +1,11 @@
+{
+  "app_id": "notes_noteify",
+  "app_name": "Noteify Diary",
+  "template": "notes",
+  "theme": {
+    "primary_color": "#0f172a",
+    "secondary_color": "#f8fafc"
+  },
+  "admob_banner_id": "ca-app-pub-3940256099942544/1069863650",
+  "database_file": "assets/quran.json"
+}

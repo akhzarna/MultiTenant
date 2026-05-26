@@ -1,0 +1,11 @@
+{
+  "app_id": "fitness_powerlift",
+  "app_name": "PowerLift Strength Log",
+  "template": "fitness",
+  "theme": {
+    "primary_color": "#1e293b",
+    "secondary_color": "#f1f5f9"
+  },
+  "admob_banner_id": "ca-app-pub-3940256099942544/1030206307",
+  "database_file": "assets/quran.json"
+}

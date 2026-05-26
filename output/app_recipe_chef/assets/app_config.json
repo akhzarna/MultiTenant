@@ -1,0 +1,11 @@
+{
+  "app_id": "recipe_chef",
+  "app_name": "ChefSpecial Fine Dining",
+  "template": "recipe",
+  "theme": {
+    "primary_color": "#7c2d12",
+    "secondary_color": "#ffedd5"
+  },
+  "admob_banner_id": "ca-app-pub-3940256099942544/1007075247",
+  "database_file": "assets/quran.json"
+}

@@ -1,0 +1,13 @@
+{
+    "app_id": "quran_english",
+    "app_name": "Quran English Translation",
+    "template": "quran",
+    "theme": {
+        "primary_color": "#1e3a8a",
+        "secondary_color": "#38bdf8"
+    },
+    "admob_banner_id": "ca-app-pub-3940256099942544/1033869682",
+    "database_file": "D:\\6th semester\\PDC\\lab-final\\assets_input\\quran_english.json",
+    "launcher_icon": "D:\\6th semester\\PDC\\lab-final\\assets_input\\quran_english_logo.png",
+    "splash_screen": "D:\\6th semester\\PDC\\lab-final\\assets_input\\quran_english_splash.png"
+}

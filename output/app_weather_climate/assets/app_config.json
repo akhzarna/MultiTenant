@@ -1,0 +1,11 @@
+{
+  "app_id": "weather_climate",
+  "app_name": "ClimateCheck Global",
+  "template": "weather",
+  "theme": {
+    "primary_color": "#0d9488",
+    "secondary_color": "#ccfbf1"
+  },
+  "admob_banner_id": "ca-app-pub-3940256099942544/1082309009",
+  "database_file": "assets/quran.json"
+}

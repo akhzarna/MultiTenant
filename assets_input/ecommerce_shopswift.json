@@ -1,0 +1,46 @@
+{
+  "products": [
+    {
+      "title": "AeroGlide Wireless Mouse",
+      "price": 59.99,
+      "rating": 4.6,
+      "description": "Ergonomic 16000 DPI gaming mouse with dual-connectivity wireless modes, ultra-lightweight frame, and silent switches.",
+      "image": "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=500&auto=format&fit=crop"
+    },
+    {
+      "title": "Vortex Mechanical Keyboard",
+      "price": 119.5,
+      "rating": 4.8,
+      "description": "RGB backlit keyboard equipped with hot-swappable linear yellow switches, sound-dampening foam, and double-shot PBT keycaps.",
+      "image": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500&auto=format&fit=crop"
+    },
+    {
+      "title": "Horizon UltraWide Monitor",
+      "price": 349.99,
+      "rating": 4.7,
+      "description": "34-inch curved gaming display featuring 144Hz refresh rate, HDR10 capabilities, and premium integrated speakers.",
+      "image": "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=500&auto=format&fit=crop"
+    },
+    {
+      "title": "SonicWave ANC Headphones",
+      "price": 189.0,
+      "rating": 4.5,
+      "description": "Active noise cancelling wireless headphones with 40-hour battery life, quick charge features, and high-res audio drivers.",
+      "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&auto=format&fit=crop"
+    },
+    {
+      "title": "NovaCharge Powerbank 20k",
+      "price": 39.99,
+      "rating": 4.4,
+      "description": "Compact 20000mAh external battery packs with 22.5W Power Delivery, dual USB-C out ports, and integrated LED display status.",
+      "image": "https://images.unsplash.com/photo-1609091839311-d536851527ef?w=500&auto=format&fit=crop"
+    },
+    {
+      "title": "Prism RGB Gaming Mousepad",
+      "price": 24.99,
+      "rating": 4.3,
+      "description": "Micro-textured fabric mousepad with 12 custom RGB lighting zones, non-slip rubber base, and waterproof coating surfaces.",
+      "image": "https://images.unsplash.com/photo-1595225476474-87563907a212?w=500&auto=format&fit=crop"
+    }
+  ]
+}

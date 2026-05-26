@@ -1,0 +1,11 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Welcome to Custom Tasker app",
+      "description": "Add new tasks using the '+' button.",
+      "category": "Work",
+      "completed": false
+    }
+  ]
+}

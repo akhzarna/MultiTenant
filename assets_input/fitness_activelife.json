@@ -1,0 +1,55 @@
+{
+  "workouts": [
+    {
+      "name": "Yoga Flex Flow",
+      "duration": "40 mins",
+      "calories": 110,
+      "exercises": [
+        {
+          "name": "Downward Facing Dog",
+          "sets": 1,
+          "reps": 120
+        },
+        {
+          "name": "Warrior II Pose",
+          "sets": 3,
+          "reps": 30
+        },
+        {
+          "name": "Cobra Stretch Pose",
+          "sets": 3,
+          "reps": 45
+        },
+        {
+          "name": "Child's Rest Pose",
+          "sets": 1,
+          "reps": 240
+        }
+      ],
+      "image": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=500&auto=format&fit=crop"
+    },
+    {
+      "name": "Mobility & Stretch Flow",
+      "duration": "20 mins",
+      "calories": 60,
+      "exercises": [
+        {
+          "name": "Cat-Cow Stretch Series",
+          "sets": 1,
+          "reps": 180
+        },
+        {
+          "name": "Hip Flexor Kneeling Stretch",
+          "sets": 3,
+          "reps": 45
+        },
+        {
+          "name": "Hamstring Reach Seated",
+          "sets": 3,
+          "reps": 60
+        }
+      ],
+      "image": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=500&auto=format&fit=crop"
+    }
+  ]
+}

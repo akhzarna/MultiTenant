@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Master Study Planner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        if (window.self === window.top) {
+            document.documentElement.classList.add('standalone');
+        }
+    </script>
+    <style>
+        :root {
+            --primary: #06b6d4;
+            --secondary: #f43f5e;
+            --bg: #060b18;
+            --card: rgba(255,255,255,0.05);
+            --border: rgba(255,255,255,0.08);
+            --text: #f1f5f9;
+            --text2: #94a3b8;
+            --text3: #475569;
+        }
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html, body {
+            width:100%; height:100%; overflow:hidden;
+            font-family:'Inter',sans-serif;
+            background: var(--bg); color: var(--text);
+        }
+        html.standalone {
+            background: #020612;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.12) 0px, transparent 50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            width: 100vw;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        html.standalone body {
+            position: relative;
+            height: 75vh;
+            width: calc(75vh * 375 / 812);
+            max-width: 375px;
+            max-height: 812px;
+            border-radius: 36px;
+            border: 8px solid #111827;
+            background: rgba(6, 11, 25, 0.7);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            box-shadow: 
+                0 0 0 1px rgba(255,255,255,0.08),
+                0 30px 60px rgba(0,0,0,0.8),
+                0 0 80px rgba(99,102,241,0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        html.standalone body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 110px;
+            height: 25px;
+            background: #000;
+            border-radius: 0 0 16px 16px;
+            z-index: 9999;
+        }
+        ::-webkit-scrollbar { width: 3px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 3px; }
+
+        /* ─── APP SHELL ─── */
+        #app {
+            width:100%; height:100%;
+            display:flex; flex-direction:column;
+            position:relative; overflow:hidden;
+        }
+
+        /* STATUS BAR */
+        .status-bar {
+            height:44px; background:rgba(0,0,0,0.3);
+            display:flex; align-items:flex-end; padding:0 28px 8px;
+            justify-content:space-between; flex-shrink:0;
+        }
+        .status-time { font-size:15px; font-weight:600; }
+        .status-icons { display:flex; gap:6px; align-items:center; font-size:12px; }
+
+        /* APP BAR */
+        .app-bar {
+            height:54px; background:rgba(0,0,0,0.3);
+            backdrop-filter:blur(20px);
+            border-bottom:1px solid var(--border);
+            display:flex; align-items:center; padding:0 16px;
+            gap:12px; flex-shrink:0;
+        }
+        .app-bar-back {
+            width:32px; height:32px; border-radius:10px;
+            background:rgba(255,255,255,0.06); border:none;
+            color:var(--text); font-size:16px; cursor:pointer;
+            display:none; align-items:center; justify-content:center;
+        }
+        .app-bar-title { flex:1; font-size:16px; font-weight:700; }
+        .app-bar-action {
+            width:32px; height:32px; border-radius:10px;
+            background:rgba(255,255,255,0.06); border:none;
+            color:var(--text); font-size:14px; cursor:pointer;
+            display:flex; align-items:center; justify-content:center;
+        }
+
+        /* SCREENS */
+        .app-body { flex:1; overflow:hidden; position:relative; }
+        .screen {
+            position:absolute; inset:0; overflow-y:auto; overflow-x:hidden;
+            display:none; flex-direction:column;
+        }
+        .screen.active { display:flex; }
+        .screen.anim-in { animation:slideIn 0.3s cubic-bezier(0.4,0,0.2,1); }
+        @keyframes slideIn { from{transform:translateX(100%)} to{transform:translateX(0)} }
+
+        /* BOTTOM TABS */
+        .bottom-tabs {
+            height:58px; background:rgba(0,0,0,0.5);
+            backdrop-filter:blur(20px); border-top:1px solid var(--border);
+            display:flex; align-items:center; padding:0 8px; flex-shrink:0;
+        }
+        .tab-item {
+            flex:1; display:flex; flex-direction:column; align-items:center;
+            gap:3px; cursor:pointer; padding:6px; border-radius:10px; transition:all 0.2s;
+        }
+        .tab-item:hover { background:rgba(255,255,255,0.04); }
+        .tab-item.active .tab-icon { color:var(--primary); }
+        .tab-item.active .tab-lbl { color:var(--primary); }
+        .tab-icon { font-size:20px; color:var(--text3); transition:color 0.2s; }
+        .tab-lbl { font-size:9px; font-weight:700; color:var(--text3); transition:color 0.2s; }
+
+        /* SHARED COMPONENTS */
+        .search-bar {
+            display:block; margin:12px 16px; width:calc(100% - 32px);
+            background:rgba(255,255,255,0.05); border:1px solid var(--border);
+            border-radius:12px; padding:10px 14px; color:var(--text);
+            font-size:13px; outline:none; font-family:'Inter',sans-serif;
+        }
+        .search-bar::placeholder { color:var(--text3); }
+        .section-title {
+            font-size:12px; font-weight:700; color:var(--text2);
+            text-transform:uppercase; letter-spacing:0.05em; padding:16px 16px 8px;
+        }
+        .list-item {
+            display:flex; align-items:center; gap:12px;
+            padding:12px 16px; border-bottom:1px solid var(--border);
+            cursor:pointer; transition:background 0.15s; flex-shrink:0;
+        }
+        .list-item:hover { background:rgba(255,255,255,0.03); }
+        .item-icon {
+            width:42px; height:42px; border-radius:12px;
+            display:flex; align-items:center; justify-content:center;
+            font-size:20px; flex-shrink:0;
+            overflow:hidden;
+        }
+        .item-icon img { width:100%; height:100%; object-fit:cover; border-radius:12px; }
+        .img-fit { width:100%; height:100%; object-fit:cover; }
+        .item-body { flex:1; min-width:0; }
+        .item-body h4 { font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .item-body p { font-size:11px; color:var(--text2); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .card { background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:14px; padding:14px; margin:0 16px 10px; }
+        .stat-row { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:8px 16px; }
+        .stat-mini { background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:12px; padding:10px 8px; text-align:center; }
+        .stat-val { font-size:18px; font-weight:800; }
+        .stat-lbl { font-size:9px; color:var(--text3); margin-top:2px; text-transform:uppercase; letter-spacing:0.04em; }
+        .prog-track { height:6px; background:rgba(255,255,255,0.06); border-radius:4px; overflow:hidden; }
+        .prog-fill { height:100%; border-radius:4px; transition:width 1s; }
+        .prog-label { display:flex; justify-content:space-between; margin-bottom:5px; }
+        .prog-label span { font-size:11px; color:var(--text2); }
+        .prog-label strong { font-size:11px; color:var(--text); font-weight:700; }
+        .badge { display:inline-flex; align-items:center; padding:3px 9px; border-radius:20px; font-size:10px; font-weight:700; }
+        .btn-full { width:100%; padding:13px; border-radius:12px; border:none; font-size:14px; font-weight:700; cursor:pointer; font-family:'Inter',sans-serif; background:var(--primary); color:#fff; transition:all 0.2s; }
+        .btn-full:hover { opacity:0.9; transform:translateY(-1px); }
+        .hero-banner {
+            margin:12px 16px; border-radius:16px; overflow:hidden; position:relative;
+            height:120px; display:flex; align-items:center; padding:20px;
+        }
+        .hero-text { z-index:1; }
+        .hero-text h2 { font-size:18px; font-weight:800; color:#fff; }
+        .hero-text p { font-size:11px; color:rgba(255,255,255,0.7); margin-top:4px; }
+        .hero-emoji { position:absolute; right:16px; font-size:56px; opacity:0.25; z-index:0; }
+
+        /* QURAN SPECIFIC */
+        .arabic { font-family:'Noto Naskh Arabic',serif; font-size:18px; line-height:2; direction:rtl; }
+        .verse-row { padding:12px 16px; border-bottom:1px solid var(--border); }
+        .verse-num { width:26px; height:26px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:9px; font-weight:700; background:rgba(99,102,241,0.15); color:var(--primary); }
+        .verse-en { font-size:11px; color:var(--text2); margin-top:6px; line-height:1.7; }
+
+        /* ECOMMERCE */
+        .product-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:12px 16px; }
+        .product-card { background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:14px; overflow:hidden; cursor:pointer; transition:transform 0.2s; }
+        .product-card:hover { transform:translateY(-2px); }
+        .product-img { height:80px; display:flex; align-items:center; justify-content:center; font-size:36px; overflow:hidden; }
+        .product-img img { width:100%; height:100%; object-fit:cover; }
+        .product-info { padding:10px; }
+        .product-name { font-size:11px; font-weight:600; line-height:1.3; }
+        .product-row { display:flex; justify-content:space-between; align-items:center; margin-top:6px; }
+        .product-price { font-size:13px; font-weight:800; color:var(--secondary); }
+        .product-rating { font-size:10px; color:#fbbf24; }
+
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .product-card, .list-item, .article-card, .weather-main, .hero-banner, .card {
+            animation: slideUpFade 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* WEATHER */
+        .weather-main { margin:12px 16px; border-radius:18px; padding:20px; text-align:center; background:linear-gradient(135deg,rgba(99,102,241,0.2),rgba(59,130,246,0.2)); border:1px solid rgba(99,102,241,0.2); }
+        .weather-temp { font-size:56px; font-weight:900; letter-spacing:-0.04em; }
+        .weather-stats { display:flex; gap:12px; justify-content:center; margin-top:14px; flex-wrap:wrap; }
+        .w-stat { display:flex; flex-direction:column; align-items:center; gap:2px; }
+        .w-stat span { font-size:9px; color:var(--text3); text-transform:uppercase; }
+        .w-stat strong { font-size:13px; font-weight:700; }
+        .forecast-row { display:flex; gap:8px; padding:0 16px 16px; overflow-x:auto; }
+        .forecast-item { flex-shrink:0; background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:12px; padding:10px 12px; text-align:center; min-width:60px; }
+
+        /* EXPENSE */
+        .txn-row { display:flex; align-items:center; gap:12px; padding:10px 16px; border-bottom:1px solid var(--border); cursor:pointer; }
+        .txn-icon { width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+
+        /* NOTES */
+        .notes-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:12px 16px; }
+        .note-card { border-radius:14px; padding:14px; min-height:100px; cursor:pointer; transition:transform 0.2s; }
+        .note-card:hover { transform:scale(1.02); }
+        .note-card h4 { font-size:12px; font-weight:700; margin-bottom:6px; }
+        .note-card p { font-size:10px; opacity:0.8; line-height:1.5; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+
+        /* QUIZ */
+        .quiz-option { padding:13px 16px; border-radius:12px; background:rgba(255,255,255,0.04); border:1.5px solid var(--border); font-size:13px; cursor:pointer; transition:all 0.2s; margin:0 16px 8px; }
+        .quiz-option:hover { background:rgba(99,102,241,0.08); border-color:rgba(99,102,241,0.3); }
+        .quiz-option.correct { background:rgba(16,185,129,0.12); border-color:var(--secondary); color:var(--secondary); }
+        .quiz-option.wrong { background:rgba(239,68,68,0.1); border-color:#ef4444; color:#ef4444; }
+
+        /* NEWS */
+        .news-tabs { display:flex; gap:8px; padding:10px 16px; overflow-x:auto; }
+        .news-tab { padding:6px 14px; border-radius:20px; font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap; background:rgba(255,255,255,0.04); color:var(--text2); border:1px solid var(--border); transition:all 0.2s; }
+        .news-tab.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+        .article-card { margin:0 16px 10px; background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:14px; overflow:hidden; cursor:pointer; }
+        .article-head { height:70px; display:flex; align-items:center; justify-content:center; font-size:32px; }
+        .article-body { padding:12px; }
+        .article-cat { font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--primary); margin-bottom:6px; }
+        .article-title { font-size:13px; font-weight:700; line-height:1.4; }
+        .article-meta { font-size:10px; color:var(--text3); margin-top:6px; }
+
+        /* FITNESS */
+        .ex-row { display:flex; align-items:center; gap:12px; padding:12px 16px; border-bottom:1px solid var(--border); }
+        .ex-num { width:28px; height:28px; border-radius:8px; background:rgba(99,102,241,0.15); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; color:var(--primary); flex-shrink:0; }
+        .ex-pill { font-size:10px; font-weight:700; padding:3px 9px; border-radius:20px; background:rgba(255,255,255,0.06); color:var(--text2); }
+
+        /* LOADING */
+        #loader { position:fixed; inset:0; background:var(--bg); display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:999; gap:16px; }
+        #loader .spinner { width:40px; height:40px; border:3px solid rgba(255,255,255,0.1); border-top-color:var(--primary); border-radius:50%; animation:spin 0.8s linear infinite; }
+        @keyframes spin { to { transform:rotate(360deg); } }
+        #loader p { font-size:13px; color:var(--text2); font-weight:500; }
+    </style>
+</head>
+<body>
+
+<div id="loader">
+    <div class="spinner"></div>
+    <p>Loading Master Study Planner...</p>
+</div>
+
+<div id="app" style="display:none;">
+
+    <div class="status-bar">
+        <div class="status-time" id="statusTime">9:41</div>
+        <div class="status-icons"><span>📶</span><span>📡</span><span>🔋</span></div>
+    </div>
+
+    <div class="app-bar">
+        <button class="app-bar-back" id="backBtn" onclick="goBack()">‹</button>
+        <div class="app-bar-title" id="appBarTitle">Loading</div>
+        <div id="appBarRight"></div>
+    </div>
+
+    <div class="app-body">
+        <div class="screen active" id="screen-home"></div>
+        <div class="screen" id="screen-detail"></div>
+        <div class="screen" id="screen-tab1"></div>
+        <div class="screen" id="screen-tab2"></div>
+    </div>
+
+    <div class="bottom-tabs" id="bottomTabs"></div>
+</div>
+
+<div id="flutterContainer" style="display:none; flex:1; flex-direction:column; height:100%; width:100%;">
+    <div class="status-bar" id="flutterStatusBar" style="display:none;">
+        <div class="status-time" id="flutterStatusTime">9:41</div>
+        <div class="status-icons"><span>📶</span><span>📡</span><span>🔋</span></div>
+    </div>
+    <iframe id="flutterFrame" style="flex:1; width:100%; border:none; background:#121212;"></iframe>
+</div>
+
+<script>
+const APP_NAME_JS = 'Master Study Planner';
+const TEMPLATE = 'todo';
+const PRIMARY = '#06b6d4';
+const SECONDARY = '#f43f5e';
+const ADMOB_ID = 'ca-app-pub-3940256099942544/1015597461';
+
+let dbData = null;
+let currentTab = 0;
+let cartItems = [];
+let todoChecks = {};
+let quizIndex = 0, quizScore = 0, quizAnswered = false;
+let selectedCity = 0;
+
+// Update time
+function updateTime() {
+    const now = new Date();
+    const el = document.getElementById('statusTime');
+    if (el) el.innerText = now.toLocaleTimeString('en-US', {hour:'2-digit',minute:'2-digit',hour12:false});
+}
+updateTime(); setInterval(updateTime, 30000);
+
+function setBar(title, showBack, rightHtml) {
+    document.getElementById('appBarTitle').innerText = title;
+    document.getElementById('backBtn').style.display = showBack ? 'flex' : 'none';
+    document.getElementById('appBarRight').innerHTML = rightHtml || '';
+}
+
+function goBack() {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen-home').classList.add('active');
+    setBar(APP_NAME_JS, false, '');
+}
+
+function showDetail(html) {
+    const ds = document.getElementById('screen-detail');
+    ds.innerHTML = html;
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    ds.classList.add('active');
+    ds.classList.add('anim-in');
+    setTimeout(() => ds.classList.remove('anim-in'), 350);
+}
+
+// ─── LOAD DATA ───
+async function loadData() {
+    try {
+        const resp = await fetch('assets/quran.json');
+        dbData = await resp.json();
+    } catch(e) {
+        dbData = {};
+    }
+    document.getElementById('loader').style.display = 'none';
+    document.getElementById('app').style.display = 'flex';
+    buildTabs();
+    renderHome();
+}
+
+// ─── TABS ───
+const TABS = {
+    plain:     [{icon:'✨',label:'Data'},{icon:'📊',label:'Stats'},{icon:'🔍',label:'Search'}],
+    quran:     [{icon:'📖',label:'Quran'},{icon:'🔖',label:'Saved'},{icon:'⚙️',label:'Settings'}],
+    todo:      [{icon:'✅',label:'Tasks'},{icon:'📊',label:'Stats'},{icon:'➕',label:'New'}],
+    ecommerce: [{icon:'🏠',label:'Home'},{icon:'🔍',label:'Browse'},{icon:'🛒',label:'Cart'}],
+    weather:   [{icon:'🌤️',label:'Today'},{icon:'🗺️',label:'Cities'},{icon:'⚠️',label:'Alerts'}],
+    recipe:    [{icon:'🍳',label:'Recipes'},{icon:'❤️',label:'Saved'},{icon:'👨‍🍳',label:'Kitchen'}],
+    expense:   [{icon:'📊',label:'Summary'},{icon:'💳',label:'Txns'},{icon:'🎯',label:'Budget'}],
+    fitness:   [{icon:'💪',label:'Workouts'},{icon:'📈',label:'Progress'},{icon:'👤',label:'Profile'}],
+    quiz:      [{icon:'🧠',label:'Quiz'},{icon:'🏆',label:'Scores'},{icon:'📚',label:'Topics'}],
+    notes:     [{icon:'📝',label:'Notes'},{icon:'🏷️',label:'Tags'},{icon:'🔍',label:'Search'}],
+    news:      [{icon:'📰',label:'Feed'},{icon:'🔖',label:'Saved'},{icon:'🔔',label:'Alerts'}]
+};
+
+function buildTabs() {
+    const tabs = TABS[TEMPLATE] || TABS.todo;
+    const bar = document.getElementById('bottomTabs');
+    bar.innerHTML = '';
+    tabs.forEach((t, i) => {
+        const item = document.createElement('div');
+        item.className = 'tab-item' + (i===0?' active':'');
+        item.id = 'tab-'+i;
+        item.onclick = () => switchTab(i);
+        item.innerHTML = `<div class="tab-icon">${t.icon}</div><div class="tab-lbl">${t.label}</div>`;
+        bar.appendChild(item);
+    });
+}
+
+function switchTab(i) {
+    currentTab = i;
+    document.querySelectorAll('.tab-item').forEach((t,j) => t.classList.toggle('active', j===i));
+    document.querySelectorAll('.screen').forEach(s => { s.classList.remove('active'); s.innerHTML=''; });
+    document.getElementById('backBtn').style.display = 'none';
+    const home = document.getElementById('screen-home');
+    home.classList.add('active');
+    if (i===0) renderHome();
+    else renderTabContent(home, i);
+}
+
+function renderTabContent(s, i) {
+    const map = {
+        todo:     [null, renderTodoStats, renderTodoNew],
+        quran:    [null, renderQuranSaved, renderQuranSettings],
+        ecommerce:[null, renderBrowse, renderCart],
+        weather:  [null, renderWeatherCities, renderWeatherAlerts],
+        expense:  [null, renderTransactions, renderBudgets],
+        fitness:  [null, renderFitnessProgress, renderFitnessProfile],
+        quiz:     [null, renderQuizScores, null],
+        notes:    [null, renderNotesTags, null],
+        news:     [null, renderNewsSaved, null]
+    };
+    const fns = map[TEMPLATE] || [];
+    if (fns[i]) fns[i](s);
+}
+
+// ─── HOME ROUTER ───
+function renderHome() {
+    const s = document.getElementById('screen-home');
+    s.innerHTML = '';
+    setBar(APP_NAME_JS, false, '');
+    const routers = {
+        plain: renderPlainHome,
+        quran: renderQuranHome, todo: renderTodoHome, ecommerce: renderEcomHome,
+        weather: renderWeatherHome, recipe: renderRecipeHome, expense: renderExpenseHome,
+        fitness: renderFitnessHome, quiz: renderQuizHome, notes: renderNotesHome, news: renderNewsHome
+    };
+    const db = dbData || {};
+    if (routers[TEMPLATE]) routers[TEMPLATE](s, db);
+    else renderGenericHome(s, db);
+}
+
+// ─── GENERIC FALLBACK ───
+function renderGenericHome(s, db) {
+    s.innerHTML = `<div style="padding:40px 24px;text-align:center;">
+        <div style="font-size:56px;margin-bottom:16px;">📱</div>
+        <h2 style="font-size:22px;font-weight:800;margin-bottom:8px;">${APP_NAME_JS}</h2>
+        <p style="color:var(--text2);font-size:14px;line-height:1.7;">Template: ${TEMPLATE}<br>Your app is running successfully.<br>Configure your database to populate content.</p>
+    </div>`;
+}
+
+// ─── PLAIN JSON VIEWER ───
+// ──── PLAIN JSON VIEWER ────
+let plainNavStack = [];
+
+function renderPlainHome(s, db) {
+    const rootData = Array.isArray(db) ? db : (db.items || db.data || db);
+    plainNavStack = [{ path: APP_NAME_JS || 'Data Viewer', data: rootData }];
+    renderPlainStackNode();
+}
+
+function renderPlainStackNode() {
+    const current = plainNavStack[plainNavStack.length - 1];
+    const depth = plainNavStack.length - 1;
+    const isRoot = depth === 0;
+    
+    document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+    
+    let screenId = 'screen-plain-' + depth;
+    let s = document.getElementById(screenId);
+    if (!s) {
+        s = document.createElement('div');
+        s.className = 'screen';
+        s.id = screenId;
+        document.getElementById('appBody').appendChild(s);
+    }
+    
+    const title = current.path;
+    setBar(title, !isRoot, '');
+    
+    const backBtn = document.getElementById('backBtn');
+    if (!isRoot) {
+        backBtn.onclick = () => {
+            plainNavStack.pop();
+            renderPlainStackNode();
+        };
+    } else {
+        backBtn.onclick = window.goBack || (() => {});
+    }
+
+    let html = '';
+    
+    if (Array.isArray(current.data)) {
+        html += `<div class="search-bar-wrap" style="padding:12px 16px;"><input class="search-bar" style="margin:0;width:100%;" placeholder="Search ${current.data.length} items..." oninput="searchPlainNode(this.value, '${screenId}')"></div>`;
+        html += `<div class="plain-list-container" style="padding:0 16px;">`;
+        current.data.forEach((item, idx) => {
+            let itemTitle = 'Item ' + (idx + 1);
+            let itemSub = '';
+            if (typeof item === 'object' && item !== null) {
+                const keys = Object.keys(item);
+                itemTitle = item.id || item.title || item.name || item.label || keys[0] || itemTitle;
+                const subKeys = keys.filter(k => k !== 'id' && k !== 'title' && k !== 'name' && k !== 'label' && typeof item[k] !== 'object');
+                if (subKeys.length > 0) itemSub = String(item[subKeys[0]]).substring(0, 40);
+                if (subKeys.length > 1) itemSub += ' · ' + String(item[subKeys[1]]).substring(0, 40);
+            } else {
+                itemTitle = String(item);
+            }
+            html += `<div class="list-item plain-node-item" data-raw='${JSON.stringify(item).replace(/'/g, "&apos;").replace(/</g, "&lt;")}' onclick="pushPlainNode('${idx}')" style="cursor:pointer;background:rgba(255,255,255,0.03);border-radius:12px;margin-bottom:8px;border:1px solid var(--border);">
+                <div class="item-icon" style="width:32px;height:32px;border-radius:8px;background:rgba(99,102,241,0.1);color:var(--primary);font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${idx + 1}</div>
+                <div class="list-item-body" style="margin-left:12px;flex:1;">
+                    <h4 style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px;">${itemTitle}</h4>
+                    ${itemSub ? `<p style="font-size:11px;color:var(--text3);">${itemSub}</p>` : ''}
+                </div>
+                <span style="color:var(--text3);font-size:18px;">›</span>
+            </div>`;
+        });
+        html += `</div>`;
+    } else if (typeof current.data === 'object' && current.data !== null) {
+        html += `<div style="padding:16px;">`;
+        const entries = Object.entries(current.data);
+        entries.forEach(([k, v]) => {
+            if (typeof v === 'object' && v !== null) {
+                const count = Array.isArray(v) ? v.length + ' items' : Object.keys(v).length + ' properties';
+                html += `<div class="list-item" onclick="pushPlainNode('${k}')" style="cursor:pointer;background:rgba(99,102,241,0.05);border-radius:12px;margin-bottom:12px;border:1px solid rgba(99,102,241,0.2);">
+                    <div class="item-icon" style="width:36px;height:36px;border-radius:10px;background:var(--primary);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;">📂</div>
+                    <div class="list-item-body" style="margin-left:12px;flex:1;">
+                        <h4 style="color:var(--text);font-size:15px;font-weight:700;margin-bottom:2px;">${k}</h4>
+                        <p style="font-size:11px;color:var(--text3);">${count}</p>
+                    </div>
+                    <span style="color:var(--primary);font-size:18px;">›</span>
+                </div>`;
+            } else {
+                html += `<div style="margin-bottom:16px;">
+                    <h3 style="font-size:11px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">${k}</h3>
+                    <div style="font-size:14px;color:var(--text);background:rgba(255,255,255,0.03);padding:14px;border-radius:12px;border:1px solid var(--border);word-break:break-word;line-height:1.6;">${v !== null ? String(v) : '<span style="opacity:0.5;">null</span>'}</div>
+                </div>`;
+            }
+        });
+        html += `</div>`;
+    } else {
+        html += `<div style="padding:24px;text-align:center;font-size:16px;line-height:1.6;color:var(--text2);">${current.data}</div>`;
+    }
+    
+    s.innerHTML = html;
+    s.classList.add('active');
+}
+
+window.pushPlainNode = function(key) {
+    const current = plainNavStack[plainNavStack.length - 1];
+    plainNavStack.push({ path: key, data: current.data[key] });
+    renderPlainStackNode();
+};
+
+window.searchPlainNode = function(val, screenId) {
+    const q = val.toLowerCase();
+    const items = document.getElementById(screenId).querySelectorAll('.plain-node-item');
+    items.forEach(el => {
+        const raw = el.getAttribute('data-raw').toLowerCase();
+        el.style.display = raw.includes(q) ? 'flex' : 'none';
+    });
+};
+
+// ─── QURAN ───
+function renderQuranHome(s, db) {
+    setBar(APP_NAME_JS, false, `<button class="app-bar-action">🔍</button>`);
+    const surahs = db.surahs || [];
+    s.innerHTML = `
+    <div style="background:linear-gradient(135deg,rgba(99,102,241,0.2),rgba(139,92,246,0.2));margin:12px 16px;border-radius:16px;padding:16px;border:1px solid rgba(99,102,241,0.2);">
+        <div style="font-size:11px;color:var(--text2);margin-bottom:4px;">Bismillah</div>
+        <div style="font-family:'Noto Naskh Arabic',serif;font-size:18px;direction:rtl;text-align:right;">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>
+        <div style="font-size:11px;color:var(--text2);margin-top:6px;">In the name of Allah, the Entirely Merciful.</div>
+    </div>
+    <div class="section-title">Surahs (${surahs.length})</div>
+    <input class="search-bar" placeholder="Search surahs..." oninput="searchQuranDB(this.value, this.closest('.screen'), ${JSON.stringify(surahs)})">
+    <div class="quran-list">${surahs.map((su,i)=>`<div class="list-item" onclick="openSurah(${JSON.stringify(su).replace(/"/g,'&quot;')})">
+        <div class="item-icon" style="background:rgba(99,102,241,0.1);color:var(--primary);font-size:12px;font-weight:700;">${su.number||i+1}</div>
+        <div class="item-body"><h4>${su.name||su.name_transliteration||'Surah '+(i+1)}</h4><p>${su.english_name||su.name_translation||''} · ${(su.verses||su.ayahs||[]).length} Verses</p></div>
+        <span style="font-family:'Noto Naskh Arabic',serif;font-size:16px;color:var(--text2);">${su.arabic_name||su.name||''}</span>
+    </div>`).join('')}</div>`;
+}
+window.searchQuranDB = (val, parent, surahs) => {
+    const list = parent.querySelector('.quran-list');
+    if (!list) return;
+    const filtered = surahs.filter(su => (su.name||'').toLowerCase().includes(val.toLowerCase()) || (su.english_name||'').toLowerCase().includes(val.toLowerCase()));
+    list.innerHTML = filtered.map(su=>`<div class="list-item" onclick="openSurah(${JSON.stringify(su).replace(/"/g,'&quot;')})"><div class="item-icon" style="background:rgba(99,102,241,0.1);color:var(--primary);font-size:12px;font-weight:700;">${su.number||''}</div><div class="item-body"><h4>${su.name||'Surah'}</h4><p>${su.english_name||''} · ${(su.verses||su.ayahs||[]).length} Verses</p></div></div>`).join('');
+};
+window.openSurah = (su) => {
+    const verses = su.verses || su.ayahs || [];
+    setBar(su.name || 'Surah', true, '');
+    showDetail(`
+        <div style="background:linear-gradient(135deg,rgba(99,102,241,0.1),rgba(139,92,246,0.1));padding:16px;margin:12px 16px;border-radius:14px;border:1px solid rgba(99,102,241,0.2);text-align:center;">
+            <div style="font-family:'Noto Naskh Arabic',serif;font-size:22px;">${su.arabic_name||su.name||''}</div>
+            <div style="font-size:11px;color:var(--text2);margin-top:4px;">${su.english_name||''} · ${verses.length} Verses</div>
+        </div>
+        ${verses.map(v=>`<div class="verse-row">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span class="verse-num">${v.number||v.verse_number||''}</span>
+                <span class="arabic" style="flex:1;margin:0 12px;text-align:right;">${v.arabic||v.text_arabic||''}</span>
+            </div>
+            <div class="verse-en">${v.text||v.text_english||v.en||''}</div>
+        </div>`).join('')}
+    `);
+};
+function renderQuranSaved(s) { s.innerHTML = `<div class="section-title">Bookmarks</div><div class="list-item"><div class="item-icon" style="background:rgba(99,102,241,0.1);">🔖</div><div class="item-body"><h4>Al-Baqarah : 255</h4><p>Al-Kursi — Throne Verse</p></div></div>`; }
+function renderQuranSettings(s) { s.innerHTML = `<div class="section-title">Reading Settings</div><div class="card"><div style="display:flex;flex-direction:column;gap:14px;">${['Arabic Text','Translation','Transliteration','Night Mode'].map(l=>`<div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13px;">${l}</span><div style="width:40px;height:22px;background:var(--primary);border-radius:11px;position:relative;cursor:pointer;"><div style="position:absolute;right:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%;"></div></div></div>`).join('')}</div></div>`; }
+
+// ─── TODO ───
+function renderTodoHome(s, db) {
+    const tasks = db.tasks || [];
+    const done = tasks.filter(t=>t.completed||todoChecks[t.title||t.id]).length;
+    setBar('Tasks', false, `<button class="app-bar-action">➕</button>`);
+    s.innerHTML = `
+    <div style="background:linear-gradient(135deg,rgba(99,102,241,0.15),rgba(16,185,129,0.1));margin:12px 16px;border-radius:16px;padding:16px;border:1px solid rgba(99,102,241,0.2);">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div><div style="font-size:20px;font-weight:800;">${done}/${tasks.length}</div><div style="font-size:11px;color:var(--text2);">Completed today</div></div>
+            <svg width="52" height="52" viewBox="0 0 52 52" style="transform:rotate(-90deg);">
+                <circle cx="26" cy="26" r="22" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="5"/>
+                <circle cx="26" cy="26" r="22" fill="none" stroke="var(--primary)" stroke-width="5" stroke-dasharray="${tasks.length?((done/tasks.length)*138).toFixed(0):0} 138" stroke-linecap="round"/>
+            </svg>
+        </div>
+        <div class="prog-track" style="margin-top:12px;"><div class="prog-fill" style="width:${tasks.length?done/tasks.length*100:0}%;background:linear-gradient(90deg,var(--primary),var(--secondary));"></div></div>
+    </div>
+    <div class="section-title">All Tasks (${tasks.length})</div>
+    ${tasks.map((t,i)=>{const isDone=t.completed||todoChecks[t.title||i];return`<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);cursor:pointer;" onclick="toggleTodo('${(t.title||i).toString().replace(/'/g,'\\\'')}', ${i})">
+        <div style="width:22px;height:22px;border-radius:7px;border:1.5px solid ${isDone?'var(--secondary)':'var(--border)'};background:${isDone?'var(--secondary)':'transparent'};display:flex;align-items:center;justify-content:center;flex-shrink:0;">${isDone?'<span style="color:#000;font-size:12px;font-weight:800;">✓</span>':''}</div>
+        <div style="flex:1;"><div style="font-size:13px;font-weight:600;${isDone?'text-decoration:line-through;color:var(--text3);':''}">${t.title||'Task '+(i+1)}</div></div>
+        ${t.category?`<span class="badge" style="background:rgba(99,102,241,0.1);color:var(--text2);font-size:9px;">${t.category}</span>`:''}
+    </div>`}).join('')}`;
+}
+window.toggleTodo = (key, i) => { todoChecks[key] = !todoChecks[key]; renderHome(); };
+function renderTodoStats(s) { s.innerHTML = `<div class="stat-row" style="margin-top:16px;"><div class="stat-mini"><div class="stat-val" style="color:var(--primary);">8</div><div class="stat-lbl">Total</div></div><div class="stat-mini"><div class="stat-val" style="color:var(--secondary);">3</div><div class="stat-lbl">Done</div></div><div class="stat-mini"><div class="stat-val" style="color:#f59e0b;">5</div><div class="stat-lbl">Pending</div></div></div>`; }
+function renderTodoNew(s) { s.innerHTML = `<div style="padding:16px;"><input style="width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:12px;padding:12px 14px;color:var(--text);font-size:14px;outline:none;font-family:Inter,sans-serif;margin-bottom:12px;" placeholder="New task title..."><button class="btn-full">Add Task</button></div>`; }
+
+// ─── ECOMMERCE ───
+function renderEcomHome(s, db) {
+    const products = db.products || [];
+    setBar('Store', false, `<button class="app-bar-action" onclick="switchTab(2)">🛒 ${cartItems.length||''}</button>`);
+    s.innerHTML = `
+    <div class="hero-banner" style="background:linear-gradient(135deg,rgba(99,102,241,0.2),rgba(139,92,246,0.2));border:1px solid rgba(99,102,241,0.2);">
+        <div class="hero-text"><div style="font-size:10px;font-weight:700;color:var(--primary);text-transform:uppercase;margin-bottom:4px;">Featured</div><h2>Tech Sale</h2><p>Up to 40% off</p></div>
+        <div class="hero-emoji">🛒</div>
+    </div>
+    <div class="section-title">Products (${products.length})</div>
+    <div class="product-grid">${products.map((p,i)=>`<div class="product-card" onclick="openProduct(${i})">
+        <div class="product-img" style="background:linear-gradient(135deg,rgba(99,102,241,0.1),rgba(139,92,246,0.1));">${p.image ? `<img src="${p.image}" class="img-fit" onerror="this.outerHTML='${p.emoji||'📦'}';">` : (p.emoji||'📦')}</div>
+        <div class="product-info"><div class="product-name">${p.title||p.name||'Product '+(i+1)}</div><div class="product-row"><span class="product-price">$${p.price||0}</span><span class="product-rating">⭐${p.rating||0}</span></div></div>
+    </div>`).join('')}</div>`;
+}
+window.openProduct = (i) => {
+    const products = (dbData||{}).products || [];
+    const p = products[i];
+    if (!p) return;
+    setBar(p.title||'Product', true, '');
+    showDetail(`<div style="height:140px;background:linear-gradient(135deg,rgba(99,102,241,0.15),rgba(139,92,246,0.15));display:flex;align-items:center;justify-content:center;font-size:56px;overflow:hidden;">${p.image ? `<img src="${p.image}" style="width:100%;height:100%;object-fit:cover;">` : (p.emoji||'📦')}</div><div style="padding:16px;"><h2 style="font-size:18px;font-weight:800;">${p.title||''}</h2><div style="display:flex;align-items:center;gap:8px;margin:8px 0;"><span style="font-size:22px;font-weight:900;color:var(--secondary);">$${p.price||0}</span><span style="color:#fbbf24;">⭐${p.rating||0}</span></div><p style="font-size:13px;color:var(--text2);line-height:1.7;">${p.description||p.desc||''}</p><button onclick="cartItems.push((dbData.products||[])[${i}]);goBack();" style="width:100%;margin-top:20px;padding:13px;background:var(--primary);border:none;border-radius:12px;color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:Inter,sans-serif;">Add to Cart</button></div>`);
+};
+function renderBrowse(s) { const products = (dbData||{}).products||[]; s.innerHTML = `<input class="search-bar" placeholder="Search products...">${products.map((p,i)=>`<div class="list-item" onclick="openProduct(${i})"><div class="item-icon" style="font-size:22px;">${p.image ? `<img src="${p.image}" class="img-fit" onerror="this.outerHTML='${p.emoji||'📦'}';">` : (p.emoji||'📦')}</div><div class="item-body"><h4>${p.title||'Product'}</h4><p>$${p.price} · ⭐${p.rating}</p></div></div>`).join('')}`; }
+function renderCart(s) { const total=cartItems.reduce((a,p)=>a+(p.price||0),0); s.innerHTML = cartItems.length===0?`<div style="padding:80px 24px;text-align:center;"><div style="font-size:48px;opacity:0.4;">🛒</div><div style="font-size:16px;font-weight:700;margin-top:16px;color:var(--text2);">Cart is empty</div></div>`:`${cartItems.map((p,i)=>`<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);"><div style="font-size:28px;overflow:hidden;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;">${p.image ? `<img src="${p.image}" style="width:100%;height:100%;object-fit:cover;">` : (p.emoji||'📦')}</div><div style="flex:1;"><div style="font-size:13px;font-weight:600;">${p.title}</div><div style="font-size:12px;color:var(--secondary);">$${p.price}</div></div><button onclick="cartItems.splice(${i},1);renderTabContent(document.getElementById('screen-home'),2);" style="background:none;border:none;color:#ef4444;font-size:18px;cursor:pointer;">×</button></div>`).join('')}<div style="padding:16px;"><div style="display:flex;justify-content:space-between;font-size:16px;font-weight:800;margin-bottom:12px;"><span>Total</span><span style="color:var(--secondary);">$${total.toFixed(2)}</span></div><button class="btn-full">Checkout →</button></div>`; }
+
+// ─── WEATHER ───
+function renderWeatherHome(s, db) {
+    const locs = db.locations || [{city:'New York',temp:22,condition:'Partly Cloudy',humidity:52,wind:14,feels:20,forecast:[{day:'Mon',emoji:'☀️',high:24,low:16},{day:'Tue',emoji:'⛅',high:22,low:15}]}];
+    const loc = locs[selectedCity] || locs[0];
+    const e = {Sunny:'☀️','Partly Cloudy':'🌤️','Light Showers':'🌧️','Clear Skies':'☀️','Hot & Sunny':'🌅'}[loc.condition]||'🌡️';
+    setBar(loc.city||'Weather', false, `<button class="app-bar-action" onclick="switchTab(1)">🗺️</button>`);
+    s.innerHTML = `
+    <div class="weather-main">
+        <div style="font-size:40px;margin-bottom:8px;">${e}</div>
+        <div class="weather-temp">${loc.temp||0}°</div>
+        <div style="font-size:14px;color:var(--text2);margin-top:4px;">${loc.condition||''}</div>
+        <div class="weather-stats">
+            <div class="w-stat"><span>Feels</span><strong>${loc.feels||'--'}°</strong></div>
+            <div class="w-stat"><span>Humidity</span><strong>${loc.humidity||'--'}%</strong></div>
+            <div class="w-stat"><span>Wind</span><strong>${loc.wind||'--'} km/h</strong></div>
+        </div>
+    </div>
+    <div class="section-title">Forecast</div>
+    <div class="forecast-row">${(loc.forecast||[]).map(f=>`<div class="forecast-item"><div style="font-size:9px;color:var(--text3);font-weight:600;text-transform:uppercase;">${f.day}</div><div style="font-size:20px;margin:6px 0;">${f.emoji||'🌡️'}</div><div style="font-size:13px;font-weight:700;">${f.high||'--'}°</div><div style="font-size:9px;color:var(--text3);">${f.low||'--'}°</div></div>`).join('')}</div>
+    <div class="section-title">Cities</div>
+    ${locs.map((l,i)=>`<div class="list-item" onclick="selectedCity=${i};renderHome();" style="${i===selectedCity?'background:rgba(99,102,241,0.06);':''}"><div class="item-icon" style="font-size:22px;">${l.emoji||'🌍'}</div><div class="item-body"><h4>${l.city||''}</h4><p>${l.condition||''}</p></div><div style="font-size:18px;font-weight:800;">${l.temp||0}°</div></div>`).join('')}`;
+}
+function renderWeatherCities(s) { const locs=(dbData||{}).locations||[]; s.innerHTML=`<div class="section-title">Tracked Cities</div>${locs.map((l,i)=>`<div class="list-item" onclick="selectedCity=${i};switchTab(0);"><div class="item-icon" style="font-size:22px;">${l.emoji||'🌍'}</div><div class="item-body"><h4>${l.city||''}</h4><p>${l.condition||''}</p></div><div style="font-size:20px;font-weight:800;">${l.temp||0}°</div></div>`).join('')}`; }
+function renderWeatherAlerts(s) { s.innerHTML=`<div style="padding:80px 24px;text-align:center;"><div style="font-size:48px;opacity:0.4;">✅</div><div style="font-size:16px;font-weight:700;margin-top:16px;color:var(--text2);">No Active Alerts</div></div>`; }
+
+// ─── RECIPE ───
+function renderRecipeHome(s, db) {
+    const recipes = db.recipes || [];
+    setBar('Recipes', false, '');
+    s.innerHTML = `
+    <div class="hero-banner" style="background:linear-gradient(135deg,rgba(239,68,68,0.2),rgba(245,158,11,0.2));border:1px solid rgba(239,68,68,0.2);">
+        <div class="hero-text"><h2>Cook Something</h2><p>${recipes.length} recipes ready</p></div>
+        <div class="hero-emoji">🍳</div>
+    </div>
+    <input class="search-bar" placeholder="Search recipes...">
+    <div class="section-title">All Recipes</div>
+    ${recipes.map((r,i)=>`<div class="list-item" onclick="openRecipe(${i})">
+        <div class="item-icon" style="background:rgba(239,68,68,0.1);font-size:24px;">${r.image ? `<img src="${r.image}" class="img-fit" onerror="this.outerHTML='${r.emoji||'🍽️'}';">` : (r.emoji||'🍽️')}</div>
+        <div class="item-body"><h4>${r.name||'Recipe '+(i+1)}</h4><p>⏱ ${r.time||''} · ${r.servings||1} servings · ${r.cal||0} cal</p></div>
+        <span style="color:var(--text3);">›</span>
+    </div>`).join('')}`;
+}
+window.openRecipe = (i) => {
+    const r = ((dbData||{}).recipes||[])[i];
+    if (!r) return;
+    setBar(r.name||'Recipe', true, '');
+    showDetail(`
+    <div style="height:140px;background:linear-gradient(135deg,rgba(239,68,68,0.15),rgba(245,158,11,0.15));display:flex;align-items:center;justify-content:center;font-size:48px;overflow:hidden;">${r.image ? `<img src="${r.image}" style="width:100%;height:100%;object-fit:cover;">` : (r.emoji||'🍽️')}</div>
+    <div style="padding:12px 16px;"><h2 style="font-size:17px;font-weight:800;">${r.name||''}</h2></div>
+    <div class="section-title">Ingredients</div>
+    ${(r.ingredients||[]).map(ing=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 16px;border-bottom:1px solid var(--border);"><div style="width:20px;height:20px;border-radius:6px;border:1.5px solid var(--border);flex-shrink:0;cursor:pointer;"></div><span style="font-size:12px;">${ing}</span></div>`).join('')}
+    <div class="section-title">Instructions</div>
+    ${(r.steps||r.instructions||[]).map((step,j)=>`<div style="display:flex;gap:12px;padding:10px 16px;border-bottom:1px solid var(--border);"><div style="width:24px;height:24px;border-radius:8px;background:rgba(99,102,241,0.15);color:var(--primary);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${j+1}</div><div style="font-size:12px;color:var(--text2);line-height:1.6;">${step}</div></div>`).join('')}
+    <div style="padding:16px;"><button class="btn-full" style="background:linear-gradient(135deg,#ef4444,#f59e0b);">Start Cooking ⏱</button></div>`);
+};
+function renderRecipeSaved(s) { s.innerHTML=`<div style="padding:80px 24px;text-align:center;"><div style="font-size:48px;opacity:0.4;">❤️</div><div style="font-size:16px;font-weight:700;margin-top:16px;color:var(--text2);">No saved recipes</div></div>`; }
+function renderKitchen(s) { s.innerHTML=`<div class="section-title">Pantry</div><div style="padding:16px;display:flex;flex-wrap:wrap;gap:8px;">${['Pasta','Eggs','Cheese','Bread','Avocado','Garlic'].map(i=>`<span class="badge" style="background:rgba(255,255,255,0.06);color:var(--text2);font-size:12px;padding:6px 12px;">${i}</span>`).join('')}</div>`; }
+
+// ─── EXPENSE ───
+function renderExpenseHome(s, db) {
+    const budget = db.budget || 1000;
+    const txns = db.transactions || [];
+    const spent = txns.filter(t=>t.amount<0).reduce((a,t)=>a+Math.abs(t.amount||0),0);
+    const pct = Math.min(Math.round(spent/budget*100),100);
+    setBar('Budget', false, `<button class="app-bar-action">➕</button>`);
+    s.innerHTML = `
+    <div style="display:flex;justify-content:center;padding:20px 0 8px;">
+        <svg width="140" height="140" viewBox="0 0 140 140">
+            <circle cx="70" cy="70" r="55" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="12"/>
+            <circle cx="70" cy="70" r="55" fill="none" stroke="var(--primary)" stroke-width="12" stroke-dasharray="${(pct*3.456).toFixed(0)} 346" stroke-linecap="round" transform="rotate(-90,70,70)"/>
+            <text x="70" y="65" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Inter">${pct}%</text>
+            <text x="70" y="84" text-anchor="middle" font-size="11" fill="#94a3b8" font-family="Inter">Used</text>
+        </svg>
+    </div>
+    <div style="text-align:center;margin:-4px 0 16px;"><div style="font-size:22px;font-weight:900;">$${spent.toFixed(0)} <span style="font-size:14px;color:var(--text3);">/ $${budget}</span></div><div style="font-size:11px;color:var(--secondary);margin-top:4px;">$${(budget-spent).toFixed(0)} remaining</div></div>
+    <div class="section-title">Recent Transactions</div>
+    ${txns.slice(0,5).map(t=>`<div class="txn-row" onclick="switchTab(1)"><div class="txn-icon" style="background:${(t.amount||0)>0?'rgba(16,185,129,0.12)':'rgba(99,102,241,0.1)'};">${t.emoji||((t.amount||0)>0?'💚':'💳')}</div><div style="flex:1;"><div style="font-size:13px;font-weight:600;">${t.title}</div><div style="font-size:10px;color:var(--text3);">${t.category||t.cat||''} · ${t.date||''}</div></div><div style="font-size:14px;font-weight:800;color:${(t.amount||0)>0?'var(--secondary)':'var(--text)'};">${(t.amount||0)>0?'+':''}$${Math.abs(t.amount||0).toFixed(2)}</div></div>`).join('')}`;
+}
+function renderTransactions(s) { const txns=(dbData||{}).transactions||[]; s.innerHTML=txns.map(t=>`<div class="txn-row"><div class="txn-icon" style="background:${(t.amount||0)>0?'rgba(16,185,129,0.12)':'rgba(99,102,241,0.1)'};">${t.emoji||'💳'}</div><div style="flex:1;"><div style="font-size:13px;font-weight:600;">${t.title}</div><div style="font-size:10px;color:var(--text3);">${t.category||''} · ${t.date||''}</div></div><div style="font-size:14px;font-weight:800;color:${(t.amount||0)>0?'var(--secondary)':'var(--text)'};">${(t.amount||0)>0?'+':''}$${Math.abs(t.amount||0).toFixed(2)}</div></div>`).join('')||`<div style="padding:40px;text-align:center;color:var(--text3);">No transactions</div>`; }
+function renderBudgets(s) { s.innerHTML=`<div class="section-title">Budget Goals</div><div class="card"><p style="font-size:13px;color:var(--text2);">Set and track your monthly spending limits by category.</p><button class="btn-full" style="margin-top:12px;">+ Add Budget Goal</button></div>`; }
+
+// ─── FITNESS ───
+function renderFitnessHome(s, db) {
+    const workouts = db.workouts || [];
+    setBar('Workouts', false, '');
+    s.innerHTML = `
+    <div class="stat-row" style="margin-top:16px;">
+        <div class="stat-mini"><div class="stat-val" style="color:var(--primary);">${workouts.length}</div><div class="stat-lbl">Workouts</div></div>
+        <div class="stat-mini"><div class="stat-val" style="color:#f59e0b;">${workouts.reduce((a,w)=>a+(w.calories||0),0)}</div><div class="stat-lbl">Calories</div></div>
+        <div class="stat-mini"><div class="stat-val" style="color:var(--secondary);">14d</div><div class="stat-lbl">Streak</div></div>
+    </div>
+    <div class="section-title">Library</div>
+    ${workouts.map((w,i)=>`<div class="list-item" onclick="openWorkout(${i})">
+        <div class="item-icon" style="background:rgba(99,102,241,0.1);font-size:22px;">${w.image ? `<img src="${w.image}" class="img-fit" onerror="this.outerHTML='${w.emoji||'💪'}';">` : (w.emoji||'💪')}</div>
+        <div class="item-body"><h4>${w.name||'Workout '+(i+1)}</h4><p>${w.duration||''} · 🔥${w.calories||0} cal</p></div>
+        <span style="color:var(--text3);">›</span>
+    </div>`).join('')}`;
+}
+window.openWorkout = (i) => {
+    const w = ((dbData||{}).workouts||[])[i];
+    if (!w) return;
+    setBar(w.name||'Workout', true, '');
+    showDetail(`
+    <div style="height:140px;background:linear-gradient(135deg,rgba(99,102,241,0.15),rgba(16,185,129,0.1));display:flex;align-items:center;justify-content:center;font-size:40px;overflow:hidden;">${w.image ? `<img src="${w.image}" style="width:100%;height:100%;object-fit:cover;">` : (w.emoji||'💪')}</div>
+    <div class="stat-row" style="margin-top:12px;"><div class="stat-mini"><div class="stat-val">${(w.exercises||[]).length}</div><div class="stat-lbl">Exercises</div></div><div class="stat-mini"><div class="stat-val" style="color:#f59e0b;">${w.calories||0}</div><div class="stat-lbl">Calories</div></div><div class="stat-mini"><div class="stat-val" style="color:var(--secondary);">${w.duration||''}</div><div class="stat-lbl">Duration</div></div></div>
+    <div class="section-title">Exercises</div>
+    ${(w.exercises||[]).map((e,j)=>`<div class="ex-row"><div class="ex-num">${j+1}</div><div style="flex:1;"><div style="font-size:13px;font-weight:600;">${e.name||''}</div><div style="font-size:10px;color:var(--text3);">Rest: ${e.rest||'0s'}</div></div><div class="ex-pill">${e.sets}×${e.reps}</div></div>`).join('')}
+    <div style="padding:16px;"><button class="btn-full">Start Workout 💪</button></div>`);
+};
+function renderFitnessProgress(s) {
+    const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    const hours = [60,0,80,0,90,45,0];
+    let rows = '';
+    days.forEach(function(day, i) {
+        const h = hours[i];
+        const col = h > 0 ? 'var(--secondary)' : 'var(--text3)';
+        const label = h > 0 ? h + 'min' : 'Rest';
+        rows += '<div style="margin-bottom:10px;"><div class="prog-label"><span>' + day + '</span><strong style="color:' + col + ';">' + label + '</strong></div><div class="prog-track"><div class="prog-fill" style="width:' + h + '%;background:var(--primary);"></div></div></div>';
+    });
+    s.innerHTML = '<div class="section-title">Weekly Activity</div><div class="card">' + rows + '</div>';
+}
+function renderFitnessProfile(s) { s.innerHTML=`<div class="card" style="margin-top:16px;text-align:center;"><div style="font-size:48px;margin-bottom:12px;">👤</div><div style="font-size:18px;font-weight:800;">Fitness Profile</div></div>`; }
+function renderQuizHome(s, db) {
+    const questions = db.questions || [];
+    if (questions.length === 0) { s.innerHTML='<div style="padding:40px;text-align:center;color:var(--text3);">No questions available.</div>'; return; }
+    const q = questions[quizIndex % questions.length];
+    setBar('Quiz', false, '');
+    const pct = ((quizIndex % questions.length) / questions.length * 100).toFixed(0);
+    let optHtml = '';
+    const opts = q.options || q.opts || [];
+    const correctAns = (q.answer || q.ans || '').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    opts.forEach(function(opt) {
+        const safeOpt = opt.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        optHtml += '<div class="quiz-option" onclick="answerQ(\'' + safeOpt + '\',this,\'' + correctAns + '\')">' + opt + '</div>';
+    });
+    s.innerHTML = '<div style="padding:16px 16px 0;">'
+        + '<div style="display:flex;justify-content:space-between;margin-bottom:8px;">'
+        + '<span style="font-size:12px;font-weight:700;color:var(--text2);">Q' + ((quizIndex % questions.length) + 1) + '/' + questions.length + '</span>'
+        + '<span style="font-size:12px;font-weight:700;color:var(--secondary);">Score: ' + quizScore + '</span>'
+        + '</div>'
+        + '<div class="prog-track" style="margin-bottom:20px;"><div class="prog-fill" style="width:' + pct + '%;background:linear-gradient(90deg,var(--primary),var(--secondary));"></div></div>'
+        + '<div style="font-size:15px;font-weight:700;line-height:1.5;margin-bottom:16px;">' + (q.question || q.q || '') + '</div>'
+        + '</div>' + optHtml;
+}
+window.answerQ = (ans, el, correct) => {
+    if (quizAnswered) return;
+    quizAnswered = true;
+    document.querySelectorAll('.quiz-option').forEach(o => {
+        if (o.innerText === correct) o.classList.add('correct');
+        else if (o === el && ans !== correct) o.classList.add('wrong');
+    });
+    if (ans === correct) quizScore++;
+    setTimeout(() => { quizAnswered=false; quizIndex++; renderHome(); }, 1200);
+};
+function renderQuizScores(s) { s.innerHTML=`<div class="section-title">Leaderboard</div>${[{n:'You',s:quizScore,e:'🥇'}].map(p=>`<div class="list-item"><div class="item-icon" style="font-size:22px;">${p.e}</div><div class="item-body"><h4>${p.n}</h4><p>${p.s} correct</p></div><strong>${p.s}</strong></div>`).join('')}`; }
+
+// ─── NOTES ───
+function renderNotesHome(s, db) {
+    const notes = db.notes || [];
+    const colors = ['#6366f122','#10b98122','#f59e0b22','#ef444422','#8b5cf622','#3b82f622'];
+    const tColors = ['#a5b4fc','#6ee7b7','#fcd34d','#fca5a5','#c4b5fd','#93c5fd'];
+    setBar('Notes', false, `<button class="app-bar-action">➕</button>`);
+    s.innerHTML = `<input class="search-bar" placeholder="Search notes..."><div class="section-title">All Notes (${notes.length})</div>
+    <div class="notes-grid">${notes.map((n,i)=>`<div class="note-card" style="background:${n.color||colors[i%colors.length]};border:1px solid ${n.textColor||tColors[i%tColors.length]}22;" onclick="openNote(${i})"><h4 style="color:${n.textColor||tColors[i%tColors.length]};">${n.title||'Note '+(i+1)}</h4><p>${n.content||''}</p><div style="font-size:9px;opacity:0.5;margin-top:8px;">${n.date||''}</div></div>`).join('')}</div>`;
+}
+window.openNote = (i) => {
+    const n = ((dbData||{}).notes||[])[i];
+    if (!n) return;
+    setBar(n.title||'Note', true, '');
+    showDetail(`<div style="padding:16px;background:${n.color||'rgba(99,102,241,0.1)'};min-height:200px;"><p style="color:${n.textColor||'var(--text)'};font-size:14px;line-height:1.8;white-space:pre-wrap;">${n.content||''}</p></div><div style="padding:16px;"><button class="btn-full">Edit ✏️</button></div>`);
+};
+function renderNotesTags(s) { s.innerHTML=`<div class="section-title">Tags</div><div style="padding:0 16px;display:flex;flex-wrap:wrap;gap:8px;">${['Work','Study','Personal','Ideas'].map(t=>`<span class="badge" style="background:rgba(255,255,255,0.05);color:var(--text2);font-size:12px;padding:6px 14px;border-radius:20px;border:1px solid var(--border);"># ${t}</span>`).join('')}</div>`; }
+
+// ─── NEWS ───
+let activeCat = 'All';
+function renderNewsHome(s, db) {
+    const articles = db.articles || [];
+    const cats = ['All', ...new Set(articles.map(a=>a.cat||a.category||'General'))];
+    setBar('News Feed', false, `<button class="app-bar-action">🔔</button>`);
+    s.innerHTML = `
+    <div class="news-tabs">${cats.map(c=>`<div class="news-tab ${c===activeCat?'active':''}" onclick="filterNewsDB('${c}',this.closest('.screen'))">${c}</div>`).join('')}</div>
+    <div class="articles-list">${articles.filter(a=>activeCat==='All'||(a.cat||a.category)===activeCat).map((a,i)=>`<div class="article-card" onclick="openArticleDB(${articles.indexOf(a)})"><div class="article-head" style="background:linear-gradient(135deg,rgba(99,102,241,0.1),rgba(139,92,246,0.1));overflow:hidden;">${a.image ? `<img src="${a.image}" style="width:100%;height:100%;object-fit:cover;">` : (a.emoji||'📰')}</div><div class="article-body"><div class="article-cat">${a.cat||a.category||'News'}</div><div class="article-title">${a.title||''}</div><div class="article-meta">${a.author||''} · ${a.date||''}</div></div></div>`).join('')}</div>`;
+}
+window.filterNewsDB = (cat, parent) => {
+    activeCat = cat;
+    parent.querySelectorAll('.news-tab').forEach(t=>t.classList.toggle('active',t.innerText===cat));
+    const list = parent.querySelector('.articles-list');
+    const articles = (dbData||{}).articles||[];
+    if (list) list.innerHTML = articles.filter(a=>cat==='All'||(a.cat||a.category)===cat).map(a=>`<div class="article-card" onclick="openArticleDB(${articles.indexOf(a)})"><div class="article-head" style="background:linear-gradient(135deg,rgba(99,102,241,0.1),rgba(139,92,246,0.1));overflow:hidden;">${a.image ? `<img src="${a.image}" style="width:100%;height:100%;object-fit:cover;">` : (a.emoji||'📰')}</div><div class="article-body"><div class="article-cat">${a.cat||a.category||'News'}</div><div class="article-title">${a.title||''}</div><div class="article-meta">${a.author||''} · ${a.date||''}</div></div></div>`).join('');
+};
+window.openArticleDB = (i) => {
+    const a = ((dbData||{}).articles||[])[i];
+    if (!a) return;
+    setBar(a.cat||'Article', true, '');
+    showDetail(`<div style="height:140px;background:linear-gradient(135deg,rgba(99,102,241,0.1),rgba(139,92,246,0.1));display:flex;align-items:center;justify-content:center;font-size:44px;overflow:hidden;">${a.image ? `<img src="${a.image}" style="width:100%;height:100%;object-fit:cover;">` : (a.emoji||'📰')}</div><div style="padding:16px;"><div style="font-size:10px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">${a.cat||a.category||''}</div><h2 style="font-size:17px;font-weight:800;line-height:1.4;margin-bottom:8px;">${a.title||''}</h2><div style="font-size:11px;color:var(--text3);margin-bottom:16px;">${a.author||''} · ${a.date||''}</div><p style="font-size:13px;color:var(--text2);line-height:1.8;">${a.content||a.description||a.excerpt||''}</p></div>`);
+};
+function renderNewsSaved(s) { s.innerHTML=`<div style="padding:80px 24px;text-align:center;"><div style="font-size:48px;opacity:0.4;">🔖</div><div style="font-size:16px;font-weight:700;margin-top:16px;color:var(--text2);">No Saved Articles</div></div>`; }
+
+// ─── FLUTTER INTEGRATION ───
+async function checkFlutterApp() {
+    try {
+        const response = await fetch('./build/web/index.html', { method: 'HEAD' });
+        if (response.ok) {
+            return true;
+        }
+    } catch (e) {}
+    return false;
+}
+
+async function initApp() {
+    const isFlutter = await checkFlutterApp();
+    if (isFlutter) {
+        function updateFlutterTime() {
+            const now = new Date();
+            const el = document.getElementById('flutterStatusTime');
+            if (el) el.innerText = now.toLocaleTimeString('en-US', {hour:'2-digit',minute:'2-digit',hour12:false});
+        }
+        updateFlutterTime();
+        setInterval(updateFlutterTime, 30000);
+
+        const container = document.getElementById('flutterContainer');
+        const frame = document.getElementById('flutterFrame');
+        
+        if (window.self === window.top) {
+            document.getElementById('flutterStatusBar').style.display = 'flex';
+        }
+        
+        container.style.display = 'flex';
+        frame.src = './build/web/index.html';
+        
+        frame.onload = function() {
+            document.getElementById('loader').style.display = 'none';
+        };
+        // Fallback safety timeout for the loading screen
+        setTimeout(function() {
+            document.getElementById('loader').style.display = 'none';
+        }, 4000);
+    } else {
+        loadData();
+    }
+}
+
+// Start
+initApp();
+</script>
+</body>
+</html>

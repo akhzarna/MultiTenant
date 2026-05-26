@@ -1,0 +1,11 @@
+{
+  "app_id": "quiz_triviago",
+  "app_name": "TriviaGo IT Edition",
+  "template": "quiz",
+  "theme": {
+    "primary_color": "#6d28d9",
+    "secondary_color": "#f3e8ff"
+  },
+  "admob_banner_id": "ca-app-pub-3940256099942544/1079164112",
+  "database_file": "assets/quran.json"
+}

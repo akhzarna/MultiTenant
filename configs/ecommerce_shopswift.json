@@ -1,0 +1,13 @@
+{
+    "app_id": "ecommerce_shopswift",
+    "app_name": "ShopSwift Electronics",
+    "template": "ecommerce",
+    "theme": {
+        "primary_color": "#be185d",
+        "secondary_color": "#10b981"
+    },
+    "admob_banner_id": "ca-app-pub-3940256099942544/1062011895",
+    "database_file": "D:\\6th semester\\PDC\\lab-final\\assets_input\\ecommerce_shopswift.json",
+    "launcher_icon": "D:\\6th semester\\PDC\\lab-final\\assets_input\\ecommerce_shopswift_logo.png",
+    "splash_screen": "D:\\6th semester\\PDC\\lab-final\\assets_input\\ecommerce_shopswift_splash.png"
+}

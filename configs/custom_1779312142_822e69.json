@@ -1,0 +1,13 @@
+{
+  "app_id": "custom_1779312142_822e69",
+  "app_name": "Custom App",
+  "template": "todo",
+  "theme": {
+    "primary_color": "#0f766e",
+    "secondary_color": "#f59e0b"
+  },
+  "admob_banner_id": "ca-app-pub-3940256099942544/1016937994",
+  "database_file": "D:\\6th semester\\PDC\\lab-final\\assets_input\\custom_1779312142_822e69_data.json",
+  "launcher_icon": "assets_input/default_icon.png",
+  "splash_screen": "assets_input/default_splash.png"
+}

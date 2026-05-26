@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template Preview</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #10b981;
+            --bg: #0a0f1e;
+            --card: rgba(255,255,255,0.05);
+            --border: rgba(255,255,255,0.08);
+            --text: #f1f5f9;
+            --text2: #94a3b8;
+            --text3: #475569;
+        }
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html, body { width:100%; height:100%; overflow:hidden; font-family:'Inter',sans-serif; background: transparent; }
+
+        /* ─── PHONE SHELL ─── */
+        .phone {
+            width: 375px; height: 812px;
+            background: var(--bg);
+            color: var(--text);
+            display: flex; flex-direction: column;
+            position: relative; overflow: hidden;
+        }
+
+        /* ─── STATUS BAR ─── */
+        .status-bar {
+            height: 44px; background: rgba(0,0,0,0.3);
+            display: flex; align-items: flex-end;
+            padding: 0 28px 8px;
+            justify-content: space-between; flex-shrink: 0;
+        }
+        .status-time { font-size: 15px; font-weight: 600; }
+        .status-icons { display: flex; gap: 6px; align-items: center; font-size: 12px; }
+
+        /* ─── APP BAR ─── */
+        .app-bar {
+            height: 54px; background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; padding: 0 16px;
+            gap: 12px; flex-shrink: 0; position: relative;
+        }
+        .app-bar-back {
+            width: 32px; height: 32px; border-radius: 10px;
+            background: rgba(255,255,255,0.06); border: none;
+            color: var(--text); font-size: 14px; cursor: pointer;
+            display: none; align-items: center; justify-content: center;
+        }
+        .app-bar-title { flex: 1; font-size: 16px; font-weight: 700; }
+        .app-bar-subtitle { font-size: 10px; color: var(--text2); }
+        .app-bar-action {
+            width: 32px; height: 32px; border-radius: 10px;
+            background: rgba(255,255,255,0.06); border: none;
+            color: var(--text); font-size: 14px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        /* ─── BODY ─── */
+        .app-body { flex: 1; overflow: hidden; position: relative; }
+
+        /* ─── SCREENS ─── */
+        .screen {
+            position: absolute; inset: 0;
+            overflow-y: auto; overflow-x: hidden;
+            display: none; flex-direction: column;
+            transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), opacity 0.3s;
+        }
+        .screen.active { display: flex; }
+        .screen.slide-in-right { animation: slideInRight 0.3s cubic-bezier(0.4,0,0.2,1) forwards; }
+        .screen.slide-out-left { animation: slideOutLeft 0.3s cubic-bezier(0.4,0,0.2,1) forwards; }
+        @keyframes slideInRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
+        @keyframes slideOutLeft { from { transform: translateX(0); } to { transform: translateX(-30%); opacity: 0; } }
+
+        /* ─── BOTTOM TABS ─── */
+        .bottom-tabs {
+            height: 58px; background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border);
+            display: flex; align-items: center; padding: 0 8px;
+            flex-shrink: 0;
+        }
+        .tab-item {
+            flex: 1; display: flex; flex-direction: column; align-items: center;
+            gap: 3px; cursor: pointer; padding: 6px;
+            border-radius: 10px; transition: all 0.2s;
+        }
+        .tab-item:hover { background: rgba(255,255,255,0.04); }
+        .tab-item.active .tab-icon { color: var(--primary); }
+        .tab-item.active .tab-label { color: var(--primary); }
+        .tab-icon { font-size: 20px; color: var(--text3); transition: color 0.2s; }
+        .tab-label { font-size: 9px; font-weight: 600; color: var(--text3); transition: color 0.2s; }
+
+        /* ─── COMMON COMPONENTS ─── */
+        .search-bar {
+            margin: 12px 16px;
+            background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+            border-radius: 12px; padding: 10px 14px;
+            color: var(--text); font-size: 13px; outline: none; width: calc(100% - 32px);
+            font-family: 'Inter', sans-serif;
+        }
+        .search-bar::placeholder { color: var(--text3); }
+        .search-bar:focus { border-color: var(--primary); }
+
+        .section-title {
+            font-size: 13px; font-weight: 700; color: var(--text2);
+            text-transform: uppercase; letter-spacing: 0.05em;
+            padding: 16px 16px 8px;
+        }
+        .list-item {
+            display: flex; align-items: center; gap: 12px;
+            padding: 12px 16px; border-bottom: 1px solid var(--border);
+            cursor: pointer; transition: background 0.15s;
+            flex-shrink: 0;
+        }
+        .list-item:hover { background: rgba(255,255,255,0.03); }
+        .list-item-icon {
+            width: 40px; height: 40px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; flex-shrink: 0;
+        }
+        .list-item-body { flex: 1; min-width: 0; }
+        .list-item-body h4 { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .list-item-body p { font-size: 11px; color: var(--text2); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .list-item-chevron { color: var(--text3); font-size: 12px; }
+
+        .card {
+            background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+            border-radius: 14px; padding: 14px; margin: 0 16px 10px;
+        }
+        .card-title { font-size: 12px; font-weight: 700; color: var(--text2); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 10px; }
+
+        .badge {
+            display: inline-flex; align-items: center;
+            padding: 3px 9px; border-radius: 20px; font-size: 10px; font-weight: 700;
+        }
+
+        .btn-full {
+            width: 100%; padding: 13px; border-radius: 12px; border: none;
+            font-size: 14px; font-weight: 700; cursor: pointer;
+            font-family: 'Inter', sans-serif; transition: all 0.2s;
+            background: var(--primary); color: #fff;
+        }
+        .btn-full:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        /* ─── HERO BANNER ─── */
+        .hero-banner {
+            margin: 12px 16px; border-radius: 16px; overflow: hidden;
+            position: relative; height: 130px;
+            display: flex; align-items: center; padding: 20px;
+        }
+        .hero-banner-content { z-index: 1; }
+        .hero-banner-content h2 { font-size: 18px; font-weight: 800; color: #fff; }
+        .hero-banner-content p { font-size: 11px; color: rgba(255,255,255,0.7); margin-top: 4px; }
+        .hero-banner-emoji {
+            position: absolute; right: 16px; font-size: 56px; opacity: 0.25; z-index: 0;
+        }
+
+        /* ─── STAT ROW ─── */
+        .stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin: 8px 16px; }
+        .stat-mini {
+            background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+            border-radius: 12px; padding: 10px 8px; text-align: center;
+        }
+        .stat-mini-val { font-size: 18px; font-weight: 800; }
+        .stat-mini-lbl { font-size: 9px; color: var(--text3); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+        /* ─── PROGRESS BAR ─── */
+        .progress-row { margin: 4px 0; }
+        .progress-label { display: flex; justify-content: space-between; margin-bottom: 5px; }
+        .progress-label span { font-size: 11px; color: var(--text2); }
+        .progress-label strong { font-size: 11px; color: var(--text); font-weight: 700; }
+        .progress-track { height: 6px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden; }
+        .progress-fill { height: 100%; border-radius: 4px; transition: width 1s; }
+
+        /* ─── QURAN SPECIFIC ─── */
+        .arabic-text { font-family: 'Noto Naskh Arabic', serif; font-size: 18px; line-height: 2; text-align: right; color: #fff; direction: rtl; }
+        .verse-row { padding: 10px 0; border-bottom: 1px solid var(--border); }
+        .verse-num { width: 26px; height: 26px; border-radius: 50%; background: var(--primary-dim,rgba(99,102,241,0.15)); display: inline-flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; color: var(--primary); }
+        .verse-translation { font-size: 11px; color: var(--text2); margin-top: 6px; line-height: 1.7; }
+
+        /* ─── ECOMMERCE ─── */
+        .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 16px; }
+        .product-card {
+            background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+            border-radius: 14px; overflow: hidden; cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .product-card:hover { transform: translateY(-2px); }
+        .product-img {
+            height: 80px; display: flex; align-items: center;
+            justify-content: center; font-size: 36px;
+        }
+        .product-info { padding: 10px; }
+        .product-name { font-size: 11px; font-weight: 600; line-height: 1.3; }
+        .product-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+        .product-price { font-size: 13px; font-weight: 800; color: var(--secondary); }
+        .product-rating { font-size: 10px; color: #fbbf24; }
+
+        /* ─── WEATHER ─── */
+        .weather-main {
+            margin: 16px; border-radius: 18px; padding: 20px; text-align: center;
+            background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(59,130,246,0.2));
+            border: 1px solid rgba(99,102,241,0.2);
+        }
+        .weather-temp { font-size: 56px; font-weight: 900; letter-spacing: -0.04em; }
+        .weather-cond { font-size: 14px; color: var(--text2); margin-top: 4px; }
+        .weather-stats { display: flex; gap: 12px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+        .weather-stat { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+        .weather-stat span { font-size: 9px; color: var(--text3); text-transform: uppercase; }
+        .weather-stat strong { font-size: 13px; font-weight: 700; }
+        .forecast-row { display: flex; gap: 8px; padding: 0 16px 16px; overflow-x: auto; }
+        .forecast-item {
+            flex-shrink: 0; background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+            border-radius: 12px; padding: 10px 12px; text-align: center; min-width: 64px;
+        }
+        .forecast-day { font-size: 9px; color: var(--text3); font-weight: 600; text-transform: uppercase; }
+        .forecast-icon { font-size: 20px; margin: 6px 0; }
+        .forecast-temp { font-size: 13px; font-weight: 700; }
+
+        /* ─── FITNESS ─── */
+        .exercise-row {
+            display: flex; align-items: center; gap: 12px;
+            padding: 12px 16px; border-bottom: 1px solid var(--border);
+        }
+        .exercise-num {
+            width: 28px; height: 28px; border-radius: 8px;
+            background: var(--primary-dim,rgba(99,102,241,0.15));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 11px; font-weight: 800; color: var(--primary); flex-shrink: 0;
+        }
+        .exercise-info { flex: 1; }
+        .exercise-info h4 { font-size: 13px; font-weight: 600; }
+        .exercise-info p { font-size: 10px; color: var(--text3); margin-top: 2px; }
+        .exercise-pill {
+            font-size: 10px; font-weight: 700; padding: 3px 9px;
+            border-radius: 20px; background: rgba(255,255,255,0.06); color: var(--text2);
+        }
+
+        /* ─── QUIZ ─── */
+        .quiz-progress-ring { display: flex; justify-content: center; padding: 20px 16px 8px; }
+        .quiz-question { font-size: 15px; font-weight: 700; padding: 0 16px; line-height: 1.5; }
+        .quiz-options { display: flex; flex-direction: column; gap: 8px; padding: 16px; }
+        .quiz-option {
+            padding: 13px 16px; border-radius: 12px;
+            background: rgba(255,255,255,0.04); border: 1.5px solid var(--border);
+            font-size: 13px; cursor: pointer; transition: all 0.2s;
+        }
+        .quiz-option:hover { background: rgba(99,102,241,0.08); border-color: rgba(99,102,241,0.3); }
+        .quiz-option.correct { background: rgba(16,185,129,0.12); border-color: var(--secondary); color: var(--secondary); }
+        .quiz-option.wrong { background: rgba(239,68,68,0.1); border-color: #ef4444; color: #ef4444; }
+
+        /* ─── NOTES ─── */
+        .notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 16px; }
+        .note-card {
+            border-radius: 14px; padding: 14px; min-height: 100px;
+            cursor: pointer; transition: transform 0.2s;
+        }
+        .note-card:hover { transform: scale(1.02); }
+        .note-card h4 { font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+        .note-card p { font-size: 10px; opacity: 0.8; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        .note-card .note-date { font-size: 9px; opacity: 0.5; margin-top: 8px; }
+
+        /* ─── EXPENSE ─── */
+        .expense-donut { display: flex; justify-content: center; padding: 16px; }
+        .expense-donut svg { filter: drop-shadow(0 4px 16px rgba(0,0,0,0.5)); }
+        .txn-row {
+            display: flex; align-items: center; gap: 12px;
+            padding: 10px 16px; border-bottom: 1px solid var(--border); cursor: pointer;
+        }
+        .txn-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+        .txn-body { flex: 1; }
+        .txn-body h4 { font-size: 13px; font-weight: 600; }
+        .txn-body p { font-size: 10px; color: var(--text3); margin-top: 2px; }
+        .txn-amount { font-size: 14px; font-weight: 800; }
+
+        /* ─── RECIPE ─── */
+        .ingredient-row {
+            display: flex; align-items: center; gap: 10px;
+            padding: 8px 16px; border-bottom: 1px solid var(--border);
+        }
+        .ingredient-check {
+            width: 20px; height: 20px; border-radius: 6px;
+            border: 1.5px solid var(--border); flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all 0.2s;
+        }
+        .ingredient-check.checked { background: var(--secondary); border-color: var(--secondary); }
+        .ingredient-text { font-size: 12px; }
+        .step-row { padding: 10px 16px; border-bottom: 1px solid var(--border); display: flex; gap: 12px; }
+        .step-num { width: 24px; height: 24px; border-radius: 8px; background: rgba(99,102,241,0.15); color: var(--primary); font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+        .step-text { font-size: 12px; line-height: 1.6; color: var(--text2); }
+
+        /* ─── NEWS ─── */
+        .news-tabs { display: flex; gap: 8px; padding: 10px 16px; overflow-x: auto; }
+        .news-tab {
+            padding: 6px 14px; border-radius: 20px; font-size: 11px; font-weight: 700;
+            cursor: pointer; white-space: nowrap;
+            background: rgba(255,255,255,0.04); color: var(--text2); border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+        .news-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .news-article-card { margin: 0 16px 10px; cursor: pointer; }
+        .news-article-card .article-inner {
+            background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+            border-radius: 14px; overflow: hidden; transition: transform 0.2s;
+        }
+        .news-article-card .article-inner:hover { transform: translateY(-2px); }
+        .article-header {
+            height: 80px; display: flex; align-items: center; justify-content: center;
+            font-size: 36px; position: relative; overflow: hidden;
+        }
+        .article-body { padding: 12px; }
+        .article-cat { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+        .article-title { font-size: 13px; font-weight: 700; line-height: 1.4; }
+        .article-meta { font-size: 10px; color: var(--text3); margin-top: 6px; }
+        .article-excerpt { font-size: 11px; color: var(--text2); line-height: 1.6; margin-top: 8px; }
+
+        ::-webkit-scrollbar { width: 3px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 3px; }
+    
+        .img-fit { width:100%; height:100%; object-fit:cover; display:block; }
+        .product-img img, .list-item-icon img, .list-item img, .recipe-img img { width:100%; height:100%; object-fit:cover; display:block; }
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .product-card, .list-item, .news-article-card, .weather-main, .hero-banner, .card {
+            animation: slideUpFade 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="phone" id="phone">
+
+    <!-- STATUS BAR -->
+    <div class="status-bar">
+        <div class="status-time" id="statusTime">9:41</div>
+        <div class="status-icons">
+            <span>📶</span><span>📡</span><span>🔋</span>
+        </div>
+    </div>
+
+    <!-- APP BAR -->
+    <div class="app-bar">
+        <button class="app-bar-back" id="backBtn" onclick="goBack()">‹</button>
+        <div style="flex:1;">
+            <div class="app-bar-title" id="appBarTitle">Loading...</div>
+            <div class="app-bar-subtitle" id="appBarSub"></div>
+        </div>
+        <div id="appBarRight"></div>
+    </div>
+
+    <!-- BODY -->
+    <div class="app-body" id="appBody">
+        <div class="screen active" id="screen-home"></div>
+        <div class="screen" id="screen-detail"></div>
+        <div class="screen" id="screen-tab2"></div>
+        <div class="screen" id="screen-tab3"></div>
+    </div>
+
+    <!-- BOTTOM TABS -->
+    <div class="bottom-tabs" id="bottomTabs"></div>
+
+</div>
+
+<script>
+// ─── URL PARAMS ───
+const params = new URLSearchParams(location.search);
+const TEMPLATE = params.get('template') || 'todo';
+const PRIMARY = params.get('primary') || '#6366f1';
+const SECONDARY = params.get('secondary') || '#10b981';
+const APP_NAME = params.get('name') || 'Preview App';
+const SCALE = parseFloat(params.get('scale')) || 1;
+
+// Apply theme
+document.documentElement.style.setProperty('--primary', PRIMARY);
+document.documentElement.style.setProperty('--secondary', SECONDARY);
+document.documentElement.style.setProperty('--primary-dim', PRIMARY + '22');
+const phone = document.getElementById('phone');
+if (SCALE !== 1) {
+    phone.style.transform = `scale(${SCALE})`;
+    phone.style.transformOrigin = 'top left';
+}
+
+// Clock
+function updateTime() {
+    const now = new Date();
+    document.getElementById('statusTime').innerText = now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:false});
+}
+updateTime(); setInterval(updateTime, 30000);
+
+// ─── NAV STATE ───
+let currentScreen = 'home';
+let currentTab = 0;
+
+function setBar(title, sub, showBack, rightHtml) {
+    document.getElementById('appBarTitle').innerText = title;
+    document.getElementById('appBarSub').innerText = sub || '';
+    document.getElementById('backBtn').style.display = showBack ? 'flex' : 'none';
+    document.getElementById('appBarRight').innerHTML = rightHtml || '';
+}
+
+function showScreen(screenId, fromRight = true) {
+    const prev = document.querySelector('.screen.active');
+    if (prev) { prev.classList.remove('active'); }
+    const next = document.getElementById('screen-' + screenId);
+    next.classList.add('active');
+    if (fromRight) { next.classList.add('slide-in-right'); setTimeout(() => next.classList.remove('slide-in-right'), 350); }
+    currentScreen = screenId;
+}
+
+function goBack() { showScreen('home', false); }
+
+// ─── DATA ───
+const DATA = {
+    plain: [
+        {id:1, name:"Sample JSON Entry", type:"text", description:"This is how arbitrary JSON displays", metadata:{created:"2025-01-01",updated:"2025-01-15"}},
+        {id:2, name:"Another Record", tags:["demo","plain","json"], value:42, active:true, nested:{key:"value",count:100}},
+        {id:3, name:"Complex Structure", config:{debug:false,timeout:5000,retry:[1,2,3]}, data:[{a:1},{b:2}]}
+    ],
+    quran: {
+        surahs: [
+            { number:1, name:"Al-Fatihah", arabic:"الفاتحة", english:"The Opening", type:"Meccan", verses:[
+                {n:1, ar:"بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ", en:"In the name of Allah, the Entirely Merciful, the Especially Merciful."},
+                {n:2, ar:"ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ", en:"[All] praise is [due] to Allah, Lord of the worlds -"},
+                {n:3, ar:"ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ", en:"The Entirely Merciful, the Especially Merciful,"},
+                {n:4, ar:"مَٰلِكِ يَوۡمِ ٱلدِّينِ", en:"Sovereign of the Day of Recompense."},
+                {n:5, ar:"إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ", en:"It is You we worship and You we ask for help."},
+                {n:6, ar:"ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ", en:"Guide us to the straight path -"},
+                {n:7, ar:"صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ", en:"The path of those upon whom You have bestowed favor."}
+            ]},
+            { number:112, name:"Al-Ikhlas", arabic:"الإخلاص", english:"The Sincerity", type:"Meccan", verses:[
+                {n:1,ar:"قُلۡ هُوَ ٱللَّهُ أَحَدٌ",en:"Say, He is Allah, [who is] One,"},
+                {n:2,ar:"ٱللَّهُ ٱلصَّمَدُ",en:"Allah, the Eternal Refuge."},
+                {n:3,ar:"لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ",en:"He neither begets nor is born,"},
+                {n:4,ar:"وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ",en:"Nor is there to Him any equivalent."}
+            ]},
+            { number:113, name:"Al-Falaq", arabic:"الفلق", english:"The Daybreak", type:"Meccan", verses:[
+                {n:1,ar:"قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ",en:"Say, I seek refuge in the Lord of daybreak"},
+                {n:2,ar:"مِن شَرِّ مَا خَلَقَ",en:"From the evil of that which He created"},
+                {n:3,ar:"وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",en:"And from the evil of darkness when it settles"},
+                {n:4,ar:"وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِي ٱلۡعُقَدِ",en:"And from the evil of the blowers in knots"},
+                {n:5,ar:"وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",en:"And from the evil of an envier when he envies."}
+            ]},
+            { number:114, name:"An-Nas", arabic:"الناس", english:"Mankind", type:"Meccan", verses:[
+                {n:1,ar:"قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ",en:"Say, I seek refuge in the Lord of mankind,"},
+                {n:2,ar:"مَلِكِ ٱلنَّاسِ",en:"The Sovereign of mankind,"},
+                {n:3,ar:"إِلَٰهِ ٱلنَّاسِ",en:"The God of mankind,"},
+                {n:4,ar:"مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ",en:"From the evil of the retreating whisperer -"},
+                {n:5,ar:"ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ",en:"Who whispers into the breasts of mankind -"},
+                {n:6,ar:"مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ",en:"From among the jinn and mankind."}
+            ]}
+        ]
+    },
+    todo: {
+        tasks: [
+            {title:"Setup repository and CI/CD pipeline",cat:"Work",done:true},
+            {title:"Design user authentication flow",cat:"Work",done:false},
+            {title:"Write unit tests for API endpoints",cat:"Dev",done:false},
+            {title:"Buy groceries: milk, bread, eggs",cat:"Personal",done:false},
+            {title:"Read Chapter 5 of Clean Architecture",cat:"Study",done:true},
+            {title:"Go for a 30-minute morning run",cat:"Health",done:false},
+            {title:"Call mom for weekend plans",cat:"Personal",done:true},
+            {title:"Submit quarterly expense report",cat:"Work",done:false}
+        ]
+    },
+    ecommerce: {
+        products: [
+            {title:"AeroGlide Wireless Mouse",emoji:"🖱️",price:59.99,rating:4.6,desc:"16000 DPI gaming mouse, ultra-lightweight, silent switches.",reviews:128,category:"Peripherals"},
+            {title:"Vortex Mechanical Keyboard",emoji:"⌨️",price:119.50,rating:4.8,desc:"Hot-swap RGB keyboard with double-shot PBT keycaps.",reviews:94,category:"Peripherals"},
+            {title:"Horizon UltraWide Monitor",emoji:"🖥️",price:349.99,rating:4.7,desc:"34-inch curved 144Hz HDR gaming display.",reviews:67,category:"Displays"},
+            {title:"SonicWave ANC Headphones",emoji:"🎧",price:189.00,rating:4.5,desc:"40hr battery, active noise cancellation, spatial audio.",reviews:211,category:"Audio"},
+            {title:"NovaCharge 20K Powerbank",emoji:"🔋",price:39.99,rating:4.4,desc:"20000mAh, 22.5W PD, dual USB-C, LED display.",reviews:302,category:"Power"},
+            {title:"Prism RGB Mousepad XL",emoji:"🎮",price:24.99,rating:4.3,desc:"Micro-textured fabric, 12-zone RGB, waterproof.",reviews:189,category:"Accessories"}
+        ]
+    },
+    weather: {
+        locations: [
+            {city:"New York",country:"US",emoji:"🌆",temp:22,feels:20,condition:"Partly Cloudy",humidity:52,wind:14,uv:4,forecast:[
+                {day:"Mon",emoji:"☀️",high:24,low:16},{day:"Tue",emoji:"🌤️",high:22,low:15},{day:"Wed",emoji:"🌧️",high:17,low:12},{day:"Thu",emoji:"⛅",high:19,low:13}
+            ]},
+            {city:"London",country:"UK",emoji:"🌉",temp:14,feels:11,condition:"Light Showers",humidity:81,wind:22,uv:2,forecast:[
+                {day:"Mon",emoji:"🌧️",high:15,low:10},{day:"Tue",emoji:"⛅",high:16,low:11},{day:"Wed",emoji:"☀️",high:19,low:12},{day:"Thu",emoji:"🌤️",high:18,low:11}
+            ]},
+            {city:"Tokyo",country:"JP",emoji:"🗼",temp:18,feels:17,condition:"Clear Skies",humidity:60,wind:8,uv:5,forecast:[
+                {day:"Mon",emoji:"☀️",high:20,low:13},{day:"Tue",emoji:"⛅",high:18,low:12},{day:"Wed",emoji:"🌤️",high:21,low:14},{day:"Thu",emoji:"☀️",high:23,low:15}
+            ]},
+            {city:"Dubai",country:"UAE",emoji:"🏙️",temp:36,feels:38,condition:"Hot & Sunny",humidity:32,wind:11,uv:9,forecast:[
+                {day:"Mon",emoji:"☀️",high:37,low:28},{day:"Tue",emoji:"☀️",high:38,low:29},{day:"Wed",emoji:"⛅",high:35,low:27},{day:"Thu",emoji:"☀️",high:36,low:28}
+            ]}
+        ]
+    },
+    recipe: {
+        recipes: [
+            {name:"Classic Spaghetti Carbonara",emoji:"🍝",time:"20 mins",servings:3,cal:620,diff:"Medium",tags:["Italian","Pasta"],
+             ingredients:["12 oz Spaghetti","4 oz Guanciale or Pancetta","4 large Egg yolks","1 cup Pecorino Romano, grated","Fresh cracked black pepper","Kosher salt"],
+             steps:["Boil spaghetti in heavily salted water until al dente, reserving 1 cup pasta water.","Crisp guanciale in a dry pan over medium heat until golden and fat renders.","Whisk egg yolks, half the cheese, and pepper together in a bowl.","Drain pasta and add to pan off heat with guanciale. Quickly add egg mixture and pasta water.","Toss vigorously to emulsify into a creamy sauce. Plate and top with remaining cheese."]},
+            {name:"Avocado Toast Deluxe",emoji:"🥑",time:"8 mins",servings:2,cal:310,diff:"Easy",tags:["Breakfast","Vegan"],
+             ingredients:["2 thick sourdough slices","1 ripe Hass avocado","1 tsp lemon juice","Red pepper flakes","Cherry tomatoes","Everything Bagel seasoning"],
+             steps:["Toast sourdough until crispy and golden brown.","Mash avocado with lemon juice, salt, and black pepper in a bowl.","Spread avocado evenly over toast slices.","Top with halved cherry tomatoes, pepper flakes, and bagel seasoning."]},
+            {name:"Chocolate Lava Cakes",emoji:"🍫",time:"25 mins",servings:2,cal:480,diff:"Hard",tags:["Dessert","Chocolate"],
+             ingredients:["4 oz dark chocolate 70%","4 tbsp unsalted butter","1 large egg + 1 yolk","2 tbsp caster sugar","1 tbsp flour","Pinch of salt"],
+             steps:["Preheat oven to 200°C. Grease 2 ramekins with butter and dust with cocoa.","Melt chocolate and butter together, stir until smooth. Cool slightly.","Whisk eggs, yolk, and sugar until pale and thick, about 2 minutes.","Fold chocolate into egg mixture, add flour and salt. Divide into ramekins.","Bake 11-13 minutes. Edges set but center jiggles. Serve immediately."]}
+        ]
+    },
+    expense: {
+        budget: 1200,
+        spent: 843,
+        categories: [
+            {name:"Food & Dining",emoji:"🍽️",amount:245,color:"#6366f1"},
+            {name:"Transport",emoji:"🚗",amount:112,color:"#10b981"},
+            {name:"Entertainment",emoji:"🎮",amount:89,color:"#f59e0b"},
+            {name:"Bills & Utilities",emoji:"⚡",amount:210,color:"#3b82f6"},
+            {name:"Groceries",emoji:"🛒",amount:187,color:"#8b5cf6"}
+        ],
+        transactions: [
+            {title:"Starbucks Grande Latte",cat:"Food",emoji:"☕",amount:-6.20,date:"Today"},
+            {title:"Uber Ride to Airport",cat:"Transport",emoji:"🚕",amount:-28.50,date:"Today"},
+            {title:"Freelance Invoice #047",cat:"Income",emoji:"💼",amount:+850.00,date:"Yesterday"},
+            {title:"Netflix Premium",cat:"Entertainment",emoji:"🎬",amount:-17.99,date:"May 18"},
+            {title:"Whole Foods Weekly",cat:"Groceries",emoji:"🛒",amount:-112.30,date:"May 17"},
+            {title:"Electricity Bill",cat:"Bills",emoji:"⚡",amount:-85.00,date:"May 15"},
+            {title:"Spotify Premium",cat:"Entertainment",emoji:"🎵",amount:-9.99,date:"May 14"},
+            {title:"Gas Station Fill-up",cat:"Transport",emoji:"⛽",amount:-54.20,date:"May 12"}
+        ]
+    },
+    fitness: {
+        workouts: [
+            {name:"Morning HIIT Blast",emoji:"🔥",duration:"25 min",calories:310,diff:"High",exercises:[
+                {name:"Jumping Jacks",sets:3,reps:40,rest:"30s"},
+                {name:"High Knees Sprint",sets:3,reps:45,rest:"30s"},
+                {name:"Burpees",sets:3,reps:15,rest:"45s"},
+                {name:"Mountain Climbers",sets:3,reps:30,rest:"30s"},
+                {name:"Jump Squats",sets:3,reps:20,rest:"45s"}
+            ]},
+            {name:"Power Strength Day",emoji:"💪",duration:"45 min",calories:380,diff:"High",exercises:[
+                {name:"Barbell Squat",sets:5,reps:"5x5",rest:"90s"},
+                {name:"Romanian Deadlift",sets:4,reps:8,rest:"90s"},
+                {name:"Dumbbell Press",sets:4,reps:10,rest:"75s"},
+                {name:"Lat Pulldown",sets:4,reps:12,rest:"60s"},
+                {name:"Standing Calf Raises",sets:4,reps:15,rest:"45s"}
+            ]},
+            {name:"Yoga & Mobility Flow",emoji:"🧘",duration:"40 min",calories:110,diff:"Low",exercises:[
+                {name:"Downward Facing Dog",sets:1,reps:"2 min",rest:"0s"},
+                {name:"Warrior II Hold",sets:3,reps:"30s",rest:"15s"},
+                {name:"Hip Flexor Stretch",sets:3,reps:"45s",rest:"15s"},
+                {name:"Cat-Cow Flow",sets:1,reps:"3 min",rest:"0s"}
+            ]}
+        ]
+    },
+    quiz: {
+        questions: [
+            {q:"Which programming language is Flutter primarily written in?",opts:["Java","Swift","Dart","C++"],ans:"Dart"},
+            {q:"Who created the Linux kernel in 1991?",opts:["Bill Gates","Linus Torvalds","Richard Stallman","Dennis Ritchie"],ans:"Linus Torvalds"},
+            {q:"What does CSS stand for?",opts:["Computer Style Sheets","Cascading Style Sheets","Creative Style System","Colorful Styling Syntax"],ans:"Cascading Style Sheets"},
+            {q:"Which data structure uses LIFO (Last In First Out)?",opts:["Queue","Tree","Stack","Linked List"],ans:"Stack"},
+            {q:"What HTTP status code means 'Not Found'?",opts:["200","301","403","404"],ans:"404"},
+            {q:"Which company created TypeScript?",opts:["Google","Facebook","Microsoft","Apple"],ans:"Microsoft"}
+        ]
+    },
+    notes: {
+        notes: [
+            {title:"Project Architecture Notes",content:"Multi-tenant build system using ThreadPoolExecutor with 6 workers. Each tenant gets isolated scaffold copy with injected AppConfig.",color:"#6366f122",textColor:"#a5b4fc",date:"Today"},
+            {title:"Weekly Goals",content:"- Finish PDC assignment 3\n- Go to gym 4x\n- Read 30 pages daily\n- Call parents",color:"#10b98122",textColor:"#6ee7b7",date:"Today"},
+            {title:"Book Recommendations",content:"1. Clean Architecture\n2. Designing Data-Intensive Apps\n3. The Pragmatic Programmer\n4. Domain-Driven Design",color:"#f59e0b22",textColor:"#fbbf24",date:"Yesterday"},
+            {title:"Grocery List",content:"- Almond milk\n- Whole grain oats\n- Organic honey\n- Fuji apples\n- Baby spinach\n- Greek yogurt",color:"#ef444422",textColor:"#fca5a5",date:"Yesterday"},
+            {title:"Travel Plans",content:"Potential trip to Turkey in July. Need to check visa requirements, flight prices, and hotel options in Istanbul.",color:"#8b5cf622",textColor:"#c4b5fd",date:"May 18"},
+            {title:"Meeting Summary",content:"Discussed Q3 OKRs. Key focus areas: performance optimization, user onboarding, and mobile app redesign.",color:"#3b82f622",textColor:"#93c5fd",date:"May 17"}
+        ]
+    },
+    news: {
+        categories: ["All", "Tech", "Science", "Business", "Sports"],
+        articles: [
+            {title:"Flutter 4.0 Brings WebAssembly Compilation",cat:"Tech",emoji:"📱",author:"Brad Stone",date:"2 hours ago",excerpt:"Google announces major Flutter update with native WebAssembly support, bringing near-native web performance to Flutter apps.",content:"The Flutter team today released version 4.0, featuring a complete overhaul of the web compilation pipeline. Apps now compile to optimized WebAssembly bytecode, reducing initial load times by up to 60% and delivering smooth 120fps animations on modern browsers."},
+            {title:"Quantum Computing Achieves 1000 Qubit Milestone",cat:"Science",emoji:"⚛️",author:"Dr. Elena Chase",date:"5 hours ago",excerpt:"IBM's quantum team reports stable 1000-qubit logical operations with dramatically reduced error rates.",content:"In a landmark achievement, IBM Research has demonstrated stable quantum computation at the 1000-qubit scale. Error rates have dropped to 0.1%, making practical quantum advantage achievable for optimization problems within the next 2 years."},
+            {title:"Tesla Unveils Full Self-Driving Hardware 5.0",cat:"Tech",emoji:"🚗",author:"Mike Rivers",date:"1 day ago",excerpt:"New AI chip delivers 10x improvement in processing power over previous generation hardware.",content:"Tesla's latest FSD hardware generation features dual custom AI accelerators producing 2000 TOPS of inference power. The new system enables real-time 4D scene reconstruction and predictive traffic modeling."},
+            {title:"SpaceX Starship Completes First Commercial Mission",cat:"Science",emoji:"🚀",author:"Sarah Park",date:"1 day ago",excerpt:"Starship successfully deploys 80 Starlink Gen3 satellites and returns safely to catch platform.",content:"SpaceX's Starship has completed its first fully commercial mission, deploying a record 80 next-generation Starlink satellites to low Earth orbit before making a perfect return landing caught by the mechanical arms of the launch tower."},
+            {title:"Apple Reports Record Services Revenue",cat:"Business",emoji:"🍎",author:"James Wu",date:"2 days ago",excerpt:"App Store, Apple TV+, and iCloud drive unprecedented $26B quarterly services revenue.",content:"Apple's services segment continues its explosive growth trajectory, with the App Store alone generating over $11 billion in commissions during Q2 2026. The company now has over 1.2 billion paid subscriptions across all service categories."},
+            {title:"Manchester City Wins Champions League",cat:"Sports",emoji:"⚽",author:"David Carrington",date:"3 days ago",excerpt:"Haaland scores hat-trick as City defeats Bayern Munich 4-1 in Berlin final.",content:"In a dominant display at the Olympiastadion Berlin, Manchester City claimed their fourth consecutive Champions League title. Erling Haaland was once again the standout performer, netting three goals in a brilliant individual performance."}
+        ]
+    }
+};
+
+// ─── INIT ───
+const d = DATA[TEMPLATE] || DATA.todo;
+let quizIndex = 0, quizScore = 0, quizAnswered = false;
+let selectedCity = 0, selectedWorkout = 0, cartItems = [], checkedIngredients = {}, selectedRecipe = 0;
+
+function initApp() {
+    document.getElementById('appBarTitle').innerText = APP_NAME;
+    buildTabs();
+    renderHome();
+}
+
+// ─── TABS ───
+const TAB_CONFIGS = {
+    plain:    [{icon:'✨',label:'Data'},{icon:'📊',label:'Stats'},{icon:'🔍',label:'Search'}],
+    quran:    [{icon:'📖',label:'Quran'},{icon:'🔖',label:'Saved'},{icon:'⚙️',label:'Settings'}],
+    todo:     [{icon:'✅',label:'Tasks'},{icon:'📊',label:'Stats'},{icon:'➕',label:'New'}],
+    ecommerce:[{icon:'🏠',label:'Home'},{icon:'🔍',label:'Browse'},{icon:'🛒',label:'Cart'}],
+    weather:  [{icon:'🌤️',label:'Today'},{icon:'🗺️',label:'Cities'},{icon:'⚠️',label:'Alerts'}],
+    recipe:   [{icon:'🍳',label:'Recipes'},{icon:'❤️',label:'Saved'},{icon:'👨‍🍳',label:'My Kitchen'}],
+    expense:  [{icon:'📊',label:'Summary'},{icon:'💳',label:'Transactions'},{icon:'🎯',label:'Budgets'}],
+    fitness:  [{icon:'💪',label:'Workouts'},{icon:'📈',label:'Progress'},{icon:'👤',label:'Profile'}],
+    quiz:     [{icon:'🧠',label:'Quiz'},{icon:'🏆',label:'Scores'},{icon:'📚',label:'Topics'}],
+    notes:    [{icon:'📝',label:'Notes'},{icon:'🏷️',label:'Tags'},{icon:'🔍',label:'Search'}],
+    news:     [{icon:'📰',label:'Feed'},{icon:'🔖',label:'Saved'},{icon:'🔔',label:'Alerts'}]
+};
+
+function buildTabs() {
+    const tabs = TAB_CONFIGS[TEMPLATE] || TAB_CONFIGS.todo;
+    const bar = document.getElementById('bottomTabs');
+    bar.innerHTML = '';
+    tabs.forEach((t, i) => {
+        const item = document.createElement('div');
+        item.className = 'tab-item' + (i === 0 ? ' active' : '');
+        item.id = 'tab-' + i;
+        item.onclick = () => switchTab(i);
+        item.innerHTML = `<div class="tab-icon">${t.icon}</div><div class="tab-label">${t.label}</div>`;
+        bar.appendChild(item);
+    });
+}
+
+function switchTab(i) {
+    currentTab = i;
+    document.querySelectorAll('.tab-item').forEach((t, j) => t.classList.toggle('active', j === i));
+    // Reset to home screen first
+    document.querySelectorAll('.screen').forEach(s => { s.classList.remove('active'); s.innerHTML = ''; });
+    document.getElementById('backBtn').style.display = 'none';
+    document.getElementById('screen-home').classList.add('active');
+    if (i === 0) renderHome();
+    else renderTab(i);
+}
+
+function renderTab(i) {
+    const screen = document.getElementById('screen-home');
+    screen.innerHTML = '';
+    const templates = {
+        plain: [null, renderPlainStats, renderPlainSearch],
+        todo: [null, renderTodoStats, renderTodoNew],
+        quran: [null, renderQuranSaved, renderQuranSettings],
+        ecommerce: [null, renderEcommerceBrowse, renderCart],
+        weather: [null, renderWeatherCities, renderWeatherAlerts],
+        expense: [null, renderTransactions, renderBudgets],
+        fitness: [null, renderFitnessProgress, renderFitnessProfile],
+        quiz: [null, renderQuizScores, renderQuizTopics],
+        notes: [null, renderNotesTags, renderNotesSearch],
+        news: [null, renderNewsSaved, renderNewsAlerts]
+    };
+    const fns = templates[TEMPLATE] || [];
+    if (fns[i]) fns[i](screen);
+}
+
+// ─── RENDER HOME ───
+function renderHome() {
+    const s = document.getElementById('screen-home');
+    s.innerHTML = '';
+    setBar(APP_NAME, '', false, '');
+    const fns = {
+        plain: renderPlainHome,
+        quran: renderQuranHome, todo: renderTodoHome, ecommerce: renderEcommerceHome,
+        weather: renderWeatherHome, recipe: renderRecipeHome, expense: renderExpenseHome,
+        fitness: renderFitnessHome, quiz: renderQuizHome, notes: renderNotesHome, news: renderNewsHome
+    };
+    if (fns[TEMPLATE]) fns[TEMPLATE](s);
+}
+
+// ═══════════════════════════════════════════════════
+// ──── PLAIN JSON VIEWER ────
+// ═══════════════════════════════════════════════════
+let plainNavStack = [];
+
+function renderPlainHome(s) {
+    const rootData = Array.isArray(d) ? d : (d.items || d.data || d);
+    plainNavStack = [{ path: APP_NAME || 'Data Viewer', data: rootData }];
+    renderPlainStackNode();
+}
+
+function renderPlainStackNode() {
+    const current = plainNavStack[plainNavStack.length - 1];
+    const depth = plainNavStack.length - 1;
+    const isRoot = depth === 0;
+    
+    document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+    
+    let screenId = 'screen-plain-' + depth;
+    let s = document.getElementById(screenId);
+    if (!s) {
+        s = document.createElement('div');
+        s.className = 'screen';
+        s.id = screenId;
+        document.getElementById('appBody').appendChild(s);
+    }
+    
+    const title = current.path;
+    setBar(APP_NAME, title, !isRoot, '');
+    
+    const backBtn = document.getElementById('backBtn');
+    if (!isRoot) {
+        backBtn.onclick = () => {
+            plainNavStack.pop();
+            renderPlainStackNode();
+        };
+    } else {
+        backBtn.onclick = goBack;
+    }
+
+    let html = '';
+    
+    if (Array.isArray(current.data)) {
+        html += `<div class="search-bar-wrap" style="padding:12px 16px;"><input class="search-bar" style="margin:0;width:100%;" placeholder="Search ${current.data.length} items..." oninput="searchPlainNode(this.value, '${screenId}')"></div>`;
+        html += `<div class="plain-list-container" style="padding:0 16px;">`;
+        current.data.forEach((item, idx) => {
+            let itemTitle = 'Item ' + (idx + 1);
+            let itemSub = '';
+            if (typeof item === 'object' && item !== null) {
+                const keys = Object.keys(item);
+                itemTitle = item.id || item.title || item.name || item.label || keys[0] || itemTitle;
+                const subKeys = keys.filter(k => k !== 'id' && k !== 'title' && k !== 'name' && k !== 'label' && typeof item[k] !== 'object');
+                if (subKeys.length > 0) itemSub = String(item[subKeys[0]]).substring(0, 40);
+                if (subKeys.length > 1) itemSub += ' · ' + String(item[subKeys[1]]).substring(0, 40);
+            } else {
+                itemTitle = String(item);
+            }
+            html += `<div class="list-item plain-node-item" data-raw='${JSON.stringify(item).replace(/'/g, "&apos;").replace(/</g, "&lt;")}' onclick="pushPlainNode('${idx}')" style="cursor:pointer;background:rgba(255,255,255,0.03);border-radius:12px;margin-bottom:8px;border:1px solid var(--border);">
+                <div class="item-icon" style="width:32px;height:32px;border-radius:8px;background:rgba(99,102,241,0.1);color:var(--primary);font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${idx + 1}</div>
+                <div class="list-item-body" style="margin-left:12px;flex:1;">
+                    <h4 style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px;">${itemTitle}</h4>
+                    ${itemSub ? `<p style="font-size:11px;color:var(--text3);">${itemSub}</p>` : ''}
+                </div>
+                <span style="color:var(--text3);font-size:18px;">›</span>
+            </div>`;
+        });
+        html += `</div>`;
+    } else if (typeof current.data === 'object' && current.data !== null) {
+        html += `<div style="padding:16px;">`;
+        const entries = Object.entries(current.data);
+        entries.forEach(([k, v]) => {
+            if (typeof v === 'object' && v !== null) {
+                const count = Array.isArray(v) ? v.length + ' items' : Object.keys(v).length + ' properties';
+                html += `<div class="list-item" onclick="pushPlainNode('${k}')" style="cursor:pointer;background:rgba(99,102,241,0.05);border-radius:12px;margin-bottom:12px;border:1px solid rgba(99,102,241,0.2);">
+                    <div class="item-icon" style="width:36px;height:36px;border-radius:10px;background:var(--primary);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;">📂</div>
+                    <div class="list-item-body" style="margin-left:12px;flex:1;">
+                        <h4 style="color:var(--text);font-size:15px;font-weight:700;margin-bottom:2px;">${k}</h4>
+                        <p style="font-size:11px;color:var(--text3);">${count}</p>
+                    </div>
+                    <span style="color:var(--primary);font-size:18px;">›</span>
+                </div>`;
+            } else {
+                html += `<div style="margin-bottom:16px;">
+                    <h3 style="font-size:11px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">${k}</h3>
+                    <div style="font-size:14px;color:var(--text);background:rgba(255,255,255,0.03);padding:14px;border-radius:12px;border:1px solid var(--border);word-break:break-word;line-height:1.6;">${v !== null ? String(v) : '<span style="opacity:0.5;">null</span>'}</div>
+                </div>`;
+            }
+        });
+        html += `</div>`;
+    } else {
+        html += `<div style="padding:24px;text-align:center;font-size:16px;line-height:1.6;color:var(--text2);">${current.data}</div>`;
+    }
+    
+    s.innerHTML = html;
+    s.classList.add('active');
+}
+
+window.pushPlainNode = function(key) {
+    const current = plainNavStack[plainNavStack.length - 1];
+    plainNavStack.push({ path: key, data: current.data[key] });
+    renderPlainStackNode();
+};
+
+window.searchPlainNode = function(val, screenId) {
+    const q = val.toLowerCase();
+    const items = document.getElementById(screenId).querySelectorAll('.plain-node-item');
+    items.forEach(el => {
+        const raw = el.getAttribute('data-raw').toLowerCase();
+        el.style.display = raw.includes(q) ? 'flex' : 'none';
+    });
+};
+
+function renderPlainStats(s) {
+    setBar(APP_NAME, 'Statistics', false, '');
+    const items = Array.isArray(d) ? d : (d.items || d.data || [d]);
+    const totalFields = items.reduce((sum, item) => sum + Object.keys(item).length, 0);
+    const avgFields = items.length > 0 ? (totalFields / items.length).toFixed(1) : 0;
+    
+    let typeStats = { objects: 0, arrays: 0, strings: 0, numbers: 0, booleans: 0, nulls: 0 };
+    items.forEach(item => {
+        Object.values(item).forEach(v => {
+            if (Array.isArray(v)) typeStats.arrays++;
+            else if (v === null) typeStats.nulls++;
+            else if (typeof v === 'boolean') typeStats.booleans++;
+            else if (typeof v === 'number') typeStats.numbers++;
+            else if (typeof v === 'string') typeStats.strings++;
+            else if (typeof v === 'object') typeStats.objects++;
+        });
+    });
+    
+    s.innerHTML = `
+        <div style="padding:16px;">
+            <div style="background:linear-gradient(135deg,rgba(99,102,241,0.15),rgba(139,92,246,0.1));border-radius:12px;padding:16px;margin-bottom:16px;">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                    <div>
+                        <div style="font-size:24px;font-weight:800;color:var(--primary);">${items.length}</div>
+                        <div style="font-size:11px;color:var(--text2);margin-top:4px;">Total Items</div>
+                    </div>
+                    <div>
+                        <div style="font-size:24px;font-weight:800;color:var(--secondary);">${totalFields}</div>
+                        <div style="font-size:11px;color:var(--text2);margin-top:4px;">Total Fields</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-title">Data Types Distribution</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div class="list-item"><div class="item-icon" style="background:rgba(86,239,172,0.1);color:#86efac;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:8px;">📝</div><div class="list-item-body" style="margin-left:12px;"><h4 style="font-size:16px;">${typeStats.strings}</h4><p style="font-size:11px;">Strings</p></div></div>
+                <div class="list-item"><div class="item-icon" style="background:rgba(165,243,252,0.1);color:#a5f3fc;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:8px;">🔢</div><div class="list-item-body" style="margin-left:12px;"><h4 style="font-size:16px;">${typeStats.numbers}</h4><p style="font-size:11px;">Numbers</p></div></div>
+                <div class="list-item"><div class="item-icon" style="background:rgba(252,211,77,0.1);color:#fcd34d;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:8px;">✓</div><div class="list-item-body" style="margin-left:12px;"><h4 style="font-size:16px;">${typeStats.booleans}</h4><p style="font-size:11px;">Booleans</p></div></div>
+                <div class="list-item"><div class="item-icon" style="background:rgba(196,181,253,0.1);color:#c4b5fd;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:8px;">[]</div><div class="list-item-body" style="margin-left:12px;"><h4 style="font-size:16px;">${typeStats.arrays}</h4><p style="font-size:11px;">Arrays</p></div></div>
+            </div>
+        </div>`;
+}
+
+function renderPlainSearch(s) {
+    setBar(APP_NAME, 'Global Search', false, '');
+    s.innerHTML = `<div style="padding:16px;"><input class="search-bar" style="margin:0;width:100%;" placeholder="🔍 Deep search all data..." oninput="deepSearchPlain(this.value, this.closest('.screen'))"><div id="plainSearchResults" style="margin-top:16px;"><div style="text-align:center;color:var(--text3);font-size:12px;margin-top:40px;">Type to search across all keys and values...</div></div></div>`;
+}
+
+window.deepSearchPlain = function(val, s) {
+    const res = s.querySelector('#plainSearchResults');
+    if (!val) { res.innerHTML = '<div style="text-align:center;color:var(--text3);font-size:12px;margin-top:40px;">Type to search across all keys and values...</div>'; return; }
+    
+    const q = val.toLowerCase();
+    const items = Array.isArray(d) ? d : (d.items || d.data || [d]);
+    const matches = [];
+    
+    items.forEach((item, idx) => {
+        const str = JSON.stringify(item).toLowerCase();
+        if (str.includes(q)) matches.push({ item, idx });
+    });
+    
+    if (matches.length === 0) {
+        res.innerHTML = '<div style="text-align:center;color:var(--text3);font-size:12px;margin-top:40px;">No results found</div>';
+        return;
+    }
+    
+    res.innerHTML = matches.slice(0, 50).map(m => {
+        const keys = Object.keys(m.item || {});
+        let title = m.item.title || m.item.name || m.item.label || keys[0] || 'Item ' + (m.idx + 1);
+        if (typeof m.item !== 'object') title = String(m.item);
+        return `<div class="list-item" onclick="switchTab(0); setTimeout(()=>pushPlainNode('${m.idx}'),100)" style="cursor:pointer;background:rgba(255,255,255,0.03);border-radius:12px;margin-bottom:8px;border:1px solid var(--border);">
+            <div class="item-icon" style="width:32px;height:32px;border-radius:8px;background:rgba(99,102,241,0.1);color:var(--primary);font-weight:700;display:flex;align-items:center;justify-content:center;">${m.idx + 1}</div>
+            <div class="list-item-body" style="margin-left:12px;flex:1;">
+                <h4 style="font-size:14px;font-weight:600;">${title}</h4>
+                <p style="font-size:11px;color:var(--text2);">Matched in record</p>
+            </div>
+            <span style="color:var(--text3);font-size:18px;">›</span>
+        </div>`;
+    }).join('');
+}
+
+// ═══════════════════════════════════════════════════
+// ──── QURAN ────
+// ═══════════════════════════════════════════════════
+function renderQuranHome(s) {
+    setBar(APP_NAME, 'Quran Reader', false, `<button class="app-bar-action">🔍</button>`);
+    let html = `<div style="background:linear-gradient(135deg,rgba(99,102,241,0.2),rgba(139,92,246,0.2));margin:12px 16px;border-radius:16px;padding:16px;border:1px solid rgba(99,102,241,0.2);">
+        <div style="font-size:11px;color:var(--text2);margin-bottom:4px;">Last Read</div>
+        <div style="font-size:16px;font-weight:800;">Surah Al-Baqarah</div>
+        <div style="font-size:11px;color:var(--text2);margin-top:4px;">Verse 255 • Al-Kursi</div>
+        <div style="display:flex;gap:8px;margin-top:12px;">
+            <button style="padding:6px 16px;background:var(--primary);color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:Inter,sans-serif;">Continue</button>
+            <button style="padding:6px 16px;background:rgba(255,255,255,0.06);color:var(--text);border:1px solid var(--border);border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:Inter,sans-serif;">Bookmarks</button>
+        </div>
+    </div>
+    <div class="section-title">All Surahs</div>
+    <input class="search-bar" placeholder="Search surahs..." oninput="searchQuran(this.value, this.closest('.screen'))">`;
+    s.innerHTML = html;
+    renderQuranList(s, '');
+}
+
+function renderQuranList(s, search) {
+    let container = s.querySelector('.quran-list');
+    if (!container) {
+        container = document.createElement('div'); container.className = 'quran-list'; s.appendChild(container);
+    }
+    container.innerHTML = '';
+    const surahs = d.surahs.filter(su => su.name.toLowerCase().includes(search.toLowerCase()) || su.english.toLowerCase().includes(search.toLowerCase()));
+    surahs.forEach(su => {
+        const item = document.createElement('div');
+        item.className = 'list-item';
+        item.onclick = () => openSurah(su);
+        item.innerHTML = `
+            <div class="list-item-icon" style="background:rgba(99,102,241,0.12);color:var(--primary);font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;">${su.number}</div>
+            <div class="list-item-body">
+                <h4>${su.name}</h4>
+                <p>${su.english} · ${su.verses.length} Verses · ${su.type}</p>
+            </div>
+            <span style="font-family:'Noto Naskh Arabic',serif;font-size:16px;color:var(--text2);">${su.arabic}</span>
+        `;
+        container.appendChild(item);
+    });
+}
+
+window.searchQuran = (val, parent) => renderQuranList(parent, val);
+
+function openSurah(su) {
+    setBar(su.name, su.english + ' · ' + su.verses.length + ' Verses', true, '');
+    document.getElementById('backBtn').style.display = 'flex';
+    const ds = document.getElementById('screen-detail');
+    ds.innerHTML = `
+        <div style="background:linear-gradient(135deg,rgba(99,102,241,0.1),rgba(139,92,246,0.1));padding:16px;margin:12px 16px;border-radius:14px;border:1px solid rgba(99,102,241,0.2);text-align:center;">
+            <div style="font-family:'Noto Naskh Arabic',serif;font-size:24px;color:var(--text);">${su.arabic}</div>
+            <div style="font-size:11px;color:var(--text2);margin-top:4px;">${su.english} · ${su.type}</div>
+        </div>
+        <div style="padding:0 16px;font-size:11px;color:var(--text2);text-align:center;margin-bottom:8px;">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>
+        ${su.verses.map(v => `
+        <div class="verse-row" style="padding:12px 16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span class="verse-num">${v.n}</span>
+                <span style="font-family:'Noto Naskh Arabic',serif;font-size:18px;color:var(--text);line-height:2;direction:rtl;flex:1;margin:0 12px;text-align:right;">${v.ar}</span>
+            </div>
+            <div class="verse-translation">${v.en}</div>
+        </div>`).join('')}
+    `;
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('backBtn').style.display = 'flex';
+    ds.classList.add('active');
+    ds.classList.add('slide-in-right');
+    setTimeout(() => ds.classList.remove('slide-in-right'), 350);
+}
+
+function renderQuranSaved(s) {
+    s.innerHTML = `<div class="section-title">Bookmarked Verses</div>
+    <div class="list-item"><div class="list-item-icon" style="background:rgba(99,102,241,0.12);">🔖</div><div class="list-item-body"><h4>Al-Baqarah : 255</h4><p>Al-Kursi — The Throne Verse</p></div></div>
+    <div class="list-item"><div class="list-item-icon" style="background:rgba(99,102,241,0.12);">🔖</div><div class="list-item-body"><h4>Al-Ikhlas : Full Surah</h4><p>Surah 112 — The Sincerity</p></div></div>
+    <div class="list-item"><div class="list-item-icon" style="background:rgba(99,102,241,0.12);">🔖</div><div class="list-item-body"><h4>Yasin : 1-5</h4><p>Surah 36 — Opening verses</p></div></div>`;
+}
+function renderQuranSettings(s) {
+    s.innerHTML = `<div class="section-title">Reading Settings</div>
+    <div class="card"><div class="card-title">Display Options</div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+        ${['Show Arabic Text','Show Translation','Show Transliteration','Auto-Scroll','Night Mode'].map(l=>`<div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13px;">${l}</span><div style="width:40px;height:22px;background:var(--primary);border-radius:11px;position:relative;cursor:pointer;"><div style="position:absolute;right:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%;"></div></div></div>`).join('')}
+    </div></div>`;
+}
+
+// ═══════════════════════════════════════════════════
+// ──── TODO ────
+// ═══════════════════════════════════════════════════
+let todoChecks = {};
+function renderTodoHome(s) {
+    setBar('Tasks', 'My Daily Planner', false, `<button class="app-bar-action">➕</button>`);
+    const done = d.tasks.filter(t => t.done || todoChecks[t.title]).length;
+    s.innerHTML = `
+    <div style="background:linear-gradient(135deg,rgba(99,102,241,0.15),rgba(16,185,129,0.1));margin:12px 16px;border-radius:16px;padding:16px;border:1px solid rgba(99,102,241,0.2);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div><div style="font-size:20px;font-weight:800;">${done}/${d.tasks.length}</div><div style="font-size:11px;color:var(--text2);">Tasks completed today</div></div>
+            <div style="width:52px;height:52px;position:relative;"><svg viewBox="0 0 52 52" style="transform:rotate(-90deg);width:52px;height:52px;">
+                <circle cx="26" cy="26" r="22" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="5"/>
+                <circle cx="26" cy="26" r="22" fill="none" stroke="var(--primary)" stroke-width="5" stroke-dasharray="${(done/d.tasks.length*138).toFixed(0)} 138" stroke-linecap="round"/>
+            </svg><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;">${Math.round(done/d.tasks.length*100)}%</div></div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:${done/d.tasks.length*100}%;background:linear-gradient(90deg,var(--primary),var(--secondary));"></div></div>
+    </div>
+    <div style="display:flex;gap:8px;padding:4px 16px 8px;overflow-x:auto;">
+        ${['All','Work','Dev','Personal','Study','Health'].map(c=>`<button onclick="filterTodo('${c}',this.parentElement.parentElement)" style="padding:5px 14px;background:${c==='All'?'var(--primary)':'rgba(255,255,255,0.05)'};color:${c==='All'?'#fff':'var(--text2)'};border:1px solid ${c==='All'?'var(--primary)':'var(--border)'};border-radius:20px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:Inter,sans-serif;">${c}</button>`).join('')}
+    </div>
+    <div class="todo-list"></div>`;
+    renderTodoList(s, 'All');
+}
+
+function filterTodo(cat, parent) {
+    parent.querySelectorAll('div:first-of-type button').forEach(b => {
+        const active = b.innerText === cat;
+        b.style.background = active ? 'var(--primary)' : 'rgba(255,255,255,0.05)';
+        b.style.color = active ? '#fff' : 'var(--text2)';
+        b.style.borderColor = active ? 'var(--primary)' : 'var(--border)';
+    });
+    renderTodoList(parent, cat);
+}
+
+function renderTodoList(parent, cat) {
+    let list = parent.querySelector('.todo-list');
+    if (!list) { list = document.createElement('div'); list.className = 'todo-list'; parent.appendChild(list); }
+    list.innerHTML = '';
+    const tasks = cat === 'All' ? d.tasks : d.tasks.filter(t => t.cat === cat);
+    tasks.forEach(t => {
+        const done = t.done || todoChecks[t.title];
+        const item = document.createElement('div');
+        item.style.cssText = 'display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);cursor:pointer;';
+        item.onclick = () => { todoChecks[t.title] = !todoChecks[t.title]; renderHome(); };
+        item.innerHTML = `
+            <div style="width:22px;height:22px;border-radius:7px;border:1.5px solid ${done?'var(--secondary)':'var(--border)'};background:${done?'var(--secondary)':'transparent'};display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s;">${done?'<span style="color:#000;font-size:12px;font-weight:800;">✓</span>':''}</div>
+            <div style="flex:1;"><div style="font-size:13px;font-weight:600;${done?'text-decoration:line-through;color:var(--text3);':''}">${t.title}</div></div>
+            <span class="badge" style="background:rgba(99,102,241,0.1);color:var(--text2);font-size:9px;font-weight:700;">${t.cat}</span>`;
+        list.appendChild(item);
+    });
+}
+
+function renderTodoStats(s) {
+    const done = Object.keys(todoChecks).length + d.tasks.filter(t=>t.done).length;
+    s.innerHTML = `<div class="stat-row" style="margin-top:16px;">
+        <div class="stat-mini"><div class="stat-mini-val" style="color:var(--primary);">${d.tasks.length}</div><div class="stat-mini-lbl">Total</div></div>
+        <div class="stat-mini"><div class="stat-mini-val" style="color:var(--secondary);">${done}</div><div class="stat-mini-lbl">Done</div></div>
+        <div class="stat-mini"><div class="stat-mini-val" style="color:var(--orange,#f59e0b);">${d.tasks.length-done}</div><div class="stat-mini-lbl">Pending</div></div>
+    </div>
+    <div class="card" style="margin-top:16px;"><div class="card-title">By Category</div>
+    ${['Work','Dev','Personal','Study','Health'].map(c=>{const total=d.tasks.filter(t=>t.cat===c).length;const done=d.tasks.filter(t=>t.cat===c&&(t.done||todoChecks[t.title])).length;return `<div class="progress-row"><div class="progress-label"><span>${c}</span><strong>${done}/${total}</strong></div><div class="progress-track"><div class="progress-fill" style="width:${total?done/total*100:0}%;background:var(--primary);"></div></div></div>`;}).join('')}
+    </div>`;
+}
+function renderTodoNew(s) {
+    s.innerHTML = `<div style="padding:16px;"><div class="form-label-s" style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Task Title</div><input style="width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:12px;padding:12px 14px;color:var(--text);font-size:14px;outline:none;font-family:Inter,sans-serif;" placeholder="Enter task description..."><div style="margin-top:12px;font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Category</div><div style="display:flex;flex-wrap:wrap;gap:8px;">${['Work','Dev','Personal','Study','Health','Chores'].map(c=>`<button style="padding:6px 14px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:20px;font-size:12px;font-weight:600;color:var(--text2);cursor:pointer;font-family:Inter,sans-serif;">${c}</button>`).join('')}</div><button style="width:100%;margin-top:20px;padding:13px;background:var(--primary);border:none;border-radius:12px;color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:Inter,sans-serif;">Add Task</button></div>`;
+}
+
+// ═══════════════════════════════════════════════════
+// ──── ECOMMERCE ────
+// ═══════════════════════════════════════════════════
+function renderEcommerceHome(s) {
+    setBar('Store', 'Discover Products', false, `<button class="app-bar-action" onclick="switchTab(2)">🛒 ${cartItems.length||''}</button>`);
+    const catIcons = {Peripherals:'🖱️',Displays:'🖥️',Audio:'🎧',Power:'🔋',Accessories:'🎮'};
+    const cats = [...new Set(d.products.map(p=>p.category))];
+    s.innerHTML = `
+    <div style="padding:10px 16px;">
+        <input class="search-bar" style="margin:0;" placeholder="🔍 Search products..." oninput="searchProducts(this.value, this.closest('.screen'))">
+    </div>
+    <div class="hero-banner" style="background:linear-gradient(135deg,rgba(99,102,241,0.25),rgba(139,92,246,0.25));border:1px solid rgba(99,102,241,0.2);">
+        <div class="hero-banner-content"><div style="font-size:10px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Featured Drop</div><h2>Tech Week Sale</h2><p>Up to 40% off select peripherals</p></div>
+        <div class="hero-banner-emoji">🖥️</div>
+    </div>
+    <div style="padding:0 16px 8px;display:flex;gap:10px;overflow-x:auto;">
+        ${cats.map(c=>`<div style="flex-shrink:0;text-align:center;cursor:pointer;" onclick=""><div style="width:48px;height:48px;background:rgba(99,102,241,0.1);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 4px;">${catIcons[c]||'📦'}</div><div style="font-size:9px;font-weight:700;color:var(--text2);">${c}</div></div>`).join('')}
+    </div>
+    <div class="section-title">All Products</div>
+    <div class="product-grid products-container">
+        ${d.products.map((p,i)=>`<div class="product-card" onclick="openProduct(${i})">
+            <div class="product-img" style="background:linear-gradient(135deg,rgba(99,102,241,0.1),rgba(139,92,246,0.1));">${p.image ? `<img src="${p.image}" class="img-fit" onerror="this.outerHTML='${p.emoji||'📦'}';">` : (p.emoji||'📦')}</div>
+            <div class="product-info">
+                <div class="product-name">${p.title}</div>
+                <div class="product-meta"><span class="product-price">$${p.price}</span><span class="product-rating">⭐ ${p.rating}</span></div>
+                <button onclick="event.stopPropagation();addToCart(${i})" style="width:100%;margin-top:6px;padding:5px;background:var(--primary);border:none;border-radius:6px;color:#fff;font-size:10px;font-weight:700;cursor:pointer;font-family:Inter,sans-serif;">Add to Cart</button>
+            </div>
+        </div>`).join('')}
+    </div>`;
+}
+
+window.searchProducts = (val, s) => {
+    const grid = s.querySelector('.products-container');
+    if (!grid) return;
+    grid.innerHTML = d.products.filter(p=>p.title.toLowerCase().includes(val.toLowerCase())).map((p,i)=>`<div class="product-card" onclick="openProduct(${i})"><div class="product-img" style="background:linear-gradient(135deg,rgba(99,102,241,0.1),rgba(139,92,246,0.1));">${p.image ? `<img src="${p.image}" class="img-fit" onerror="this.outerHTML='${p.emoji||'📦'}';">` : (p.emoji||'📦')}</div><div class="product-info"><div class="product-name">${p.title}</div><div class="product-meta"><span class="product-price">$${p.price}</span><span class="product-rating">⭐ ${p.rating}</span></div></div></div>`).join('');
+};
+
+window.addToCart = (i) => {
+    cartItems.push(d.products[i]);
+    setBar('Store', 'Discover Products', false, `<button class="app-bar-action" onclick="switchTab(2)">🛒 ${cartItems.length}</button>`);
+};
+
+function openProduct(i) {
+    const p = d.products[i];
+    setBar(p.title, p.category, true, '');
+    document.getElementById('backBtn').style.display = 'flex';
+    const ds = document.getElementById('screen-detail');
+    ds.innerHTML = `
+    <div style="height:140px;background:linear-gradient(135deg,rgba(99,102,241,0.15),rgba(139,92,246,0.15));display:flex;align-items:center;justify-content:center;font-size:64px;">${p.image ? `<img src="${p.image}" class="img-fit" onerror="this.outerHTML='${p.emoji||'📦'}';">` : (p.emoji||'📦')}</div>
+    <div style="padding:16px;">
+        <h2 style="font-size:18px;font-weight:800;">${p.title}</h2>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:8px;">
+            <span style="font-size:22px;font-weight:900;color:var(--secondary);">$${p.price}</span>
+            <span style="font-size:12px;color:#fbbf24;">⭐ ${p.rating}</span>
+            <span style="font-size:11px;color:var(--text3);">(${p.reviews} reviews)</span>
+        </div>
+        <p style="font-size:13px;color:var(--text2);margin-top:12px;line-height:1.7;">${p.desc}</p>
+        <div style="display:flex;gap:10px;margin-top:20px;">
+            <button onclick="addToCart(${i});goBack();" style="flex:1;padding:13px;background:var(--primary);border:none;border-radius:12px;color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:Inter,sans-serif;">Add to Cart</button>
+        </div>
+    </div>`;
+    showDetailScreen();
+}
+
+function renderEcommerceBrowse(s) {
+    s.innerHTML = `<input class="search-bar" placeholder="🔍 Search all products...">
+    ${d.products.map(p=>`<div class="list-item"><div class="list-item-icon" style="background:rgba(99,102,241,0.1);font-size:22px;">${p.image ? `<img src="${p.image}" class="img-fit" onerror="this.outerHTML='${p.emoji||'📦'}';">` : (p.emoji||'📦')}</div><div class="list-item-body"><h4>${p.title}</h4><p>$${p.price} · ⭐ ${p.rating} · ${p.category}</p></div><span style="color:var(--text3);font-size:12px;">›</span></div>`).join('')}`;
+}
+function renderCart(s) {
+    const total = cartItems.reduce((a,p)=>a+p.price,0);
+    s.innerHTML = cartItems.length===0?`<div class="empty-state" style="padding:80px 40px;text-align:center;"><div style="font-size:48px;opacity:0.4;">🛒</div><div style="font-size:16px;font-weight:700;margin-top:16px;color:var(--text2);">Cart is Empty</div></div>`:`
+    ${cartItems.map((p,i)=>`<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);">
+        <div style="font-size:28px;">${p.image ? `<img src="${p.image}" class="img-fit" onerror="this.outerHTML='${p.emoji||'📦'}';">` : (p.emoji||'📦')}</div>
+        <div style="flex:1;"><div style="font-size:13px;font-weight:600;">${p.title}</div><div style="font-size:12px;color:var(--secondary);">$${p.price}</div></div>
+        <button onclick="cartItems.splice(${i},1);renderTab(2);" style="background:none;border:none;color:var(--red,#ef4444);font-size:18px;cursor:pointer;">×</button>
+    </div>`).join('')}
+    <div style="padding:16px;"><div style="display:flex;justify-content:space-between;font-size:16px;font-weight:800;margin-bottom:12px;"><span>Total</span><span style="color:var(--secondary);">$${total.toFixed(2)}</span></div>
+    <button class="btn-full">Checkout →</button></div>`;
+}
+
+// ═══════════════════════════════════════════════════
+// ──── WEATHER ────
+// ═══════════════════════════════════════════════════
+function renderWeatherHome(s) {
+    const loc = d.locations[selectedCity];
+    const condEmojis = {Sunny:'☀️','Partly Cloudy':'🌤️','Light Showers':'🌧️','Clear Skies':'☀️','Hot & Sunny':'🌅'};
+    const e = condEmojis[loc.condition] || '🌡️';
+    setBar(loc.city, loc.country, false, `<button class="app-bar-action" onclick="switchTab(1)">🗺️</button>`);
+    s.innerHTML = `
+    <div class="weather-main">
+        <div style="font-size:48px;margin-bottom:8px;">${e}</div>
+        <div class="weather-temp">${loc.temp}°</div>
+        <div class="weather-cond">${loc.condition}</div>
+        <div class="weather-stats">
+            <div class="weather-stat"><span>Feels Like</span><strong>${loc.feels}°C</strong></div>
+            <div class="weather-stat"><span>Humidity</span><strong>${loc.humidity}%</strong></div>
+            <div class="weather-stat"><span>Wind</span><strong>${loc.wind} km/h</strong></div>
+            <div class="weather-stat"><span>UV Index</span><strong>${loc.uv}</strong></div>
+        </div>
+    </div>
+    <div class="section-title">4-Day Forecast</div>
+    <div class="forecast-row">
+        ${loc.forecast.map(f=>`<div class="forecast-item"><div class="forecast-day">${f.day}</div><div class="forecast-icon">${f.emoji}</div><div class="forecast-temp">${f.high}°</div><div style="font-size:9px;color:var(--text3);">${f.low}°</div></div>`).join('')}
+    </div>
+    <div class="section-title">Other Cities</div>
+    ${d.locations.map((l,i)=>`<div class="list-item" onclick="selectedCity=${i};renderHome();" style="${i===selectedCity?'background:rgba(99,102,241,0.06);border-color:rgba(99,102,241,0.2);':''}">
+        <div class="list-item-icon" style="font-size:24px;">${l.emoji}</div>
+        <div class="list-item-body"><h4>${l.city}</h4><p>${l.condition} · ${l.humidity}% humidity</p></div>
+        <div style="text-align:right;"><div style="font-size:18px;font-weight:800;">${l.temp}°</div></div>
+    </div>`).join('')}`;
+}
+function renderWeatherCities(s) {
+    s.innerHTML = `<div class="section-title">Tracked Cities</div>
+    ${d.locations.map((l,i)=>`<div class="list-item" onclick="selectedCity=${i};switchTab(0);">
+        <div class="list-item-icon" style="font-size:24px;">${l.emoji}</div>
+        <div class="list-item-body"><h4>${l.city}, ${l.country}</h4><p>${l.condition}</p></div>
+        <div style="font-size:20px;font-weight:800;">${l.temp}°</div>
+    </div>`).join('')}`;
+}
+function renderWeatherAlerts(s) { s.innerHTML = `<div class="empty-state" style="padding:80px 40px;text-align:center;"><div style="font-size:48px;opacity:0.4;">✅</div><div style="font-size:16px;font-weight:700;margin-top:16px;color:var(--text2);">No Active Alerts</div><p style="font-size:13px;color:var(--text3);margin-top:8px;">Weather conditions are stable across all tracked cities.</p></div>`; }
+
+// ═══════════════════════════════════════════════════
+// ──── RECIPE ────
+// ═══════════════════════════════════════════════════
+function renderRecipeHome(s) {
+    setBar('Recipes', 'Discover & Cook', false, '');
+    s.innerHTML = `
+    <div class="hero-banner" style="background:linear-gradient(135deg,rgba(239,68,68,0.2),rgba(245,158,11,0.2));border:1px solid rgba(239,68,68,0.2);">
+        <div class="hero-banner-content"><div style="font-size:10px;font-weight:700;color:#f59e0b;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Chef's Pick</div><h2>Today's Featured</h2><p>Quick, delicious recipes for you</p></div>
+        <div class="hero-banner-emoji">👨‍🍳</div>
+    </div>
+    <input class="search-bar" placeholder="🔍 Search recipes...">
+    <div class="section-title">All Recipes</div>
+    ${d.recipes.map((r,i)=>`<div class="list-item" onclick="openRecipe(${i})">
+        <div class="list-item-icon" style="background:rgba(239,68,68,0.1);font-size:24px;overflow:hidden;">${r.image ? `<img src="${r.image}" class="img-fit" onerror="this.outerHTML='${r.emoji||'🍽️'}';">` : (r.emoji||'🍽️')}</div>
+        <div class="list-item-body">
+            <h4>${r.name}</h4>
+            <p>⏱ ${r.time} · ${r.servings} servings · ${r.cal} cal · ${r.diff}</p>
+        </div>
+        <span style="color:var(--text3);">›</span>
+    </div>`).join('')}`;
+}
+function openRecipe(i) {
+    const r = d.recipes[i];
+    selectedRecipe = i;
+    checkedIngredients[i] = checkedIngredients[i] || {};
+    setBar(r.name, r.time + ' · ' + r.cal + ' cal', true, '');
+    document.getElementById('backBtn').style.display = 'flex';
+    const ds = document.getElementById('screen-detail');
+    ds.innerHTML = `
+    <div style="height:100px;background:linear-gradient(135deg,rgba(239,68,68,0.15),rgba(245,158,11,0.15));display:flex;align-items:center;justify-content:center;font-size:56px;overflow:hidden;">${r.image ? `<img src="${r.image}" class="img-fit" style="width:100%; height:100%; object-fit:cover;">` : (r.emoji||'🍽️')}</div>
+    <div style="padding:12px 16px;">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            ${r.tags.map(t=>`<span class="badge" style="background:rgba(239,68,68,0.1);color:#f87171;font-size:10px;">${t}</span>`).join('')}
+            <span class="badge" style="background:rgba(16,185,129,0.1);color:var(--secondary);font-size:10px;">⏱ ${r.time}</span>
+            <span class="badge" style="background:rgba(245,158,11,0.1);color:#f59e0b;font-size:10px;">🔥 ${r.cal} cal</span>
+        </div>
+    </div>
+    <div class="section-title">Ingredients (${r.ingredients.length})</div>
+    ${r.ingredients.map((ing,j)=>`<div class="ingredient-row">
+        <div class="ingredient-check ${checkedIngredients[i]&&checkedIngredients[i][j]?'checked':''}" onclick="toggleIng(${i},${j},this)">${checkedIngredients[i]&&checkedIngredients[i][j]?'<span style=color:#000;font-size:11px;font-weight:800>✓</span>':''}</div>
+        <span class="ingredient-text" style="${checkedIngredients[i]&&checkedIngredients[i][j]?'text-decoration:line-through;color:var(--text3);':''}">${ing}</span>
+    </div>`).join('')}
+    <div class="section-title">Instructions</div>
+    ${r.steps.map((step,j)=>`<div class="step-row"><div class="step-num">${j+1}</div><div class="step-text">${step}</div></div>`).join('')}
+    <div style="padding:16px;"><button class="btn-full" style="background:linear-gradient(135deg,#ef4444,#f59e0b);border:none;">Start Cooking Timer ⏱</button></div>`;
+    showDetailScreen();
+}
+window.toggleIng = (ri, ji, el) => {
+    checkedIngredients[ri] = checkedIngredients[ri] || {};
+    checkedIngredients[ri][ji] = !checkedIngredients[ri][ji];
+    el.classList.toggle('checked');
+    el.innerHTML = el.classList.contains('checked') ? '<span style="color:#000;font-size:11px;font-weight:800;">✓</span>' : '';
+    el.nextElementSibling.style.cssText = el.classList.contains('checked') ? 'text-decoration:line-through;color:var(--text3);' : '';
+};
+function renderRecipeSaved(s) { s.innerHTML = `<div class="list-item"><div class="list-item-icon" style="font-size:24px;">❤️</div><div class="list-item-body"><h4>Classic Spaghetti Carbonara</h4><p>Italian · 20 mins · 620 cal</p></div></div>`; }
+function renderKitchen(s) { s.innerHTML = `<div class="section-title">Pantry Ingredients</div><div style="padding:16px;display:flex;flex-wrap:wrap;gap:8px;">${['Pasta','Eggs','Parmesan','Bread','Avocados','Butter','Olive Oil','Salt','Pepper','Garlic'].map(i=>`<span class="badge" style="background:rgba(255,255,255,0.06);color:var(--text2);font-size:12px;padding:6px 12px;">${i}</span>`).join('')}</div>`; }
+
+// ═══════════════════════════════════════════════════
+// ──── EXPENSE ────
+// ═══════════════════════════════════════════════════
+function renderExpenseHome(s) {
+    const pct = Math.round(d.spent/d.budget*100);
+    setBar('Budget', 'May 2026', false, `<button class="app-bar-action">➕</button>`);
+    const svgPct = pct * 2.51327; // 2πr where r=40
+    s.innerHTML = `
+    <div class="expense-donut">
+        <svg width="160" height="160" viewBox="0 0 160 160">
+            <circle cx="80" cy="80" r="60" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="14"/>
+            <circle cx="80" cy="80" r="60" fill="none" stroke="var(--primary)" stroke-width="14" stroke-dasharray="${svgPct.toFixed(0)} 377" stroke-linecap="round" transform="rotate(-90,80,80)"/>
+            <text x="80" y="74" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Inter">${pct}%</text>
+            <text x="80" y="92" text-anchor="middle" font-size="10" fill="#94a3b8" font-family="Inter">Used</text>
+        </svg>
+    </div>
+    <div style="text-align:center;margin:-8px 0 12px;">
+        <div style="font-size:22px;font-weight:900;">$${d.spent} <span style="font-size:14px;font-weight:500;color:var(--text3);">/ $${d.budget}</span></div>
+        <div style="font-size:11px;color:var(--secondary);margin-top:4px;">$${d.budget-d.spent} remaining this month</div>
+    </div>
+    <div style="margin:0 16px 16px;">
+        ${d.categories.map(c=>`<div class="progress-row" style="margin-bottom:10px;">
+            <div class="progress-label"><span>${c.emoji} ${c.name}</span><strong>$${c.amount}</strong></div>
+            <div class="progress-track"><div class="progress-fill" style="width:${c.amount/d.budget*100}%;background:${c.color};"></div></div>
+        </div>`).join('')}
+    </div>
+    <div class="section-title">Recent</div>
+    ${d.transactions.slice(0,4).map(t=>`<div class="txn-row" onclick="switchTab(1)">
+        <div class="txn-icon" style="background:${t.amount>0?'rgba(16,185,129,0.12)':'rgba(99,102,241,0.1)'};">${t.emoji}</div>
+        <div class="txn-body"><h4>${t.title}</h4><p>${t.cat} · ${t.date}</p></div>
+        <div class="txn-amount" style="color:${t.amount>0?'var(--secondary)':'var(--text)'};">${t.amount>0?'+':''}$${Math.abs(t.amount).toFixed(2)}</div>
+    </div>`).join('')}`;
+}
+function renderTransactions(s) {
+    setBar('Transactions', 'All Activity', false, '');
+    s.innerHTML = d.transactions.map(t=>`<div class="txn-row"><div class="txn-icon" style="background:${t.amount>0?'rgba(16,185,129,0.12)':'rgba(99,102,241,0.1)'};">${t.emoji}</div><div class="txn-body"><h4>${t.title}</h4><p>${t.cat} · ${t.date}</p></div><div class="txn-amount" style="color:${t.amount>0?'var(--secondary)':'var(--text)'};">${t.amount>0?'+':''}$${Math.abs(t.amount).toFixed(2)}</div></div>`).join('');
+}
+function renderBudgets(s) { s.innerHTML = `<div class="section-title">Budget Goals</div>${d.categories.map(c=>`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span style="font-size:13px;font-weight:600;">${c.emoji} ${c.name}</span><span style="font-size:13px;font-weight:800;color:${c.color};">$${c.amount} <span style="color:var(--text3);font-weight:400;font-size:11px;">/ $300</span></span></div><div class="progress-track"><div class="progress-fill" style="width:${c.amount/300*100}%;background:${c.color};"></div></div></div>`).join('')}`;
+}
+
+// ═══════════════════════════════════════════════════
+// ──── FITNESS ────
+// ═══════════════════════════════════════════════════
+function renderFitnessHome(s) {
+    setBar('Workouts', 'This Week', false, '');
+    s.innerHTML = `
+    <div class="stat-row" style="margin-top:16px;">
+        <div class="stat-mini"><div class="stat-mini-val" style="color:var(--primary);">4</div><div class="stat-mini-lbl">Sessions</div></div>
+        <div class="stat-mini"><div class="stat-mini-val" style="color:#f59e0b;">1,240</div><div class="stat-mini-lbl">Calories</div></div>
+        <div class="stat-mini"><div class="stat-mini-val" style="color:var(--secondary);">2.8h</div><div class="stat-mini-lbl">Duration</div></div>
+    </div>
+    <div class="section-title">Workout Library</div>
+    ${d.workouts.map((w,i)=>`<div class="list-item" onclick="openWorkout(${i})">
+        <div class="list-item-icon" style="background:rgba(99,102,241,0.1);font-size:22px;overflow:hidden;">${w.image ? `<img src="${w.image}" class="img-fit" onerror="this.outerHTML='${w.emoji||'💪'}';">` : (w.emoji||'💪')}</div>
+        <div class="list-item-body">
+            <h4>${w.name}</h4>
+            <p>${w.duration} · 🔥 ${w.calories} cal · ${w.diff} intensity</p>
+        </div>
+        <span style="color:var(--text3);">›</span>
+    </div>`).join('')}`;
+}
+function openWorkout(i) {
+    const w = d.workouts[i];
+    setBar(w.name, w.duration + ' · ' + w.calories + ' cal', true, '');
+    document.getElementById('backBtn').style.display = 'flex';
+    const ds = document.getElementById('screen-detail');
+    ds.innerHTML = `
+    <div style="height:140px;background:linear-gradient(135deg,rgba(99,102,241,0.15),rgba(16,185,129,0.1));display:flex;align-items:center;justify-content:center;font-size:44px;overflow:hidden;">${w.image ? `<img src="${w.image}" class="img-fit" style="width:100%; height:100%; object-fit:cover;">` : (w.emoji||'💪')}</div>
+    <div class="stat-row" style="margin-top:12px;">
+        <div class="stat-mini"><div class="stat-mini-val" style="color:var(--primary);">${w.exercises.length}</div><div class="stat-mini-lbl">Exercises</div></div>
+        <div class="stat-mini"><div class="stat-mini-val" style="color:#f59e0b;">${w.calories}</div><div class="stat-mini-lbl">Calories</div></div>
+        <div class="stat-mini"><div class="stat-mini-val" style="color:var(--secondary);">${w.diff}</div><div class="stat-mini-lbl">Intensity</div></div>
+    </div>
+    <div class="section-title">Exercises</div>
+    ${w.exercises.map((e,j)=>`<div class="exercise-row">
+        <div class="exercise-num">${j+1}</div>
+        <div class="exercise-info"><h4>${e.name}</h4><p>Rest: ${e.rest}</p></div>
+        <div class="exercise-pill">${e.sets}×${e.reps}</div>
+    </div>`).join('')}
+    <div style="padding:16px;"><button class="btn-full">Start Workout 💪</button></div>`;
+    showDetailScreen();
+}
+function renderFitnessProgress(s) { s.innerHTML = `<div class="section-title">Weekly Progress</div><div class="card">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d,i)=>{const h=[60,0,80,0,90,45,0][i];return`<div class="progress-row" style="margin-bottom:10px;"><div class="progress-label"><span>${d}</span><strong style="color:${h>0?'var(--secondary)':'var(--text3)'};">${h>0?h+'min':'Rest'}</strong></div><div class="progress-track"><div class="progress-fill" style="width:${h}%;background:var(--primary);"></div></div></div>`;}).join('')}</div>` }
+function renderFitnessProfile(s) { s.innerHTML = `<div class="card" style="margin-top:16px;text-align:center;"><div style="font-size:48px;margin-bottom:12px;">👤</div><div style="font-size:18px;font-weight:800;">Alex Johnson</div><div style="font-size:12px;color:var(--text2);">Fitness Enthusiast · Level 7</div><div class="stat-row" style="margin-top:16px;"><div class="stat-mini"><div class="stat-mini-val">28</div><div class="stat-mini-lbl">Workouts</div></div><div class="stat-mini"><div class="stat-mini-val">12.4k</div><div class="stat-mini-lbl">Cal Burned</div></div><div class="stat-mini"><div class="stat-mini-val">14d</div><div class="stat-mini-lbl">Streak</div></div></div></div>`; }
+
+// ═══════════════════════════════════════════════════
+// ──── QUIZ ────
+// ═══════════════════════════════════════════════════
+function renderQuizHome(s) {
+    setBar('Quiz', 'Test Your Knowledge', false, '');
+    const q = d.questions[quizIndex];
+    const progress = quizIndex / d.questions.length;
+    s.innerHTML = `
+    <div style="padding:16px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+            <span style="font-size:12px;font-weight:700;color:var(--text2);">Question ${quizIndex+1} of ${d.questions.length}</span>
+            <span style="font-size:12px;font-weight:700;color:var(--secondary);">Score: ${quizScore}</span>
+        </div>
+        <div class="progress-track" style="margin-bottom:20px;"><div class="progress-fill" style="width:${progress*100}%;background:linear-gradient(90deg,var(--primary),var(--secondary));"></div></div>
+    </div>
+    <div class="quiz-progress-ring">
+        <svg width="80" height="80" viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="6"/>
+            <circle cx="40" cy="40" r="32" fill="none" stroke="var(--primary)" stroke-width="6" stroke-dasharray="${(quizIndex/d.questions.length*201).toFixed(0)} 201" stroke-linecap="round" transform="rotate(-90,40,40)"/>
+            <text x="40" y="44" text-anchor="middle" font-size="18" font-weight="800" fill="#fff" font-family="Inter">${quizIndex+1}</text>
+        </svg>
+    </div>
+    <div class="quiz-question">${q.q}</div>
+    <div class="quiz-options">
+        ${q.opts.map(opt=>`<div class="quiz-option" onclick="answerQuiz('${opt.replace(/'/g,"\\'")}',this)">${opt}</div>`).join('')}
+    </div>`;
+}
+window.answerQuiz = (ans, el) => {
+    if (quizAnswered) return;
+    quizAnswered = true;
+    const q = d.questions[quizIndex];
+    document.querySelectorAll('.quiz-option').forEach(o => {
+        if (o.innerText === q.ans) o.classList.add('correct');
+        else if (o === el && ans !== q.ans) o.classList.add('wrong');
+    });
+    if (ans === q.ans) quizScore++;
+    setTimeout(() => {
+        quizAnswered = false;
+        quizIndex = (quizIndex + 1) % d.questions.length;
+        if (quizIndex === 0 && quizScore > 0) {
+            document.getElementById('screen-home').innerHTML = `<div style="padding:40px 16px;text-align:center;"><div style="font-size:56px;margin-bottom:16px;">🏆</div><div style="font-size:28px;font-weight:900;margin-bottom:8px;">Quiz Complete!</div><div style="font-size:16px;color:var(--secondary);margin-bottom:24px;">Score: ${quizScore}/${d.questions.length}</div><button onclick="quizScore=0;quizIndex=0;renderHome();" class="btn-full">Play Again</button></div>`;
+        } else renderHome();
+    }, 1200);
+};
+function renderQuizScores(s) { s.innerHTML = `<div class="section-title">Leaderboard</div>${[{name:'Alex J.',score:18,emoji:'🥇'},{name:'Sam K.',score:15,emoji:'🥈'},{name:'Maria T.',score:12,emoji:'🥉'},{name:'Liam O.',score:9,emoji:'4️⃣'}].map(p=>`<div class="list-item"><div class="list-item-icon" style="font-size:22px;">${p.image ? `<img src="${p.image}" class="img-fit" onerror="this.outerHTML='${p.emoji||'📦'}';">` : (p.emoji||'📦')}</div><div class="list-item-body"><h4>${p.name}</h4><p>${p.score} correct answers</p></div><strong>${p.score}</strong></div>`).join('')}`; }
+function renderQuizTopics(s) { s.innerHTML = `<div class="section-title">Topic Categories</div>${[{n:'Programming',i:'💻',q:12},{n:'Science',i:'⚗️',q:8},{n:'History',i:'📜',q:10},{n:'Geography',i:'🌍',q:9},{n:'Sports',i:'⚽',q:7}].map(t=>`<div class="list-item"><div class="list-item-icon" style="font-size:22px;">${t.i}</div><div class="list-item-body"><h4>${t.n}</h4><p>${t.q} questions</p></div><span style="color:var(--text3);">›</span></div>`).join('')}`; }
+
+// ═══════════════════════════════════════════════════
+// ──── NOTES ────
+// ═══════════════════════════════════════════════════
+function renderNotesHome(s) {
+    setBar('Notes', d.notes.length + ' notes', false, `<button class="app-bar-action">➕</button>`);
+    s.innerHTML = `<input class="search-bar" placeholder="🔍 Search notes..."><div class="section-title">All Notes</div><div class="notes-grid">
+        ${d.notes.map((n,i)=>`<div class="note-card" style="background:${n.color};border:1px solid ${n.textColor}22;" onclick="openNote(${i})">
+            <h4 style="color:${n.textColor};">${n.title}</h4>
+            <p>${n.content}</p>
+            <div class="note-date">${n.date}</div>
+        </div>`).join('')}
+    </div>`;
+}
+function openNote(i) {
+    const n = d.notes[i];
+    setBar(n.title, n.date, true, '');
+    document.getElementById('backBtn').style.display = 'flex';
+    const ds = document.getElementById('screen-detail');
+    ds.innerHTML = `<div style="padding:16px;background:${n.color};min-height:200px;"><p style="color:${n.textColor};font-size:14px;line-height:1.8;white-space:pre-wrap;">${n.content}</p></div><div style="padding:16px;"><button class="btn-full">Edit Note ✏️</button></div>`;
+    showDetailScreen();
+}
+function renderNotesTags(s) { s.innerHTML = `<div class="section-title">Tags</div><div style="padding:0 16px;display:flex;flex-wrap:wrap;gap:8px;">${['Work','Study','Personal','Ideas','Reading','Travel','Goals','Health'].map(t=>`<span class="badge" style="background:rgba(255,255,255,0.05);color:var(--text2);font-size:12px;padding:6px 14px;border-radius:20px;border:1px solid var(--border);cursor:pointer;"># ${t}</span>`).join('')}</div>`; }
+function renderNotesSearch(s) { s.innerHTML = `<div style="padding:16px;"><input class="search-bar" style="margin:0;" placeholder="🔍 Full-text search..."><div style="margin-top:16px;font-size:13px;color:var(--text3);text-align:center;">Start typing to search across all notes...</div></div>`; }
+
+// ═══════════════════════════════════════════════════
+// ──── NEWS ────
+// ═══════════════════════════════════════════════════
+let activeNewsCat = 'All';
+function renderNewsHome(s) {
+    setBar('News Feed', 'Latest Stories', false, `<button class="app-bar-action">🔔</button>`);
+    const emojis = {Tech:'💻',Science:'⚗️',Business:'💼',Sports:'⚽'};
+    const cats = d.categories;
+    s.innerHTML = `
+    <div class="news-tabs">
+        ${cats.map(c=>`<div class="news-tab ${c===activeNewsCat?'active':''}" onclick="filterNews('${c}',this.closest('.screen'))">${c}</div>`).join('')}
+    </div>
+    <div class="news-articles-container">
+        ${d.articles.filter(a=>activeNewsCat==='All'||a.cat===activeNewsCat).map((a,i)=>`
+        <div class="news-article-card" onclick="openArticle(${d.articles.indexOf(a)})">
+            <div class="article-inner">
+                <div class="article-header" style="background:linear-gradient(135deg,rgba(99,102,241,0.1),rgba(139,92,246,0.1));overflow:hidden;">${a.image ? `<img src="${a.image}" style="width:100%;height:100%;object-fit:cover;">` : (a.emoji||'📰')}</div>
+                <div class="article-body">
+                    <div class="article-cat" style="color:var(--primary);">${a.cat}</div>
+                    <div class="article-title">${a.title}</div>
+                    <div class="article-meta">${a.author} · ${a.date}</div>
+                    <div class="article-excerpt">${a.excerpt}</div>
+                </div>
+            </div>
+        </div>`).join('')}
+    </div>`;
+}
+window.filterNews = (cat, parent) => {
+    activeNewsCat = cat;
+    parent.querySelectorAll('.news-tab').forEach(t => t.classList.toggle('active', t.innerText === cat));
+    const container = parent.querySelector('.news-articles-container');
+    if (container) container.innerHTML = d.articles.filter(a=>cat==='All'||a.cat===cat).map((a,i)=>`<div class="news-article-card" onclick="openArticle(${d.articles.indexOf(a)})"><div class="article-inner"><div class="article-header" style="background:linear-gradient(135deg,rgba(99,102,241,0.1),rgba(139,92,246,0.1));overflow:hidden;">${a.image ? `<img src="${a.image}" style="width:100%;height:100%;object-fit:cover;">` : (a.emoji||'📰')}</div><div class="article-body"><div class="article-cat" style="color:var(--primary);">${a.cat}</div><div class="article-title">${a.title}</div><div class="article-meta">${a.author} · ${a.date}</div><div class="article-excerpt">${a.excerpt}</div></div></div></div>`).join('');
+};
+function openArticle(i) {
+    const a = d.articles[i];
+    setBar(a.cat, a.author + ' · ' + a.date, true, '');
+    document.getElementById('backBtn').style.display = 'flex';
+    const ds = document.getElementById('screen-detail');
+    ds.innerHTML = `
+    <div style="height:140px;background:linear-gradient(135deg,rgba(99,102,241,0.1),rgba(139,92,246,0.1));display:flex;align-items:center;justify-content:center;font-size:48px;overflow:hidden;">${a.image ? `<img src="${a.image}" style="width:100%;height:100%;object-fit:cover;">` : (a.emoji||'📰')}</div>
+    <div style="padding:16px;">
+        <div style="font-size:10px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">${a.cat}</div>
+        <h2 style="font-size:18px;font-weight:800;line-height:1.4;margin-bottom:12px;">${a.title}</h2>
+        <div style="font-size:11px;color:var(--text3);margin-bottom:16px;">By ${a.author} · ${a.date}</div>
+        <p style="font-size:14px;color:var(--text2);line-height:1.8;">${a.content}</p>
+    </div>`;
+    showDetailScreen();
+}
+function renderNewsSaved(s) { s.innerHTML = `<div class="empty-state" style="padding:80px 40px;text-align:center;"><div style="font-size:48px;opacity:0.4;">🔖</div><div style="font-size:16px;font-weight:700;margin-top:16px;color:var(--text2);">No Saved Articles</div></div>`; }
+function renderNewsAlerts(s) { s.innerHTML = `<div class="empty-state" style="padding:80px 40px;text-align:center;"><div style="font-size:48px;opacity:0.4;">🔔</div><div style="font-size:16px;font-weight:700;margin-top:16px;color:var(--text2);">No Alerts Set</div></div>`; }
+
+// ─── HELPERS ───
+function showDetailScreen() {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const ds = document.getElementById('screen-detail');
+    ds.classList.add('active');
+    ds.classList.add('slide-in-right');
+    setTimeout(() => ds.classList.remove('slide-in-right'), 350);
+}
+
+function goBack() {
+    document.querySelectorAll('.screen').forEach(s => { s.classList.remove('active'); });
+    const home = document.getElementById('screen-home');
+    home.classList.add('active');
+    document.getElementById('backBtn').style.display = 'none';
+    setBar(APP_NAME, '', false, '');
+}
+
+// Start
+initApp();
+</script>
+</body>
+</html>

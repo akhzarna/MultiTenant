@@ -1,0 +1,74 @@
+{
+  "questions": [
+    {
+      "question": "What is commonly known as the powerhouse of the cell?",
+      "options": [
+        "Nucleus",
+        "Ribosome",
+        "Mitochondria",
+        "Lysosome"
+      ],
+      "answer": "Mitochondria"
+    },
+    {
+      "question": "What is the atomic number of the element Oxygen?",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "answer": "8"
+    },
+    {
+      "question": "Which planet is closest to the Sun in our Solar System?",
+      "options": [
+        "Venus",
+        "Mars",
+        "Mercury",
+        "Earth"
+      ],
+      "answer": "Mercury"
+    },
+    {
+      "question": "What is the chemical formula for table salt?",
+      "options": [
+        "NaCl",
+        "H2O",
+        "CO2",
+        "HCl"
+      ],
+      "answer": "NaCl"
+    },
+    {
+      "question": "How many bones are in an adult human body?",
+      "options": [
+        "206",
+        "186",
+        "256",
+        "306"
+      ],
+      "answer": "206"
+    },
+    {
+      "question": "Which gas makes up the majority of Earth's atmosphere?",
+      "options": [
+        "Oxygen",
+        "Carbon Dioxide",
+        "Nitrogen",
+        "Argon"
+      ],
+      "answer": "Nitrogen"
+    },
+    {
+      "question": "What is the freezing point of water in Celsius?",
+      "options": [
+        "-10°C",
+        "0°C",
+        "32°C",
+        "100°C"
+      ],
+      "answer": "0°C"
+    }
+  ]
+}

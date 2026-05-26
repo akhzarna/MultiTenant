@@ -1,0 +1,39 @@
+{
+  "tasks": [
+    {
+      "title": "Read PDC Lecture 6 materials",
+      "category": "Study",
+      "completed": true
+    },
+    {
+      "title": "Write parallel executor test script",
+      "category": "Study",
+      "completed": false
+    },
+    {
+      "title": "Optimize thread synchronization lock",
+      "category": "Study",
+      "completed": false
+    },
+    {
+      "title": "Submit assignment 3 package files",
+      "category": "Study",
+      "completed": true
+    },
+    {
+      "title": "Draft mid-term review summaries",
+      "category": "Study",
+      "completed": false
+    },
+    {
+      "title": "Setup IDE environment workspace",
+      "category": "Technical",
+      "completed": true
+    },
+    {
+      "title": "Water the living room houseplants",
+      "category": "Chores",
+      "completed": false
+    }
+  ]
+}

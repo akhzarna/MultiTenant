@@ -1,0 +1,44 @@
+{
+  "tasks": [
+    {
+      "title": "Clean kitchen countertops",
+      "category": "Chores",
+      "completed": true
+    },
+    {
+      "title": "Mop living room floorboards",
+      "category": "Chores",
+      "completed": true
+    },
+    {
+      "title": "Prepare lunch meal prep boxes",
+      "category": "Cooking",
+      "completed": false
+    },
+    {
+      "title": "Water balcony plants",
+      "category": "Chores",
+      "completed": false
+    },
+    {
+      "title": "Pay outstanding electricity bill",
+      "category": "Finance",
+      "completed": false
+    },
+    {
+      "title": "Schedule dental cleanup appointment",
+      "category": "Health",
+      "completed": false
+    },
+    {
+      "title": "Take trash bins to curb line",
+      "category": "Chores",
+      "completed": true
+    },
+    {
+      "title": "Plan weekend hiking schedule",
+      "category": "Leisure",
+      "completed": false
+    }
+  ]
+}

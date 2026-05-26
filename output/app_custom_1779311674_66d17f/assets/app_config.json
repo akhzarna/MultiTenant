@@ -1,0 +1,11 @@
+{
+  "app_id": "custom_1779311674_66d17f",
+  "app_name": "Custom App",
+  "template": "todo",
+  "theme": {
+    "primary_color": "#0f766e",
+    "secondary_color": "#f59e0b"
+  },
+  "admob_banner_id": "ca-app-pub-3940256099942544/1016937994",
+  "database_file": "assets/quran.json"
+}

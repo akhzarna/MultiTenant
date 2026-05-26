@@ -1,0 +1,44 @@
+{
+  "tasks": [
+    {
+      "title": "Setup repository hosting",
+      "category": "Work",
+      "completed": true
+    },
+    {
+      "title": "Configure SQLite schema layers",
+      "category": "Work",
+      "completed": false
+    },
+    {
+      "title": "Draft project outline document",
+      "category": "Documentation",
+      "completed": true
+    },
+    {
+      "title": "Refactor state logic hooks",
+      "category": "Work",
+      "completed": false
+    },
+    {
+      "title": "Schedule team sprint sync",
+      "category": "Meetings",
+      "completed": false
+    },
+    {
+      "title": "Grocery checklist: Milk & Apples",
+      "category": "Personal",
+      "completed": false
+    },
+    {
+      "title": "Replace study room lightbulb",
+      "category": "Personal",
+      "completed": true
+    },
+    {
+      "title": "Review assignment specifications",
+      "category": "Study",
+      "completed": false
+    }
+  ]
+}

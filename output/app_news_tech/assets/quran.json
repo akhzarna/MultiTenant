@@ -1,0 +1,31 @@
+{
+  "articles": [
+    {
+      "title": "Google Releases Flutter 4.0",
+      "description": "Major enhancements for WebAssembly canvas compilation.",
+      "content": "Google officially unveils Flutter 4.0 today, showcasing highly optimized WebAssembly compilation metrics, native platform integration improvements, and responsive screen layout render pipelines.",
+      "category": "Tech News",
+      "author": "Brad Stone",
+      "date": "May 20",
+      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&auto=format&fit=crop"
+    },
+    {
+      "title": "Web Performance Optimization Tips",
+      "description": "Essential habits for modern frontend developers.",
+      "content": "Developers should prioritize bundle tree shaking, image lazy loading, proper CSS variable usage, and minimizing blocking script files in headers to boost search engine ranks.",
+      "category": "Development",
+      "author": "Chris Evans",
+      "date": "May 19",
+      "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&auto=format&fit=crop"
+    },
+    {
+      "title": "Cybersecurity Best Practices",
+      "description": "Mitigating ransomware threat vulnerabilities.",
+      "content": "Security advisors recommend enforcing strict multi-factor authentication, air-gapped backups, automated dependency security scanning, and principal of least privilege protocols.",
+      "category": "Security",
+      "author": "Sophia Thorne",
+      "date": "May 16",
+      "image": "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=500&auto=format&fit=crop"
+    }
+  ]
+}

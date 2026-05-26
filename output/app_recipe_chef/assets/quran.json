@@ -1,0 +1,63 @@
+{
+  "recipes": [
+    {
+      "name": "French Onion Soup",
+      "time": "60 mins",
+      "servings": 6,
+      "ingredients": [
+        "3 lbs yellow onions, sliced",
+        "4 tbsp unsalted butter",
+        "2 cloves garlic, minced",
+        "6 cups beef stock",
+        "1 cup shredded Gruyere cheese",
+        "French baguette slices"
+      ],
+      "instructions": [
+        "Caramelize onions in butter in a Dutch oven for 45 minutes until deep brown.",
+        "Add minced garlic and cook for 2 minutes.",
+        "Pour in beef stock and simmer for 20 minutes.",
+        "Ladle soup into oven-safe bowls, top with baguette slices, cover with cheese, and broil until bubbly."
+      ],
+      "image": "https://images.unsplash.com/photo-1547592165-e1d17fed6005?w=500&auto=format&fit=crop"
+    },
+    {
+      "name": "Pan-Seared Filet Mignon",
+      "time": "20 mins",
+      "servings": 2,
+      "ingredients": [
+        "2 filet mignon steaks",
+        "2 tbsp butter",
+        "2 cloves garlic, smashed",
+        "2 sprigs fresh rosemary",
+        "Coarse sea salt & black pepper",
+        "1 tbsp olive oil"
+      ],
+      "instructions": [
+        "Bring steaks to room temperature and pat dry with paper towels.",
+        "Season generously with coarse salt and cracked pepper.",
+        "Heat olive oil in a cast-iron skillet until smoking, sear steaks for 2 minutes per side.",
+        "Add butter, garlic, and rosemary to pan and baste steaks continuously for 3 minutes.",
+        "Rest steaks for 5 minutes before slicing."
+      ],
+      "image": "https://images.unsplash.com/photo-1544025162-d76694265947?w=500&auto=format&fit=crop"
+    },
+    {
+      "name": "Creamy Matcha Latte",
+      "time": "5 mins",
+      "servings": 1,
+      "ingredients": [
+        "1 tsp ceremonial grade Matcha powder",
+        "2 oz hot water (175°F)",
+        "6 oz oat milk",
+        "1 tsp honey or maple syrup"
+      ],
+      "instructions": [
+        "Sift matcha powder into a wide mug.",
+        "Add hot water and whisk vigorously in a W-pattern until frothy.",
+        "Heat and froth oat milk to warm temp.",
+        "Pour frothed milk into the matcha, sweeten with honey."
+      ],
+      "image": "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?w=500&auto=format&fit=crop"
+    }
+  ]
+}

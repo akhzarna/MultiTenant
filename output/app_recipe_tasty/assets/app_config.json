@@ -1,0 +1,11 @@
+{
+  "app_id": "recipe_tasty",
+  "app_name": "TastyBites Recipes",
+  "template": "recipe",
+  "theme": {
+    "primary_color": "#b91c1c",
+    "secondary_color": "#fef2f2"
+  },
+  "admob_banner_id": "ca-app-pub-3940256099942544/1037990349",
+  "database_file": "assets/quran.json"
+}

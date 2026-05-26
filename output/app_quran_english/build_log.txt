@@ -1,0 +1,4 @@
+=== PRE-COMPILED BUNDLE INTEGRATION SUCCESS ===
+App ID: quran_english
+App Name: Quran English Translation
+Timestamp: 1779330588.4896538

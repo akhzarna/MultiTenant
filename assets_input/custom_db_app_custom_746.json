@@ -1,0 +1,18 @@
+{
+  "surahs": [
+    {
+      "number": 1,
+      "name": "Al-Fatihah",
+      "arabic_name": "الفاتحة",
+      "english_name": "The Opening",
+      "revelation_type": "Meccan",
+      "verses": [
+        {
+          "number": 1,
+          "arabic": "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
+          "text": "In the name of Allah..."
+        }
+      ]
+    }
+  ]
+}

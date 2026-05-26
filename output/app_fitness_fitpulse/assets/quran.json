@@ -1,0 +1,88 @@
+{
+  "workouts": [
+    {
+      "name": "Morning Cardio Blast",
+      "duration": "25 mins",
+      "calories": 300,
+      "exercises": [
+        {
+          "name": "Jumping Jacks",
+          "sets": 3,
+          "reps": 40
+        },
+        {
+          "name": "High Knees Sprint",
+          "sets": 3,
+          "reps": 45
+        },
+        {
+          "name": "Burpees Intensity",
+          "sets": 3,
+          "reps": 15
+        },
+        {
+          "name": "Mountain Climbers",
+          "sets": 3,
+          "reps": 30
+        }
+      ],
+      "image": "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=500&auto=format&fit=crop"
+    },
+    {
+      "name": "Ab Sculpt Core Routine",
+      "duration": "15 mins",
+      "calories": 140,
+      "exercises": [
+        {
+          "name": "Forearm Plank Hold",
+          "sets": 3,
+          "reps": 60
+        },
+        {
+          "name": "Lying Leg Raises",
+          "sets": 3,
+          "reps": 20
+        },
+        {
+          "name": "Bicycle Crunches",
+          "sets": 3,
+          "reps": 30
+        },
+        {
+          "name": "Russian Twists",
+          "sets": 3,
+          "reps": 40
+        }
+      ],
+      "image": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500&auto=format&fit=crop"
+    },
+    {
+      "name": "Fat Burning HIIT Session",
+      "duration": "30 mins",
+      "calories": 380,
+      "exercises": [
+        {
+          "name": "Jump Squats",
+          "sets": 4,
+          "reps": 20
+        },
+        {
+          "name": "Pushups",
+          "sets": 4,
+          "reps": 15
+        },
+        {
+          "name": "Lunges Alternate",
+          "sets": 4,
+          "reps": 20
+        },
+        {
+          "name": "Plank Jacks",
+          "sets": 4,
+          "reps": 30
+        }
+      ],
+      "image": "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500&auto=format&fit=crop"
+    }
+  ]
+}

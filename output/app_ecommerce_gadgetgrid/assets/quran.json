@@ -1,0 +1,39 @@
+{
+  "products": [
+    {
+      "title": "AeroFry 4L Air Fryer",
+      "price": 79.99,
+      "rating": 4.8,
+      "description": "Rapid air-circulating electric fryer with touchscreen digital control board, 8 preset cooking settings, and non-stick basket.",
+      "image": "https://images.unsplash.com/photo-1621972750749-0fbb1abb7736?w=500&auto=format&fit=crop"
+    },
+    {
+      "title": "BrewMaster Espresso Machine",
+      "price": 159.0,
+      "rating": 4.6,
+      "description": "15-bar Italian pump espresso maker with integrated steam wand for milk frothing, double shot steel baskets, and removable water tank.",
+      "image": "https://images.unsplash.com/photo-1517256064527-09c53b2d0bc6?w=500&auto=format&fit=crop"
+    },
+    {
+      "title": "ThermoMix Pro Blender Set",
+      "price": 49.99,
+      "rating": 4.4,
+      "description": "High-powered 1000W personal smoothie blender consisting of portable travel mugs, stainless steel blades, and pulse-control modes.",
+      "image": "https://images.unsplash.com/photo-1578643463396-0997cb5328c1?w=500&auto=format&fit=crop"
+    },
+    {
+      "title": "PureDew Ultrasonic Humidifier",
+      "price": 35.5,
+      "rating": 4.5,
+      "description": "Cool mist humidifier featuring 2.5L capacity tank, extremely quiet operation, warm nightlight functions, and auto-shutoff security.",
+      "image": "https://images.unsplash.com/photo-1530124566582-ab0510492f27?w=500&auto=format&fit=crop"
+    },
+    {
+      "title": "SmartGlow Bedside Lamp",
+      "price": 27.99,
+      "rating": 4.3,
+      "description": "Touch-sensitive table lamp compatible with Alexa/Google home, yielding 16 million colors, scheduler timelines, and dimming features.",
+      "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500&auto=format&fit=crop"
+    }
+  ]
+}

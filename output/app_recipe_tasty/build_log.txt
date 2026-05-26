@@ -1,0 +1,4 @@
+=== PRE-COMPILED BUNDLE INTEGRATION SUCCESS ===
+App ID: recipe_tasty
+App Name: TastyBites Recipes
+Timestamp: 1779330588.7683322

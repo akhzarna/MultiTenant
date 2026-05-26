@@ -1,0 +1,13 @@
+{
+    "app_id": "recipe_tasty",
+    "app_name": "TastyBites Recipes",
+    "template": "recipe",
+    "theme": {
+        "primary_color": "#b91c1c",
+        "secondary_color": "#fef2f2"
+    },
+    "admob_banner_id": "ca-app-pub-3940256099942544/1037990349",
+    "database_file": "D:\\6th semester\\PDC\\lab-final\\assets_input\\recipe_tasty.json",
+    "launcher_icon": "D:\\6th semester\\PDC\\lab-final\\assets_input\\recipe_tasty_logo.png",
+    "splash_screen": "D:\\6th semester\\PDC\\lab-final\\assets_input\\recipe_tasty_splash.png"
+}

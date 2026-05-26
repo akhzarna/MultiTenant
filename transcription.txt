@@ -1,0 +1,45 @@
+Here is the complete transcription of the voice note you provided, structured in both the original spoken Roman Urdu and an English translation.
+
+### **Voice Note Transcription (Roman Urdu)**
+
+* "Achha task jo hai wo mushkil hai lekin batane mein simple hai."
+* "Wo ye hai ke ek aisa system bane jismein hum apne system ko kahein ke 20 apps generate kar do, theek hai?"
+* "Toh hamari React Native ki, Flutter ki ya Web app jo aapke liye aasani ho."
+* "Lekin agar ismein aap Flutter ya React Native karenge toh zyada achi baat hai, koi grace marks nahi hain lekin mujhe zyada acha lagega kyunke yeh complex hai."
+* "Dobara sun lein ke aapne 20 enter kiya ya 10 enter kiya ya 5, toh wo 5 apps bana dega proper code ke sath, Hello World ke sath, theek hai?"
+* "Uskay ilawa aap dusre step pe usay batayenge ke mujhe na simple Quran ki apps bana do paanch, toh wo paanch Quran ki apps bana dega."
+* "Aur uski details bhi aap bataoge aur sath mein usko na 5 different database doge, wo usko dene ka tarika bhi aapne define karna hai ke kya behtar rahega."
+* "For example, aapke paas 5 different database pade hue hain, 5 different themes pade hue hain, 5 different Google AdMob IDs pade hue hain, icons pade hue hain, splash screen-ein padi hui hain..."
+* "Yani aapne ek click ke upar na sirf data ki base ke upar, aapke paas different data hai, toh uski base pe paanch nayi apps generate kar deni hain. Theek hai?"
+* "Ye basic task hai kal ke lab ka."
+* "Jo pura paper hai wo main wese subah bataunga lekin iske sath judi hui aur bohot si baatein ye hain ke is task se pehle aap apne system ki configurations check karenge."
+* "Configurations keh diya main ne, system ki capacity check karenge CPU, GPU waghaira."
+* "Uski base pe na koi limit decide karenge ke agar aapne 10 apps ikatthi banwani hain toh yeh stuck na kar jaye. Toh uske liye aap queues waghaira lagayenge."
+* "Is tarah ka task hai."
+* "Isko multi-tenant system bhi bolte hain. Mujhe bhi wese multi-tenant system ka pehle hi pata tha lekin ye nahi pata tha ke ye jo main idea soch raha hoon ye basically multi-tenant system hai."
+* "Toh ye hai basic idea, ismein koi question hai toh aap pooch lein."
+* "Aur isko jitna zyada behtar ho sake... jitna zyada aapne basically user ki aasaani karni hai ke ek button click pe..."
+* "Main toh ye chah raha hoon 50 apps banani hain, mere paas data pada hua hai. Maine 50 different apps banani hain, main chah raha hoon mere ek click pe ban jayein."
+
+---
+
+### **English Translation**
+
+* "Alright, the task is difficult but simple to explain."
+* "It is to build a system where we can tell our system to generate 20 apps, okay?"
+* "So, it could be a React Native, Flutter, or Web app—whatever is easiest for you."
+* "However, it would be much better if you use Flutter or React Native. There are no grace marks, but I would appreciate it more because it is complex."
+* "Listen again: if you enter 20, 10, or 5, it should generate those 5 apps with proper code, starting with Hello World, okay?"
+* "Apart from that, in the second step, you will tell it to simply make five Quran apps. So it will generate five Quran apps."
+* "You will also provide the details and give it 5 different databases. You need to define the best method for passing this data."
+* "For example, you have 5 different databases, 5 different themes, 5 different Google AdMob IDs, icons, and splash screens..."
+* "Meaning, with a single click, based entirely on the different data you have, you need to generate five new apps. Okay?"
+* "This is the basic task for tomorrow's lab."
+* "I will explain the complete paper in the morning, but related to this, there are many other things. For instance, before this task, you will check your system's configurations."
+* "I said configurations, but I mean checking the system's capacity, like the CPU, GPU, etc."
+* "Based on that, you will decide a limit so that if you want to build 10 apps at once, it shouldn't get stuck. For that, you will implement queues, etc."
+* "This is the kind of task it is."
+* "It is also called a multi-tenant system. I already knew about multi-tenant systems, but I didn't realize that the idea I was thinking of was basically a multi-tenant system itself."
+* "So, this is the basic idea. If you have any questions, you can ask."
+* "Make it as optimal as possible... you basically need to make it as easy as possible for the user with a single button click..."
+* "What I want is, if I have to build 50 apps and I have the data to build 50 different apps, I want them to be generated with just one click."

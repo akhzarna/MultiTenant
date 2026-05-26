@@ -1,0 +1,11 @@
+{
+  "app_id": "fitness_fitpulse",
+  "app_name": "FitPulse Cardio Tracker",
+  "template": "fitness",
+  "theme": {
+    "primary_color": "#4d7c0f",
+    "secondary_color": "#ecfccb"
+  },
+  "admob_banner_id": "ca-app-pub-3940256099942544/1073417504",
+  "database_file": "assets/quran.json"
+}

@@ -1,0 +1,154 @@
+{
+  "locations": [
+    {
+      "city": "London",
+      "temp": 14,
+      "condition": "Intermittent Showers",
+      "humidity": 82,
+      "wind": 24,
+      "image": "https://images.unsplash.com/photo-1513635269975-59663e0ca1ad?w=500&auto=format&fit=crop",
+      "forecast": [
+        {
+          "day": "Thu",
+          "temp": 15,
+          "condition": "Cloudy"
+        },
+        {
+          "day": "Fri",
+          "temp": 13,
+          "condition": "Rainy"
+        },
+        {
+          "day": "Sat",
+          "temp": 14,
+          "condition": "Partly Cloudy"
+        },
+        {
+          "day": "Sun",
+          "temp": 16,
+          "condition": "Sunny"
+        }
+      ]
+    },
+    {
+      "city": "Paris",
+      "temp": 17,
+      "condition": "Mostly Overcast",
+      "humidity": 72,
+      "wind": 14,
+      "image": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=500&auto=format&fit=crop",
+      "forecast": [
+        {
+          "day": "Thu",
+          "temp": 18,
+          "condition": "Overcast"
+        },
+        {
+          "day": "Fri",
+          "temp": 16,
+          "condition": "Rainy"
+        },
+        {
+          "day": "Sat",
+          "temp": 19,
+          "condition": "Clear Skies"
+        },
+        {
+          "day": "Sun",
+          "temp": 21,
+          "condition": "Sunny"
+        }
+      ]
+    },
+    {
+      "city": "Berlin",
+      "temp": 15,
+      "condition": "Cloudy & Windy",
+      "humidity": 68,
+      "wind": 19,
+      "image": "https://images.unsplash.com/photo-1599586120429-909f6b97022d?w=500&auto=format&fit=crop",
+      "forecast": [
+        {
+          "day": "Thu",
+          "temp": 17,
+          "condition": "Cloudy"
+        },
+        {
+          "day": "Fri",
+          "temp": 18,
+          "condition": "Sunny"
+        },
+        {
+          "day": "Sat",
+          "temp": 16,
+          "condition": "Partly Cloudy"
+        },
+        {
+          "day": "Sun",
+          "temp": 15,
+          "condition": "Rainy"
+        }
+      ]
+    },
+    {
+      "city": "Rome",
+      "temp": 22,
+      "condition": "Sunny & Clear",
+      "humidity": 50,
+      "wind": 10,
+      "image": "https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=500&auto=format&fit=crop",
+      "forecast": [
+        {
+          "day": "Thu",
+          "temp": 23,
+          "condition": "Sunny"
+        },
+        {
+          "day": "Fri",
+          "temp": 24,
+          "condition": "Sunny"
+        },
+        {
+          "day": "Sat",
+          "temp": 22,
+          "condition": "Clear Skies"
+        },
+        {
+          "day": "Sun",
+          "temp": 20,
+          "condition": "Partly Cloudy"
+        }
+      ]
+    },
+    {
+      "city": "Madrid",
+      "temp": 24,
+      "condition": "Hot & Sunny",
+      "humidity": 42,
+      "wind": 8,
+      "image": "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=500&auto=format&fit=crop",
+      "forecast": [
+        {
+          "day": "Thu",
+          "temp": 26,
+          "condition": "Hot"
+        },
+        {
+          "day": "Fri",
+          "temp": 28,
+          "condition": "Sunny"
+        },
+        {
+          "day": "Sat",
+          "temp": 25,
+          "condition": "Partly Cloudy"
+        },
+        {
+          "day": "Sun",
+          "temp": 22,
+          "condition": "Cloudy"
+        }
+      ]
+    }
+  ]
+}

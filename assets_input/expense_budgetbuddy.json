@@ -1,0 +1,59 @@
+{
+  "budget": 1500.0,
+  "transactions": [
+    {
+      "title": "Mobil Fuel Station",
+      "amount": -45.0,
+      "category": "Transport",
+      "date": "May 20"
+    },
+    {
+      "title": "Whole Foods Market",
+      "amount": -112.3,
+      "category": "Groceries",
+      "date": "May 19"
+    },
+    {
+      "title": "Monthly Internet Line",
+      "amount": -60.0,
+      "category": "Bills",
+      "date": "May 18"
+    },
+    {
+      "title": "Client Retainer Contract",
+      "amount": 600.0,
+      "category": "Income",
+      "date": "May 17"
+    },
+    {
+      "title": "Spaghetti Dinner Outing",
+      "amount": -55.0,
+      "category": "Dining",
+      "date": "May 15"
+    },
+    {
+      "title": "Apple Music Subscription",
+      "amount": -9.99,
+      "category": "Entertainment",
+      "date": "May 14"
+    },
+    {
+      "title": "Electric Bill Statement",
+      "amount": -85.5,
+      "category": "Bills",
+      "date": "May 10"
+    },
+    {
+      "title": "Cozy Café Coffee",
+      "amount": -5.2,
+      "category": "Dining",
+      "date": "May 08"
+    },
+    {
+      "title": "Charity Donation",
+      "amount": -25.0,
+      "category": "Donations",
+      "date": "May 05"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+=== PRE-COMPILED BUNDLE INTEGRATION SUCCESS ===
+App ID: ecommerce_shopperstop
+App Name: ShopperStop Fashion
+Timestamp: 1779330587.2574677

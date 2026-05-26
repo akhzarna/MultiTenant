@@ -1,0 +1,4 @@
+=== PRE-COMPILED BUNDLE INTEGRATION SUCCESS ===
+App ID: custom_app_2
+App Name: test
+Timestamp: 1779305146.1974905

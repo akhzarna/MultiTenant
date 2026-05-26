@@ -1,0 +1,13 @@
+{
+    "app_id": "expense_wealthwise",
+    "app_name": "WealthWise Expenses",
+    "template": "expense",
+    "theme": {
+        "primary_color": "#047857",
+        "secondary_color": "#d1fae5"
+    },
+    "admob_banner_id": "ca-app-pub-3940256099942544/1036686532",
+    "database_file": "D:\\6th semester\\PDC\\lab-final\\assets_input\\expense_wealthwise.json",
+    "launcher_icon": "D:\\6th semester\\PDC\\lab-final\\assets_input\\expense_wealthwise_logo.png",
+    "splash_screen": "D:\\6th semester\\PDC\\lab-final\\assets_input\\expense_wealthwise_splash.png"
+}

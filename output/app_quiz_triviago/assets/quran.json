@@ -1,0 +1,74 @@
+{
+  "questions": [
+    {
+      "question": "Which programming language is Flutter primarily written in?",
+      "options": [
+        "Java",
+        "Swift",
+        "Dart",
+        "C++"
+      ],
+      "answer": "Dart"
+    },
+    {
+      "question": "Who created the Git version control system in 2005?",
+      "options": [
+        "Bill Gates",
+        "Linus Torvalds",
+        "Steve Jobs",
+        "Guido van Rossum"
+      ],
+      "answer": "Linus Torvalds"
+    },
+    {
+      "question": "Which protocol works on default TCP port 80?",
+      "options": [
+        "HTTPS",
+        "HTTP",
+        "FTP",
+        "SSH"
+      ],
+      "answer": "HTTP"
+    },
+    {
+      "question": "What does CSS stand for in web styling technologies?",
+      "options": [
+        "Cascading Style Sheets",
+        "Creative Style System",
+        "Computer Sheets Styling",
+        "Complex Style Sheets"
+      ],
+      "answer": "Cascading Style Sheets"
+    },
+    {
+      "question": "Which database engine is built-in inside mobile devices?",
+      "options": [
+        "MySQL",
+        "MongoDB",
+        "SQLite",
+        "PostgreSQL"
+      ],
+      "answer": "SQLite"
+    },
+    {
+      "question": "Which data format is commonly used for network APIs?",
+      "options": [
+        "XML",
+        "CSV",
+        "JSON",
+        "YAML"
+      ],
+      "answer": "JSON"
+    },
+    {
+      "question": "What is the primary function of an IP address?",
+      "options": [
+        "Store local files",
+        "Identify a device network path",
+        "Compile application code",
+        "Encrypt browser requests"
+      ],
+      "answer": "Identify a device network path"
+    }
+  ]
+}

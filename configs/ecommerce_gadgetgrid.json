@@ -1,0 +1,13 @@
+{
+    "app_id": "ecommerce_gadgetgrid",
+    "app_name": "GadgetGrid Home",
+    "template": "ecommerce",
+    "theme": {
+        "primary_color": "#d97706",
+        "secondary_color": "#22c55e"
+    },
+    "admob_banner_id": "ca-app-pub-3940256099942544/1088240861",
+    "database_file": "D:\\6th semester\\PDC\\lab-final\\assets_input\\ecommerce_gadgetgrid.json",
+    "launcher_icon": "D:\\6th semester\\PDC\\lab-final\\assets_input\\ecommerce_gadgetgrid_logo.png",
+    "splash_screen": "D:\\6th semester\\PDC\\lab-final\\assets_input\\ecommerce_gadgetgrid_splash.png"
+}

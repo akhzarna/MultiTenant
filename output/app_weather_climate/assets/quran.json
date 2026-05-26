@@ -1,0 +1,154 @@
+{
+  "locations": [
+    {
+      "city": "New York",
+      "temp": 20,
+      "condition": "Sunny",
+      "humidity": 48,
+      "wind": 9,
+      "image": "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=500&auto=format&fit=crop",
+      "forecast": [
+        {
+          "day": "Thu",
+          "temp": 22,
+          "condition": "Sunny"
+        },
+        {
+          "day": "Fri",
+          "temp": 25,
+          "condition": "Sunny"
+        },
+        {
+          "day": "Sat",
+          "temp": 23,
+          "condition": "Cloudy"
+        },
+        {
+          "day": "Sun",
+          "temp": 19,
+          "condition": "Rainy"
+        }
+      ]
+    },
+    {
+      "city": "Tokyo",
+      "temp": 18,
+      "condition": "Partly Cloudy",
+      "humidity": 62,
+      "wind": 12,
+      "image": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=500&auto=format&fit=crop",
+      "forecast": [
+        {
+          "day": "Thu",
+          "temp": 20,
+          "condition": "Cloudy"
+        },
+        {
+          "day": "Fri",
+          "temp": 17,
+          "condition": "Showers"
+        },
+        {
+          "day": "Sat",
+          "temp": 19,
+          "condition": "Sunny"
+        },
+        {
+          "day": "Sun",
+          "temp": 21,
+          "condition": "Clear Skies"
+        }
+      ]
+    },
+    {
+      "city": "Sydney",
+      "temp": 23,
+      "condition": "Sunny & Breezy",
+      "humidity": 55,
+      "wind": 20,
+      "image": "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=500&auto=format&fit=crop",
+      "forecast": [
+        {
+          "day": "Thu",
+          "temp": 24,
+          "condition": "Sunny"
+        },
+        {
+          "day": "Fri",
+          "temp": 22,
+          "condition": "Clear Skies"
+        },
+        {
+          "day": "Sat",
+          "temp": 21,
+          "condition": "Windy"
+        },
+        {
+          "day": "Sun",
+          "temp": 23,
+          "condition": "Sunny"
+        }
+      ]
+    },
+    {
+      "city": "Toronto",
+      "temp": 12,
+      "condition": "Chilly & Foggy",
+      "humidity": 85,
+      "wind": 15,
+      "image": "https://images.unsplash.com/photo-1507992781348-31024bc7948e?w=500&auto=format&fit=crop",
+      "forecast": [
+        {
+          "day": "Thu",
+          "temp": 14,
+          "condition": "Foggy"
+        },
+        {
+          "day": "Fri",
+          "temp": 11,
+          "condition": "Rainy"
+        },
+        {
+          "day": "Sat",
+          "temp": 13,
+          "condition": "Partly Cloudy"
+        },
+        {
+          "day": "Sun",
+          "temp": 15,
+          "condition": "Sunny"
+        }
+      ]
+    },
+    {
+      "city": "Cairo",
+      "temp": 32,
+      "condition": "Dry & Sunny",
+      "humidity": 28,
+      "wind": 14,
+      "image": "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=500&auto=format&fit=crop",
+      "forecast": [
+        {
+          "day": "Thu",
+          "temp": 33,
+          "condition": "Sunny"
+        },
+        {
+          "day": "Fri",
+          "temp": 34,
+          "condition": "Sunny"
+        },
+        {
+          "day": "Sat",
+          "temp": 32,
+          "condition": "Sunny"
+        },
+        {
+          "day": "Sun",
+          "temp": 31,
+          "condition": "Sunny"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRS - Adaptive Distributed Application Generation & Deployment System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0b0f19;
+            --bg-secondary: #111827;
+            --bg-card: #1f2937;
+            --accent-primary: #6366f1;
+            --accent-secondary: #06b6d4;
+            --accent-success: #10b981;
+            --accent-warning: #f59e0b;
+            --accent-danger: #ef4444;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: #374151;
+            --font-sans: 'Plus Jakarta Sans', 'Outfit', -apple-system, sans-serif;
+            --font-mono: 'Fira Code', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Navigation */
+        aside {
+            width: 320px;
+            background-color: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            padding: 2.5rem 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: white;
+            font-size: 1.25rem;
+        }
+
+        .logo-text {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            background: linear-gradient(to right, #ffffff, #9ca3af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            display: block;
+            transition: all 0.2s ease;
+        }
+
+        nav a:hover {
+            color: var(--text-main);
+            background-color: rgba(99, 102, 241, 0.1);
+        }
+
+        nav li.active a {
+            color: white;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(6, 118, 212, 0.1));
+            border-left: 3px solid var(--accent-primary);
+            padding-left: calc(1rem - 3px);
+        }
+
+        /* Main Content */
+        main {
+            margin-left: 320px;
+            flex: 1;
+            padding: 3rem 4rem;
+            max-width: 1100px;
+        }
+
+        header {
+            margin-bottom: 3.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 2rem;
+        }
+
+        .meta-tag {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.15);
+            color: #818cf8;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 0.25rem 0.75rem;
+            border-radius: 100px;
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        h1 {
+            font-size: 2.75rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+        }
+
+        h2 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            margin-top: 3rem;
+            margin-bottom: 1.25rem;
+            border-bottom: 1px solid rgba(55, 65, 81, 0.5);
+            padding-bottom: 0.5rem;
+            color: #f3f4f6;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h2::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(to bottom, var(--accent-primary), var(--accent-secondary));
+            border-radius: 4px;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            color: #e5e7eb;
+        }
+
+        p {
+            margin-bottom: 1.25rem;
+            color: #d1d5db;
+            font-size: 1.05rem;
+        }
+
+        /* Bullet lists */
+        ul.specs {
+            list-style: none;
+            padding-left: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        ul.specs li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: #cbd5e1;
+        }
+
+        ul.specs li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--accent-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 1.25rem 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            border-left: 4px solid;
+        }
+
+        .alert-note {
+            background-color: rgba(99, 102, 241, 0.08);
+            border-color: var(--accent-primary);
+        }
+
+        .alert-note .alert-title {
+            color: #818cf8;
+            font-weight: 600;
+        }
+
+        .alert-warning {
+            background-color: rgba(245, 158, 11, 0.08);
+            border-color: var(--accent-warning);
+        }
+
+        .alert-warning .alert-title {
+            color: #fbbf24;
+            font-weight: 600;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background-color: var(--bg-secondary);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        th, td {
+            padding: 1rem 1.25rem;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background-color: rgba(31, 41, 55, 0.6);
+            color: white;
+            font-weight: 600;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        td {
+            border-bottom: 1px solid var(--border-color);
+            color: #cbd5e1;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Code Blocks */
+        pre {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 1.25rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        code {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: #a5b4fc;
+        }
+
+        code.inline {
+            background-color: rgba(31, 41, 55, 0.5);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.85em;
+            color: #fda4af;
+            border: 1px solid rgba(55, 65, 81, 0.5);
+        }
+
+        /* Diagrams */
+        .diagram-container {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .architecture-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .arch-node {
+            background: linear-gradient(135deg, var(--bg-card), rgba(31, 41, 55, 0.8));
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .arch-node.highlight {
+            border-color: var(--accent-primary);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), var(--bg-card));
+        }
+
+        .arch-arrow {
+            text-align: center;
+            color: var(--accent-secondary);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .arch-sub-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .tab-bar {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 1rem;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 0.5rem 1rem;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            color: var(--accent-secondary);
+            border-bottom-color: var(--accent-secondary);
+            font-weight: 600;
+        }
+
+        footer {
+            margin-top: 5rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <aside>
+        <div class="logo-area">
+            <div class="logo-icon">A</div>
+            <div class="logo-text">ADAGDS SRS</div>
+        </div>
+        <nav>
+            <ul>
+                <li class="active"><a href="#introduction">1. Introduction</a></li>
+                <li><a href="#overall-description">2. Overall Description</a></li>
+                <li><a href="#system-features">3. System Features</a></li>
+                <li><a href="#architecture">4. Architecture Design</a></li>
+                <li><a href="#template-specs">5. Flutter Scaffold Specification</a></li>
+                <li><a href="#non-functional">6. Non-Functional Requirements</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <header>
+            <span class="meta-tag">Project Design Document</span>
+            <h1>Software Requirements Specification (SRS)</h1>
+            <p class="subtitle">Adaptive Distributed Application Generation & Deployment System (ADAGDS)</p>
+        </header>
+
+        <section id="introduction">
+            <h2>1. Introduction</h2>
+            <h3>1.1 Purpose</h3>
+            <p>
+                This document defines the software requirements for the Adaptive Distributed Application Generation & Deployment System (ADAGDS). The ADAGDS is designed to run in a distributed environment to generate independent, isolated multi-tenant <strong>Flutter application codebases</strong> (specifically tailored as custom Quran applications) based on real-time hardware resource constraints and dynamic configs.
+            </p>
+            <h3>1.2 Scope</h3>
+            <p>
+                The ADAGDS system provides an automated build executor and queue. Given a set of tenant-specific configurations (JSONs, databases, assets), the system determines system capability, establishes concurrency limits, queues compilation workloads, copies a base Flutter template, injects tenant details, and writes fully independent codebases ready for distribution.
+            </p>
+            <div class="alert alert-note">
+                <div class="alert-title">Decision Note: Flutter Codebase Target</div>
+                <div>
+                    In accordance with the instructor's instructions transcribed from the voice note, the target generated output codebase is a <strong>Flutter app</strong>. The generation engine coordinates configuration-driven setups (varying SQLite databases, themes, splash screens, logos, and Google AdMob IDs) for each distinct tenant app.
+                </div>
+            </div>
+        </section>
+
+        <section id="overall-description">
+            <h2>2. Overall Description</h2>
+            <h3>2.1 Product Perspective</h3>
+            <p>
+                In a typical multi-tenant system, tenants share a database and application server. In this system, we implement a <strong>Multi-Tenant Isolated Codebase Model</strong>. Each tenant receives a completely standalone Flutter project. The master server controls the worker nodes that compile these apps concurrently.
+            </p>
+            
+            <h3>2.2 Architecture Strategy</h3>
+            <p>
+                To provide the maximum ease of implementation and high portability, the system uses a split architecture:
+            </p>
+            <table id="arch-comparison-table">
+                <thead>
+                    <tr>
+                        <th>System Node</th>
+                        <th>Technology</th>
+                        <th>Rationale</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Master Node (Coordinator)</strong></td>
+                        <td>Python 3.14.3</td>
+                        <td>Allows native resource tracking via <code class="inline">psutil</code>, simple task queues, and dynamic file/folder creation without npm/Node.js setup dependencies.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Worker Node (Build Executor)</strong></td>
+                        <td>Python ThreadPool / Subprocesses</td>
+                        <td>Workers execute template copying, dynamic configuration injection, asset replacement, and mock compilation outputs.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Generated Apps</strong></td>
+                        <td>Flutter (Dart)</td>
+                        <td>Standalone mobile-ready apps using <code class="inline">sqflite</code> for local database read, styled dynamically with tenant themes and launcher icons.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="system-features">
+            <h2>3. System Features & Functional Requirements</h2>
+            
+            <h3>3.1 Resource-Aware Capacity Analyzer</h3>
+            <p>
+                Before launching any application builds, the Master system must inspect local system resources. It must evaluate:
+            </p>
+            <ul class="specs">
+                <li>CPU: Number of logical cores and current total utilization.</li>
+                <li>Memory: Available RAM capacity.</li>
+                <li>GPU: Detect availability of dedicated graphics processing.</li>
+                <li>Adaptive Limits: Decide a maximum parallel execution limit (e.g. limit to 2 builds if CPU load is >80% or available memory is &lt;4GB).</li>
+                <li>Minimum Execution Guarantee: Even under heavy constraints, the system must guarantee the sequential build of at least 1-2 apps.</li>
+            </ul>
+
+            <h3>3.2 Configuration-Driven Dynamic Code Generation</h3>
+            <p>
+                Each tenant app is defined by a JSON config. The generator parses this config and overwrites matching assets:
+            </p>
+            <pre><code>{
+  "app_id": "app_quran_urdu",
+  "app_name": "Quran Urdu Translation",
+  "theme": {
+    "primary_color": "#1b4d3e",
+    "secondary_color": "#c49a45"
+  },
+  "admob_banner_id": "ca-app-pub-3940256099942544/6300978111",
+  "database_file": "quran_urdu.db",
+  "launcher_icon": "assets_input/urdu_logo.png",
+  "splash_screen": "assets_input/urdu_splash.png"
+}</code></pre>
+
+            <h3>3.3 Distributed Task Queue</h3>
+            <p>
+                If the user initiates a request to build 10, 20, or 50 apps, the Master node:
+            </p>
+            <ul class="specs">
+                <li>Enqueues build requests.</li>
+                <li>Spawns worker threads/processes up to the determined concurrency limit.</li>
+                <li>Feeds tasks from the queue as workers finish, ensuring the host does not freeze.</li>
+                <li>Logs real-time worker utilization and execution times.</li>
+            </ul>
+        </section>
+
+        <section id="architecture">
+            <h2>4. Architecture Design & Communication</h2>
+            <div class="diagram-container">
+                <div class="architecture-flow">
+                    <div class="arch-node highlight">
+                        <strong>Master Node (master.py)</strong><br>
+                        <small>Resource Analyzer | Queue Coordinator | Static Server / Dashboard</small>
+                    </div>
+                    <div class="arch-arrow">⬇ (Tasks Dispatched)</div>
+                    <div class="arch-sub-grid">
+                        <div class="arch-node">
+                            <strong>Worker 1 (worker.py)</strong><br>
+                            <small>Build Executor</small>
+                        </div>
+                        <div class="arch-node">
+                            <strong>Worker 2 (worker.py)</strong><br>
+                            <small>Build Executor</small>
+                        </div>
+                    </div>
+                    <div class="arch-arrow">⬇ (Outputs Generated)</div>
+                    <div class="arch-node">
+                        <strong>/output/ directory</strong><br>
+                        <small>/app1 | /app2 | /app3 (Standalone Flutter projects)</small>
+                    </div>
+                </div>
+            </div>
+
+            <h3>4.1 Component Diagram & File Layout</h3>
+            <p>
+                The generated outputs in the <code class="inline">/output/appX</code> directories represent complete, isolated Flutter packages:
+            </p>
+            <pre><code>/output/app1/
+  ├── pubspec.yaml                 # Standalone dependency configuration
+  ├── assets/
+  │   ├── quran.db                 # Tenant-specific SQLite database
+  │   └── images/
+  │       ├── logo.png             # Tenant logo icon
+  │       └── splash.png           # Tenant splash screen
+  ├── lib/
+  │   ├── main.dart                # Flutter App entrypoint
+  │   ├── config/
+  │   │   └── app_config.dart      # Injected parameters (Theme, AdMob ID, Name)
+  │   └── screens/
+  │       └── home_screen.dart     # Dynamic UI rendering
+  └── build_and_run.ps1            # Helper script (flutter pub get && flutter run)</code></pre>
+        </section>
+
+        <section id="template-specs">
+            <h2>5. Flutter Scaffold Specification</h2>
+            <p>
+                The Flutter template base contains specific parameters that are replaced during generation.
+            </p>
+            <h3>5.1 Injected Configuration (<code class="inline">app_config.dart</code>)</h3>
+            <p>
+                Rather than editing Dart strings directly via regex, the generator writes a clean config file:
+            </p>
+            <pre><code>// Injected configuration - DO NOT EDIT MANUALLY
+class AppConfig {
+  static const String appName = "Quran Urdu Translation";
+  static const String primaryColor = "#1b4d3e";
+  static const String secondaryColor = "#c49a45";
+  static const String admobBannerId = "ca-app-pub-3940256099942544/6300978111";
+  static const String sqliteDbPath = "assets/quran.db";
+}</code></pre>
+
+            <h3>5.2 SQLite Database Loading & AdMob Simulation</h3>
+            <p>
+                The generated application loads the customized SQLite database on startup, extracting surahs and translations. An AdMob widget uses the custom AdMob banner ID to load ads.
+            </p>
+        </section>
+
+        <section id="non-functional">
+            <h2>6. Non-Functional Requirements</h2>
+            <ul class="specs">
+                <li><strong>Fault Tolerance:</strong> If a build job fails (due to a corrupt JSON configuration or missing asset file), the worker logs the error, discards the broken output folder, and moves on to the next queue item. Partial builds are cleaned up automatically.</li>
+                <li><strong>Resource Protection:</strong> CPU load must be kept under control. If memory availability drops below 1GB during runtime, active builds must pause.</li>
+                <li><strong>Grading / Monitor Logs:</strong> The console dashboard clearly reports system metrics and decision logs (e.g., "CPU limit determined: Concurrency level 4. Initiating build queue...").</li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>© 2026 Parallel and Distributed Computing Lab Final Exam. Adaptive Distributed Application Generation & Deployment System.</p>
+        </footer>
+    </main>
+
+</body>
+</html>

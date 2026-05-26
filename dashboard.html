@@ -1,0 +1,2408 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADAGDS — App Distribution & Generation System</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #060b18;
+            --bg2: #0a1020;
+            --bg3: #0d1628;
+            --sidebar-w: 240px;
+            --glass: rgba(255, 255, 255, 0.04);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-hover: rgba(255, 255, 255, 0.07);
+            --primary: #6366f1;
+            --primary-dim: rgba(99, 102, 241, 0.15);
+            --primary-glow: rgba(99, 102, 241, 0.35);
+            --green: #10b981;
+            --green-dim: rgba(16, 185, 129, 0.15);
+            --orange: #f59e0b;
+            --orange-dim: rgba(245, 158, 11, 0.15);
+            --red: #ef4444;
+            --red-dim: rgba(239, 68, 68, 0.15);
+            --blue: #3b82f6;
+            --blue-dim: rgba(59, 130, 246, 0.15);
+            --text: #f1f5f9;
+            --text2: #94a3b8;
+            --text3: #64748b;
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 14px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            overflow: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        /* ─── SIDEBAR ─── */
+        #sidebar {
+            width: var(--sidebar-w);
+            background: rgba(6, 11, 24, 0.95);
+            border-right: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 200;
+            backdrop-filter: blur(20px);
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        .sidebar-logo {
+            padding: 24px 20px 20px;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar-logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), #8b5cf6);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
+        }
+
+        .sidebar-logo-text {
+            overflow: hidden;
+        }
+
+        .sidebar-logo-text h2 {
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #fff 40%, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            white-space: nowrap;
+        }
+
+        .sidebar-logo-text p {
+            font-size: 10px;
+            color: var(--text3);
+            white-space: nowrap;
+            margin-top: 2px;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 16px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text2);
+            font-size: 13px;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            border: 1px solid transparent;
+            text-decoration: none;
+        }
+
+        .nav-item:hover {
+            background: var(--glass);
+            color: var(--text);
+            border-color: var(--glass-border);
+        }
+
+        .nav-item.active {
+            background: var(--primary-dim);
+            color: #a5b4fc;
+            border-color: rgba(99, 102, 241, 0.25);
+        }
+
+        .nav-item .nav-icon {
+            font-size: 16px;
+            flex-shrink: 0;
+            width: 20px;
+            text-align: center;
+        }
+
+        .nav-badge {
+            margin-left: auto;
+            background: var(--primary);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 20px;
+            flex-shrink: 0;
+        }
+
+        .nav-badge.green {
+            background: var(--green);
+        }
+
+        .nav-badge.red {
+            background: var(--red);
+        }
+
+        .nav-badge.orange {
+            background: var(--orange);
+            color: #000;
+        }
+
+        .sidebar-bottom {
+            padding: 12px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .system-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: var(--glass);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--glass-border);
+        }
+
+        .status-dot-wrap {
+            position: relative;
+            width: 10px;
+            height: 10px;
+            flex-shrink: 0;
+        }
+
+        .status-dot-core {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--green);
+        }
+
+        .status-dot-ring {
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 2px solid var(--green);
+            opacity: 0.4;
+            animation: ping 2s infinite;
+        }
+
+        @keyframes ping {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.4;
+            }
+
+            50% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .status-text {
+            overflow: hidden;
+        }
+
+        .status-text p {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--green);
+            white-space: nowrap;
+        }
+
+        .status-text span {
+            font-size: 10px;
+            color: var(--text3);
+            white-space: nowrap;
+        }
+
+        /* ─── MAIN CONTENT ─── */
+        #main {
+            margin-left: var(--sidebar-w);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ─── TOP BAR ─── */
+        #topbar {
+            height: 60px;
+            background: rgba(6, 11, 24, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            padding: 0 28px;
+            gap: 16px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .topbar-title {
+            font-size: 16px;
+            font-weight: 700;
+            flex: 1;
+        }
+
+        .topbar-title span {
+            color: var(--text3);
+            font-weight: 400;
+            font-size: 13px;
+            margin-left: 8px;
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #pauseBtn {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            background: var(--orange-dim);
+            color: var(--orange);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            transition: all 0.2s;
+        }
+
+        #pauseBtn:hover {
+            background: var(--orange);
+            color: #000;
+        }
+
+        .topbar-clock {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--text3);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #4f46e5;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-ghost {
+            background: var(--glass);
+            color: var(--text2);
+            border: 1px solid var(--glass-border);
+        }
+
+        .btn-ghost:hover {
+            background: var(--glass-hover);
+            color: var(--text);
+        }
+
+        .btn-danger {
+            background: var(--red-dim);
+            color: var(--red);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+        }
+
+        .btn-danger:hover {
+            background: var(--red);
+            color: #fff;
+        }
+
+        .btn-green {
+            background: var(--green-dim);
+            color: var(--green);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+
+        .btn-green:hover {
+            background: var(--green);
+            color: #000;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 11px;
+            border-radius: 8px;
+        }
+
+        /* ─── RESOURCE ALERT BANNER ─── */
+        #resourceAlert {
+            display: none;
+            padding: 10px 28px;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(239, 68, 68, 0.1));
+            border-bottom: 1px solid rgba(245, 158, 11, 0.3);
+            align-items: center;
+            gap: 12px;
+        }
+
+        #resourceAlert .alert-icon {
+            font-size: 18px;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        #resourceAlert p {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--orange);
+            flex: 1;
+        }
+
+        #resourceAlert button {
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--orange);
+            font-family: 'Inter', sans-serif;
+        }
+
+        #resourceAlert button:hover {
+            background: var(--orange);
+            color: #000;
+        }
+
+        /* ─── CONTENT AREA ─── */
+        #content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* ─── SECTIONS ─── */
+        .section {
+            display: none;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .section.active {
+            display: flex;
+        }
+
+        /* ─── OVERVIEW SECTION ─── */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+
+        .stat-card.blue::before {
+            background: linear-gradient(90deg, var(--primary), #8b5cf6);
+        }
+
+        .stat-card.green::before {
+            background: linear-gradient(90deg, var(--green), #059669);
+        }
+
+        .stat-card.orange::before {
+            background: linear-gradient(90deg, var(--orange), #ea580c);
+        }
+
+        .stat-card.red::before {
+            background: linear-gradient(90deg, var(--red), #be123c);
+        }
+
+        .stat-card:hover {
+            background: var(--glass-hover);
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .stat-icon {
+            font-size: 22px;
+        }
+
+        .stat-badge {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 20px;
+        }
+
+        .stat-badge.blue {
+            background: var(--primary-dim);
+            color: #a5b4fc;
+        }
+
+        .stat-badge.green {
+            background: var(--green-dim);
+            color: var(--green);
+        }
+
+        .stat-badge.orange {
+            background: var(--orange-dim);
+            color: var(--orange);
+        }
+
+        .stat-badge.red {
+            background: var(--red-dim);
+            color: var(--red);
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text3);
+            font-weight: 500;
+        }
+
+        /* Resource gauges */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .resource-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 20px;
+        }
+
+        .resource-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .resource-title {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text2);
+        }
+
+        .resource-value {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .resource-sub {
+            font-size: 11px;
+            color: var(--text3);
+            margin-top: 4px;
+        }
+
+        .gauge-track {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 14px;
+        }
+
+        .gauge-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1), background 0.5s;
+        }
+
+        .concurrency-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            padding: 10px 14px;
+            background: rgba(99, 102, 241, 0.08);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: var(--radius-sm);
+        }
+
+        .concurrency-info span {
+            font-size: 12px;
+            color: #a5b4fc;
+        }
+
+        .worker-dots {
+            display: flex;
+            gap: 4px;
+            margin-left: auto;
+        }
+
+        .worker-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .worker-dot.active {
+            background: var(--green);
+            box-shadow: 0 0 6px var(--green);
+        }
+
+        /* ─── BUILD QUEUE ─── */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 4px;
+        }
+
+        .section-header h2 {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .section-header p {
+            font-size: 12px;
+            color: var(--text3);
+            margin-top: 3px;
+        }
+
+        .queue-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .queue-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .queue-card:hover {
+            border-color: rgba(255, 255, 255, 0.12);
+            background: var(--glass-hover);
+        }
+
+        .queue-card.compiling {
+            border-color: rgba(245, 158, 11, 0.25);
+        }
+
+        .queue-card.compiling::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--orange), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            to {
+                left: 200%;
+            }
+        }
+
+        .queue-app-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .queue-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .queue-info h3 {
+            font-size: 14px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .queue-info p {
+            font-size: 11px;
+            color: var(--text3);
+            margin-top: 3px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .queue-progress {
+            width: 160px;
+            flex-shrink: 0;
+        }
+
+        .queue-progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .queue-progress-label span {
+            font-size: 10px;
+            color: var(--text3);
+        }
+
+        .queue-progress-label strong {
+            font-size: 10px;
+            color: var(--text2);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .progress-track {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s;
+        }
+
+        .queue-status-pill {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            flex-shrink: 0;
+        }
+
+        .pill-queued {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text3);
+        }
+
+        .pill-compiling {
+            background: var(--orange-dim);
+            color: var(--orange);
+            animation: glow-orange 2s infinite;
+        }
+
+        @keyframes glow-orange {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 rgba(245, 158, 11, 0);
+            }
+
+            50% {
+                box-shadow: 0 0 12px rgba(245, 158, 11, 0.3);
+            }
+        }
+
+        .queue-actions {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        /* ─── READY APPS ─── */
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .app-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: default;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .app-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255, 255, 255, 0.14);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .app-card-banner {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-card-banner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.3));
+        }
+
+        .app-card-body {
+            padding: 14px;
+            flex: 1;
+        }
+
+        .app-card-body h3 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .app-card-body p {
+            font-size: 11px;
+            color: var(--text3);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .app-card-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .template-chip {
+            font-size: 10px;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 20px;
+            background: var(--primary-dim);
+            color: #a5b4fc;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .build-time {
+            font-size: 10px;
+            color: var(--text3);
+            margin-left: auto;
+        }
+
+        .app-card-footer {
+            padding: 12px 14px;
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            gap: 8px;
+        }
+
+        .app-card-footer .btn {
+            flex: 1;
+            justify-content: center;
+        }
+
+        /* ─── FAILED APPS ─── */
+        .failed-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .failed-card {
+            background: rgba(239, 68, 68, 0.04);
+            border: 1px solid rgba(239, 68, 68, 0.15);
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.2s;
+        }
+
+        .failed-card:hover {
+            background: rgba(239, 68, 68, 0.07);
+            border-color: rgba(239, 68, 68, 0.25);
+        }
+
+        .failed-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .failed-info {
+            flex: 1;
+        }
+
+        .failed-info h3 {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .failed-info p {
+            font-size: 11px;
+            color: var(--text3);
+            margin-top: 3px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .failed-badge {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .badge-failed {
+            background: var(--red-dim);
+            color: var(--red);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+        }
+
+        .badge-killed {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text3);
+            border: 1px solid var(--glass-border);
+        }
+
+        /* ─── EMPTY STATES ─── */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 40px;
+            text-align: center;
+            background: var(--glass);
+            border: 1px dashed var(--glass-border);
+            border-radius: var(--radius);
+        }
+
+        .empty-state .empty-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text2);
+        }
+
+        .empty-state p {
+            font-size: 13px;
+            color: var(--text3);
+            max-width: 360px;
+        }
+
+        /* ─── BUILDER SECTION ─── */
+        .builder-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 0.9fr;
+            gap: 20px;
+        }
+
+        .builder-panel {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .panel-title {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text2);
+            margin-bottom: 4px;
+        }
+
+        .tab-strip {
+            display: flex;
+            gap: 6px;
+            padding: 4px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 7px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: var(--text3);
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text3);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .form-input {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            color: var(--text);
+            font-size: 13px;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+        }
+
+        .color-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .color-input-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 8px 10px;
+        }
+
+        .color-input-wrap input[type=color] {
+            width: 28px;
+            height: 28px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .color-input-wrap span {
+            font-size: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text2);
+        }
+
+        .json-editor {
+            flex: 1;
+            min-height: 200px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 12px;
+            color: #a5b4fc;
+            font-size: 11px;
+            font-family: 'JetBrains Mono', monospace;
+            outline: none;
+            resize: none;
+            line-height: 1.7;
+        }
+
+        .json-editor:focus {
+            border-color: var(--primary);
+        }
+
+        .template-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            overflow-y: auto;
+            max-height: 400px;
+        }
+
+        .tpl-card {
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tpl-card:hover {
+            background: var(--glass);
+            border-color: rgba(255, 255, 255, 0.14);
+        }
+
+        .tpl-card.selected {
+            background: var(--primary-dim);
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+
+        .tpl-card .tpl-icon {
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+
+        .tpl-card h4 {
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .tpl-card p {
+            font-size: 10px;
+            color: var(--text3);
+            line-height: 1.4;
+        }
+
+        .preview-phone-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .preview-phone-frame {
+            width: 270px;
+            height: 585px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 3px solid rgba(255, 255, 255, 0.12);
+            border-radius: 28px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .preview-phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 18px;
+            background: #000;
+            border-radius: 0 0 12px 12px;
+            z-index: 10;
+        }
+
+        .preview-phone-frame iframe {
+            width: 375px;
+            height: 812px;
+            border: none;
+            transform: scale(0.72);
+            transform-origin: top left;
+            pointer-events: none;
+        }
+
+        .batch-queue {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .batch-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+        }
+
+        .batch-item-icon {
+            font-size: 16px;
+        }
+
+        .batch-item-info {
+            flex: 1;
+        }
+
+        .batch-item-info h4 {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .batch-item-info p {
+            font-size: 10px;
+            color: var(--text3);
+        }
+
+        .batch-remove {
+            background: none;
+            border: none;
+            color: var(--red);
+            cursor: pointer;
+            font-size: 16px;
+            padding: 0 4px;
+        }
+
+        .batch-remove:hover {
+            color: #fff;
+        }
+
+        /* ─── MODALS ─── */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 500;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        /* PREVIEW MODAL */
+        #previewModal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(20px);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #previewModal.open {
+            display: flex;
+        }
+
+        .preview-modal-phone {
+            position: relative;
+            height: 82vh;
+            width: calc(82vh * 375 / 812);
+            max-width: 380px;
+            max-height: 820px;
+            background: #000;
+            border-radius: 40px;
+            border: 6px solid #1c1c1e;
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 40px 80px rgba(0, 0, 0, 0.9);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .preview-modal-phone::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 22px;
+            background: #000;
+            border-radius: 0 0 16px 16px;
+            z-index: 10;
+        }
+
+        .preview-modal-phone iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .preview-modal-close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            z-index: 10000;
+        }
+
+        .preview-modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .preview-modal-info {
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .preview-modal-info h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+            white-space: nowrap;
+        }
+
+        .preview-modal-info .preview-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* LOGS MODAL */
+        #logsModal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        #logsModal.open {
+            display: flex;
+        }
+
+        .logs-window {
+            background: #060b18;
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 800px;
+            max-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8);
+        }
+
+        .logs-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logs-header h3 {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .logs-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: var(--text);
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logs-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            line-height: 2;
+            color: var(--text2);
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ─── SIDEBAR ─── -->
+    <nav id="sidebar">
+        <div class="sidebar-logo">
+            <div class="sidebar-logo-icon">🚀</div>
+            <div class="sidebar-logo-text">
+                <h2>ADAGDS</h2>
+                <p>App Distribution System</p>
+            </div>
+        </div>
+
+        <div class="sidebar-nav">
+            <div class="nav-item active" onclick="showSection('overview')" id="nav-overview">
+                <span class="nav-icon">📊</span>
+                <span>Overview</span>
+            </div>
+            <div class="nav-item" onclick="showSection('queue')" id="nav-queue">
+                <span class="nav-icon">⚙️</span>
+                <span>Build Queue</span>
+                <span class="nav-badge orange" id="queueBadge" style="display:none">0</span>
+            </div>
+            <div class="nav-item" onclick="showSection('ready')" id="nav-ready">
+                <span class="nav-icon">✅</span>
+                <span>Ready Apps</span>
+                <span class="nav-badge green" id="readyBadge" style="display:none">0</span>
+            </div>
+            <div class="nav-item" onclick="showSection('failed')" id="nav-failed">
+                <span class="nav-icon">⚠️</span>
+                <span>Failed / Killed</span>
+                <span class="nav-badge red" id="failedBadge" style="display:none">0</span>
+            </div>
+            <div class="nav-item" onclick="showSection('builder')" id="nav-builder">
+                <span class="nav-icon">🛠️</span>
+                <span>App Builder</span>
+            </div>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <div class="status-dot-wrap">
+                    <div class="status-dot-core"></div>
+                    <div class="status-dot-ring"></div>
+                </div>
+                <div class="status-text">
+                    <p>Orchestrator Online</p>
+                    <span id="sidebarConcurrency">6 Workers Active</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ─── MAIN ─── -->
+    <div id="main">
+
+        <!-- TOP BAR -->
+        <div id="topbar">
+            <div class="topbar-title" id="topbarTitle">
+                Overview
+                <span id="topbarSub">System Dashboard</span>
+            </div>
+            <div class="topbar-actions">
+                <button id="pauseBtn" onclick="toggleManualPause()">⏸ Pause Builds</button>
+                <button class="btn btn-ghost btn-sm" onclick="buildPreseeded()">🚀 Deploy All 22</button>
+                <button class="btn btn-primary btn-sm" onclick="showSection('builder')">🛠 Builder</button>
+                <div class="topbar-clock" id="topbarClock">--:--:--</div>
+            </div>
+        </div>
+
+        <!-- RESOURCE ALERT BANNER -->
+        <div id="resourceAlert">
+            <span class="alert-icon">⚠️</span>
+            <p id="resourceAlertMsg">System under pressure — new compilations paused. Existing builds will continue.</p>
+            <button onclick="forceResume()">Force Resume</button>
+        </div>
+
+        <!-- CONTENT -->
+        <div id="content">
+
+            <!-- ══ OVERVIEW SECTION ══ -->
+            <div class="section active" id="section-overview">
+                <div class="section-header">
+                    <div>
+                        <h2>System Overview</h2>
+                        <p>Real-time compilation telemetry and resource monitoring</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card blue">
+                        <div class="stat-top">
+                            <span class="stat-icon">📱</span>
+                            <span class="stat-badge blue">TOTAL</span>
+                        </div>
+                        <div class="stat-value" id="statTotal">0</div>
+                        <div class="stat-label">Total Apps Registered</div>
+                    </div>
+                    <div class="stat-card orange">
+                        <div class="stat-top">
+                            <span class="stat-icon">⚙️</span>
+                            <span class="stat-badge orange">LIVE</span>
+                        </div>
+                        <div class="stat-value" id="statCompiling">0</div>
+                        <div class="stat-label">Currently Compiling / Queued</div>
+                    </div>
+                    <div class="stat-card green">
+                        <div class="stat-top">
+                            <span class="stat-icon">✅</span>
+                            <span class="stat-badge green">READY</span>
+                        </div>
+                        <div class="stat-value" id="statReady">0</div>
+                        <div class="stat-label">Successfully Compiled Apps</div>
+                    </div>
+                    <div class="stat-card red">
+                        <div class="stat-top">
+                            <span class="stat-icon">❌</span>
+                            <span class="stat-badge red">FAILED</span>
+                        </div>
+                        <div class="stat-value" id="statFailed">0</div>
+                        <div class="stat-label">Failed or Killed Builds</div>
+                    </div>
+                </div>
+
+                <div class="resource-grid">
+                    <div class="resource-card">
+                        <div class="resource-header">
+                            <div>
+                                <div class="resource-title">CPU Usage</div>
+                                <div class="resource-value" id="cpuVal">--%</div>
+                                <div class="resource-sub" id="cpuSub">-- Logical Cores</div>
+                            </div>
+                            <div style="font-size: 28px;">🖥️</div>
+                        </div>
+                        <div class="gauge-track">
+                            <div class="gauge-fill" id="cpuGauge"
+                                style="width:0%; background: linear-gradient(90deg, var(--primary), #8b5cf6);"></div>
+                        </div>
+                    </div>
+                    <div class="resource-card">
+                        <div class="resource-header">
+                            <div>
+                                <div class="resource-title">Memory Usage</div>
+                                <div class="resource-value" id="ramVal">-- GB</div>
+                                <div class="resource-sub" id="ramSub">-- GB available</div>
+                            </div>
+                            <div style="font-size: 28px;">💾</div>
+                        </div>
+                        <div class="gauge-track">
+                            <div class="gauge-fill" id="ramGauge"
+                                style="width:0%; background: linear-gradient(90deg, var(--green), #059669);"></div>
+                        </div>
+                    </div>
+                    <div class="resource-card">
+                        <div class="resource-header">
+                            <div>
+                                <div class="resource-title">GPU / Accelerator</div>
+                                <div class="resource-value" style="font-size:15px; font-weight:700;" id="gpuVal">
+                                    Detecting...</div>
+                                <div class="resource-sub" id="gpuSub">Hardware Status</div>
+                            </div>
+                            <div style="font-size: 28px;">⚡</div>
+                        </div>
+                        <div class="concurrency-info" style="margin-top: 20px;">
+                            <span id="concurrencyLabel">6 parallel compiler slots</span>
+                            <div class="worker-dots" id="workerDots"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══ QUEUE SECTION ══ -->
+            <div class="section" id="section-queue">
+                <div class="section-header">
+                    <div>
+                        <h2>Build Queue</h2>
+                        <p>Active and queued compilation jobs</p>
+                    </div>
+                </div>
+                <div class="queue-grid" id="queueGrid">
+                    <div class="empty-state">
+                        <div class="empty-icon">⚙️</div>
+                        <h3>No Active Builds</h3>
+                        <p>Start a build from the App Builder or deploy the 22 pre-seeded apps to see compilation jobs
+                            here.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══ READY APPS SECTION ══ -->
+            <div class="section" id="section-ready">
+                <div class="section-header">
+                    <div>
+                        <h2>Ready Apps</h2>
+                        <p>Successfully compiled standalone applications</p>
+                    </div>
+                </div>
+                <div class="apps-grid" id="appsGrid">
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <div class="empty-icon">✅</div>
+                        <h3>No Ready Apps Yet</h3>
+                        <p>Once apps compile successfully, they'll appear here with preview and launch options.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══ FAILED SECTION ══ -->
+            <div class="section" id="section-failed">
+                <div class="section-header">
+                    <div>
+                        <h2>Failed & Killed Builds</h2>
+                        <p>Compilation errors and manually terminated jobs</p>
+                    </div>
+                </div>
+                <div class="failed-grid" id="failedGrid">
+                    <div class="empty-state">
+                        <div class="empty-icon">🎉</div>
+                        <h3>No Failures</h3>
+                        <p>All builds are either running or successful. Nothing has failed or been killed.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══ BUILDER SECTION ══ -->
+            <div class="section" id="section-builder">
+                <div class="section-header">
+                    <div>
+                        <h2>App Builder</h2>
+                        <p>Configure and launch custom app compilations</p>
+                    </div>
+                </div>
+
+                <div class="builder-layout">
+                    <!-- Panel 1: Config -->
+                    <div class="builder-panel">
+                        <div class="panel-title">Configuration</div>
+                        <div class="tab-strip">
+                            <button class="tab-btn active" id="formTabBtn" onclick="switchBuilderTab('form')">📝
+                                Form</button>
+                            <button class="tab-btn" id="jsonTabBtn" onclick="switchBuilderTab('json')">📄 JSON
+                                Schema</button>
+                        </div>
+
+                        <div id="formInputArea">
+                            <div class="form-group">
+                                <label class="form-label">App ID</label>
+                                <input type="text" class="form-input" id="customAppId" placeholder="e.g. my_quiz_app"
+                                    value="custom_app_001" oninput="updateBuilderPreview()">
+                            </div>
+                            <div class="form-group" style="margin-top:12px;">
+                                <label class="form-label">App Name</label>
+                                <input type="text" class="form-input" id="customAppName"
+                                    placeholder="e.g. QuizMaster Pro" value="My Custom App"
+                                    oninput="updateBuilderPreview()">
+                            </div>
+                            <div style="margin-top:12px;">
+                                <label class="form-label">Theme Colors</label>
+                                <div class="color-row" style="margin-top:8px;">
+                                    <div class="color-input-wrap">
+                                        <input type="color" id="customPrimary" value="#6366f1"
+                                            oninput="updateBuilderPreview(); this.nextElementSibling.innerText = this.value;">
+                                        <span id="primaryHex">#6366f1</span>
+                                    </div>
+                                    <div class="color-input-wrap">
+                                        <input type="color" id="customSecondary" value="#10b981"
+                                            oninput="updateBuilderPreview(); this.nextElementSibling.innerText = this.value;">
+                                        <span id="secondaryHex">#10b981</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group" style="margin-top:12px;">
+                                <label class="form-label">AdMob Banner ID</label>
+                                <input type="text" class="form-input" id="customAdmob" placeholder="ca-app-pub-..."
+                                    value="ca-app-pub-3940256099942544/6300978111">
+                            </div>
+                        </div>
+
+                        <div id="jsonInputArea"
+                            style="display:none; flex:1; display:none; flex-direction:column; gap:10px;">
+                            <textarea class="json-editor" id="customJsonEditor"
+                                placeholder='{"app_id": "my_app", "app_name": "My App", ...}'
+                                oninput="handleJsonInput()"></textarea>
+                            <label style="display:flex; align-items:center; gap:8px;">
+                                <span class="form-label" style="flex:1;">Upload JSON File</span>
+                                <input type="file" id="jsonFileInput" accept=".json" onchange="handleJsonUpload(this)"
+                                    style="font-size:11px; color:var(--text3);">
+                            </label>
+                        </div>
+
+                        <!-- Batch Queue -->
+                        <div style="border-top: 1px solid var(--glass-border); padding-top: 14px; margin-top:4px;">
+                            <div
+                                style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                                <span class="form-label">Batch Queue (<span id="batchCount">0</span> apps)</span>
+                                <button class="btn btn-ghost btn-sm" onclick="addToBatch()">➕ Add</button>
+                            </div>
+                            <div class="batch-queue" id="batchQueue">
+                                <p style="font-size:11px; color:var(--text3);">No apps added yet. Configure above and
+                                    click Add.</p>
+                            </div>
+                            <button class="btn btn-primary" style="width:100%; justify-content:center; margin-top:12px;"
+                                onclick="launchBatchBuild()">
+                                🚀 Launch Batch Compilation
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Panel 2: Template Selector -->
+                    <div class="builder-panel">
+                        <div class="panel-title">Select Template</div>
+                        <div class="template-grid" id="templateGrid"></div>
+                    </div>
+
+                    <!-- Panel 3: Live Preview -->
+                    <div class="builder-panel" style="align-items:center;">
+                        <div class="panel-title" style="align-self:flex-start;">Live Preview</div>
+                        <div class="preview-phone-wrap">
+                            <div class="preview-phone-frame">
+                                <div class="preview-phone-notch"></div>
+                                <iframe id="builderPreviewIframe" src="" scrolling="no"></iframe>
+                            </div>
+                            <p style="font-size:10px; color:var(--text3); text-align:center;">
+                                Updates live as you configure
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /content -->
+    </div><!-- /main -->
+
+    <!-- ─── PREVIEW MODAL ─── -->
+    <div id="previewModal">
+        <button class="preview-modal-close" onclick="closePreview()" title="Close (ESC)">×</button>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:20px;">
+            <div class="preview-modal-phone">
+                <iframe id="previewIframe" src=""></iframe>
+            </div>
+            <div class="preview-modal-info">
+                <h3 id="previewAppName">App Preview</h3>
+                <div class="preview-actions">
+                    <a id="previewLaunchBtn" href="#" target="_blank" class="btn btn-green btn-sm">↗ Open in New Tab</a>
+                    <button class="btn btn-ghost btn-sm" onclick="closePreview()">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── LOGS MODAL ─── -->
+    <div id="logsModal">
+        <div class="logs-window">
+            <div class="logs-header">
+                <h3 id="logsTitle">Build Log Output</h3>
+                <button class="logs-close" onclick="closeLogs()">×</button>
+            </div>
+            <div class="logs-body" id="logsBody">Loading...</div>
+        </div>
+    </div>
+
+    <script>
+        // ─── STATE ───
+        const TEMPLATES = [
+            { id: 'plain', name: 'Plain JSON', icon: '✨', desc: 'Display any JSON data with beautiful formatting & structure visualization' },
+            { id: 'quran', name: 'Quran Reader', icon: '📖', desc: 'Read, search & bookmark Quran surahs with Arabic & translation' },
+            { id: 'todo', name: 'Task Manager', icon: '✅', desc: 'Create, filter, and complete daily task checklists by category' },
+            { id: 'ecommerce', name: 'E-Commerce Store', icon: '🛒', desc: 'Product catalog with cart, ratings, and checkout flow' },
+            { id: 'weather', name: 'Weather Forecast', icon: '🌤️', desc: 'Multi-city weather with humidity, wind, and 4-day forecast' },
+            { id: 'recipe', name: 'Recipe Book', icon: '🍳', desc: 'Browse cooking guides, ingredients checklists, and step timers' },
+            { id: 'expense', name: 'Expense Tracker', icon: '💰', desc: 'Budget progress bars, transaction history, and category totals' },
+            { id: 'fitness', name: 'Fitness Planner', icon: '💪', desc: 'Exercise logs, set/rep counters, and calorie tracking' },
+            { id: 'quiz', name: 'Interactive Quiz', icon: '🧠', desc: 'Trivia questions with scoring, feedback, and difficulty levels' },
+            { id: 'notes', name: 'Notes & Journal', icon: '📝', desc: 'Write, edit, and organize notes by category and tags' },
+            { id: 'news', name: 'News Feed', icon: '📰', desc: 'Tabbed news articles by category with full-read detail view' },
+        ];
+
+        const TEMPLATE_ICONS = { plain: '✨', quran: '📖', todo: '✅', ecommerce: '🛒', weather: '🌤️', recipe: '🍳', expense: '💰', fitness: '💪', quiz: '🧠', notes: '📝', news: '📰' };
+
+        let selectedTemplate = 'todo';
+        let batchApps = [];
+        let currentSection = 'overview';
+        let autoLaunchTracker = {};
+        let buildsPaused = false;
+        let manualPause = false;
+        let lastStatusData = {};
+
+        // ─── NAVIGATION ───
+        function showSection(name) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById('section-' + name).classList.add('active');
+            document.getElementById('nav-' + name).classList.add('active');
+            currentSection = name;
+
+            const titles = {
+                overview: ['Overview', 'System Dashboard'],
+                queue: ['Build Queue', 'Active & Queued Compilation Jobs'],
+                ready: ['Ready Apps', 'Successfully Compiled Applications'],
+                failed: ['Failed & Killed', 'Error & Terminated Builds'],
+                builder: ['App Builder', 'Configure & Launch Custom Compilations']
+            };
+            document.getElementById('topbarTitle').innerHTML = titles[name][0] + `<span>${titles[name][1]}</span>`;
+
+            if (name === 'builder') initTemplateGrid();
+        }
+
+        // ─── CLOCK ───
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('topbarClock').innerText = now.toLocaleTimeString('en-GB');
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // ─── TELEMETRY ───
+        async function fetchTelemetry() {
+            try {
+                const data = await fetch('/api/analytics').then(r => r.json());
+
+                document.getElementById('cpuVal').innerText = data.cpu_usage.toFixed(1) + '%';
+                document.getElementById('cpuSub').innerText = data.logical_cores + ' Logical Cores';
+                document.getElementById('cpuGauge').style.width = Math.min(data.cpu_usage, 100) + '%';
+
+                const usedRam = (data.total_ram_gb - data.available_ram_gb).toFixed(1);
+                const ramPct = ((usedRam / data.total_ram_gb) * 100).toFixed(0);
+                document.getElementById('ramVal').innerText = usedRam + ' GB Used';
+                document.getElementById('ramSub').innerText = data.available_ram_gb.toFixed(1) + ' GB available of ' + data.total_ram_gb.toFixed(1) + ' GB';
+                document.getElementById('ramGauge').style.width = ramPct + '%';
+
+                // Color gauge red when high
+                const cpuGauge = document.getElementById('cpuGauge');
+                if (data.cpu_usage > 85) {
+                    cpuGauge.style.background = 'linear-gradient(90deg, #ef4444, #dc2626)';
+                } else if (data.cpu_usage > 65) {
+                    cpuGauge.style.background = 'linear-gradient(90deg, #f59e0b, #ea580c)';
+                } else {
+                    cpuGauge.style.background = 'linear-gradient(90deg, var(--primary), #8b5cf6)';
+                }
+
+                const gpuName = (data.gpu_name || '').replace(/\|/g, '').trim().split('\n')[0];
+                document.getElementById('gpuVal').innerText = gpuName || (data.gpu_available ? 'GPU Detected' : 'No GPU Found');
+                document.getElementById('gpuSub').innerText = data.gpu_available ? '⚡ Hardware acceleration active' : 'Running on CPU only';
+
+                document.getElementById('concurrencyLabel').innerText = data.concurrency_limit + ' parallel compiler slots';
+                document.getElementById('sidebarConcurrency').innerText = data.concurrency_limit + ' Workers Active';
+
+                // Worker dots
+                const dots = document.getElementById('workerDots');
+                dots.innerHTML = '';
+                for (let i = 0; i < data.concurrency_limit; i++) {
+                    const d = document.createElement('div');
+                    d.className = 'worker-dot';
+                    dots.appendChild(d);
+                }
+
+                // Resource pressure check
+                const highCPU = data.cpu_usage > 85;
+                const lowRAM = data.available_ram_gb < 1.5;
+                if ((highCPU || lowRAM) && !manualPause) {
+                    showResourceAlert(highCPU, lowRAM, data);
+                } else if (!manualPause) {
+                    hideResourceAlert();
+                }
+            } catch (e) { console.error('Telemetry error:', e); }
+        }
+
+        function showResourceAlert(highCPU, lowRAM, data) {
+            buildsPaused = true;
+            const alert = document.getElementById('resourceAlert');
+            alert.style.display = 'flex';
+            const msgs = [];
+            if (highCPU) msgs.push(`CPU at ${data.cpu_usage.toFixed(0)}%`);
+            if (lowRAM) msgs.push(`Only ${data.available_ram_gb.toFixed(1)} GB RAM available`);
+            document.getElementById('resourceAlertMsg').innerText = `⚠️ System under pressure (${msgs.join(', ')}) — new builds paused automatically. Existing builds will continue.`;
+        }
+
+        function hideResourceAlert() {
+            if (!manualPause) {
+                buildsPaused = false;
+                document.getElementById('resourceAlert').style.display = 'none';
+            }
+        }
+
+        function toggleManualPause() {
+            manualPause = !manualPause;
+            buildsPaused = manualPause;
+            const btn = document.getElementById('pauseBtn');
+            if (manualPause) {
+                btn.innerHTML = '▶ Resume Builds';
+                btn.style.background = 'var(--green-dim)';
+                btn.style.color = 'var(--green)';
+                btn.style.borderColor = 'rgba(16,185,129,0.3)';
+                document.getElementById('resourceAlert').style.display = 'flex';
+                document.getElementById('resourceAlertMsg').innerText = '⏸ Builds manually paused. New compilations will not start until resumed.';
+            } else {
+                btn.innerHTML = '⏸ Pause Builds';
+                btn.style.background = 'var(--orange-dim)';
+                btn.style.color = 'var(--orange)';
+                btn.style.borderColor = 'rgba(245,158,11,0.3)';
+                hideResourceAlert();
+            }
+        }
+
+        function forceResume() {
+            manualPause = false;
+            buildsPaused = false;
+            hideResourceAlert();
+        }
+
+        // ─── STATUS POLLING ───
+        async function fetchStatus() {
+            try {
+                const data = await fetch('/api/status').then(r => r.json());
+                lastStatusData = data;
+                const keys = Object.keys(data);
+
+                let queued = [], compiling = [], ready = [], failed = [];
+                keys.forEach(appId => {
+                    const job = { ...data[appId], app_id: appId };
+                    if (job.status === 'queued') queued.push(job);
+                    else if (job.status === 'compiling') compiling.push(job);
+                    else if (job.status === 'ready') ready.push(job);
+                    else failed.push(job); // failed or killed
+                });
+
+                const active = [...queued, ...compiling];
+
+                // Update stat counters
+                document.getElementById('statTotal').innerText = keys.length;
+                document.getElementById('statCompiling').innerText = active.length;
+                document.getElementById('statReady').innerText = ready.length;
+                document.getElementById('statFailed').innerText = failed.length;
+
+                // Update nav badges
+                const setBadge = (id, count) => {
+                    const b = document.getElementById(id);
+                    if (count > 0) { b.style.display = ''; b.innerText = count; }
+                    else b.style.display = 'none';
+                };
+                setBadge('queueBadge', active.length);
+                setBadge('readyBadge', ready.length);
+                setBadge('failedBadge', failed.length);
+
+                // Update worker dots
+                const dots = document.querySelectorAll('.worker-dot');
+                dots.forEach((d, i) => {
+                    d.classList.toggle('active', i < compiling.length);
+                });
+
+                // Render sections
+                renderQueue(active);
+                renderReady(ready);
+                renderFailed(failed);
+
+                // Auto-launch
+                ready.forEach(job => {
+                    if (autoLaunchTracker[job.app_id]) {
+                        delete autoLaunchTracker[job.app_id];
+                        window.open(`/app_${job.app_id}/index.html`, '_blank');
+                    }
+                });
+            } catch (e) { console.error('Status error:', e); }
+        }
+
+        // ─── RENDER QUEUE ───
+        function renderQueue(jobs) {
+            const grid = document.getElementById('queueGrid');
+            if (jobs.length === 0) {
+                grid.innerHTML = `<div class="empty-state"><div class="empty-icon">⚙️</div><h3>No Active Builds</h3><p>Start a build from the App Builder or deploy the 22 pre-seeded apps to see compilation jobs here.</p></div>`;
+                return;
+            }
+            grid.innerHTML = '';
+            jobs.forEach(job => {
+                const isCompiling = job.status === 'compiling';
+                const icon = TEMPLATE_ICONS[job.app_id.split('_')[0]] || '📱';
+                const card = document.createElement('div');
+                card.className = `queue-card ${isCompiling ? 'compiling' : ''}`;
+                card.innerHTML = `
+            <div class="queue-app-icon" style="background: ${isCompiling ? 'rgba(245,158,11,0.15)' : 'rgba(255,255,255,0.04)'};">${icon}</div>
+            <div class="queue-info">
+                <h3>${job.app_name}</h3>
+                <p>${job.app_id}</p>
+            </div>
+            <div class="queue-progress">
+                <div class="queue-progress-label">
+                    <span>${isCompiling ? 'Compiling...' : 'In Queue'}</span>
+                    <strong>${job.elapsed_time}s</strong>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" style="width:${isCompiling ? '70%' : '5%'}; background:${isCompiling ? 'var(--orange)' : 'var(--text3)'}; animation:${isCompiling ? 'shimmer-progress 2s infinite' : 'none'};"></div>
+                </div>
+            </div>
+            <span class="queue-status-pill ${isCompiling ? 'pill-compiling' : 'pill-queued'}">${job.status}</span>
+            <div class="queue-actions">
+                <button class="btn btn-ghost btn-sm" onclick="showLogs('${job.app_id}')">📄 Logs</button>
+                <button class="btn btn-danger btn-sm" onclick="killJob('${job.app_id}')">🛑 Abort</button>
+            </div>
+        `;
+                grid.appendChild(card);
+            });
+        }
+
+        // ─── RENDER READY ───
+        function renderReady(jobs) {
+            const grid = document.getElementById('appsGrid');
+            if (jobs.length === 0) {
+                grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="empty-icon">✅</div><h3>No Ready Apps Yet</h3><p>Once apps compile successfully, they will appear here with preview and launch options.</p></div>`;
+                return;
+            }
+            grid.innerHTML = '';
+            jobs.forEach(job => {
+                const icon = TEMPLATE_ICONS[job.app_id.split('_')[0]] || '📱';
+                const tplKey = Object.keys(TEMPLATE_ICONS).find(k => job.app_id.includes(k)) || 'app';
+                const tplData = TEMPLATES.find(t => job.app_id.includes(t.id)) || {};
+                const colors = ['#6366f1', '#10b981', '#f59e0b', '#ef4444', '#3b82f6', '#8b5cf6', '#ec4899', '#14b8a6'];
+                const bgColor = colors[Math.abs(job.app_id.split('').reduce((a, c) => a + c.charCodeAt(0), 0)) % colors.length];
+                const card = document.createElement('div');
+                card.className = 'app-card';
+                card.innerHTML = `
+            <div class="app-card-banner" style="background: linear-gradient(135deg, ${bgColor}22, ${bgColor}44);">
+                <span style="font-size:40px; z-index:1;">${icon}</span>
+            </div>
+            <div class="app-card-body">
+                <h3>${job.app_name}</h3>
+                <p>${job.app_id}</p>
+                <div class="app-card-meta">
+                    <span class="template-chip">${tplData.name || tplKey}</span>
+                    <span class="build-time">⏱ ${job.elapsed_time}s</span>
+                </div>
+            </div>
+            <div class="app-card-footer">
+                <button class="btn btn-ghost btn-sm" onclick="openPreview('${job.app_id}', '${job.app_name}')">📱 Preview</button>
+                <a class="btn btn-green btn-sm" href="/app_${job.app_id}/index.html" target="_blank" style="text-decoration:none;">↗ Launch</a>
+                <button class="btn btn-ghost btn-sm" onclick="showLogs('${job.app_id}')">📄</button>
+            </div>
+        `;
+                grid.appendChild(card);
+            });
+        }
+
+        // ─── RENDER FAILED ───
+        function renderFailed(jobs) {
+            const grid = document.getElementById('failedGrid');
+            if (jobs.length === 0) {
+                grid.innerHTML = `<div class="empty-state"><div class="empty-icon">🎉</div><h3>No Failures</h3><p>All builds are running or successful. Nothing has failed or been killed.</p></div>`;
+                return;
+            }
+            grid.innerHTML = '';
+            jobs.forEach(job => {
+                const isKilled = job.status === 'killed';
+                const card = document.createElement('div');
+                card.className = 'failed-card';
+                card.innerHTML = `
+            <div class="failed-icon">${isKilled ? '🛑' : '❌'}</div>
+            <div class="failed-info">
+                <h3>${job.app_name}</h3>
+                <p>${job.app_id} · ${job.elapsed_time}s elapsed</p>
+            </div>
+            <span class="failed-badge ${isKilled ? 'badge-killed' : 'badge-failed'}">${isKilled ? 'Killed' : 'Failed'}</span>
+            <div style="display:flex; gap:8px;">
+                <button class="btn btn-ghost btn-sm" onclick="showLogs('${job.app_id}')">📄 View Logs</button>
+            </div>
+        `;
+                grid.appendChild(card);
+            });
+        }
+
+        // ─── TEMPLATE GRID (BUILDER) ───
+        function initTemplateGrid() {
+            const grid = document.getElementById('templateGrid');
+            if (grid.innerHTML !== '') return;
+            grid.innerHTML = '';
+            TEMPLATES.forEach(t => {
+                const card = document.createElement('div');
+                card.className = `tpl-card ${t.id === selectedTemplate ? 'selected' : ''}`;
+                card.id = 'tpl-' + t.id;
+                card.onclick = () => selectTemplate(t.id);
+                card.innerHTML = `<div class="tpl-icon">${t.icon}</div><h4>${t.name}</h4><p>${t.desc}</p>`;
+                grid.appendChild(card);
+            });
+            updateBuilderPreview();
+        }
+
+        function selectTemplate(id) {
+            selectedTemplate = id;
+            document.querySelectorAll('.tpl-card').forEach(c => c.classList.remove('selected'));
+            const card = document.getElementById('tpl-' + id);
+            if (card) card.classList.add('selected');
+            updateBuilderPreview();
+        }
+
+        function updateBuilderPreview() {
+            const name = document.getElementById('customAppName')?.value || 'Preview App';
+            const primary = document.getElementById('customPrimary')?.value || '#6366f1';
+            const secondary = document.getElementById('customSecondary')?.value || '#10b981';
+            const iframe = document.getElementById('builderPreviewIframe');
+            if (iframe) {
+                iframe.src = `/template_preview.html?template=${selectedTemplate}&primary=${encodeURIComponent(primary)}&secondary=${encodeURIComponent(secondary)}&name=${encodeURIComponent(name)}`;
+            }
+        }
+
+        // ─── BUILDER TABS ───
+        let builderTab = 'form';
+        function switchBuilderTab(tab) {
+            builderTab = tab;
+            document.getElementById('formTabBtn').classList.toggle('active', tab === 'form');
+            document.getElementById('jsonTabBtn').classList.toggle('active', tab === 'json');
+            document.getElementById('formInputArea').style.display = tab === 'form' ? 'block' : 'none';
+            document.getElementById('jsonInputArea').style.display = tab === 'json' ? 'flex' : 'none';
+            if (tab === 'json' && !document.getElementById('customJsonEditor').value.trim()) {
+                document.getElementById('customJsonEditor').value = JSON.stringify(buildConfig(), null, 2);
+            }
+        }
+
+        function handleJsonInput() {
+            try {
+                const parsed = JSON.parse(document.getElementById('customJsonEditor').value);
+                const p = (parsed.theme?.primary_color || parsed.primary_color || '#6366f1');
+                const s = (parsed.theme?.secondary_color || parsed.secondary_color || '#10b981');
+                const n = parsed.app_name || 'Preview App';
+                const t = parsed.template || selectedTemplate;
+                const iframe = document.getElementById('builderPreviewIframe');
+                if (iframe) iframe.src = `/template_preview.html?template=${t}&primary=${encodeURIComponent(p)}&secondary=${encodeURIComponent(s)}&name=${encodeURIComponent(n)}`;
+            } catch (e) { }
+        }
+
+        function handleJsonUpload(input) {
+            const file = input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    document.getElementById('customJsonEditor').value = JSON.stringify(parsed, null, 2);
+                    handleJsonInput();
+                } catch (err) { alert('Invalid JSON file: ' + err); }
+            };
+            reader.readAsText(file);
+        }
+
+        // ─── BUILD CONFIG ───
+        function buildConfig() {
+            const appId = document.getElementById('customAppId')?.value.trim().replace(/[^a-zA-Z0-9_]/g, '_') || 'custom_app';
+            const appName = document.getElementById('customAppName')?.value.trim() || 'Custom App';
+            const primary = document.getElementById('customPrimary')?.value || '#6366f1';
+            const secondary = document.getElementById('customSecondary')?.value || '#10b981';
+            const admob = document.getElementById('customAdmob')?.value || 'ca-app-pub-3940256099942544/6300978111';
+            const tpl = selectedTemplate;
+
+            const dbPayloads = {
+                quran: { surahs: [{ number: 1, name: "Al-Fatihah", arabic_name: "الفاتحة", english_name: "The Opening", revelation_type: "Meccan", verses: [{ number: 1, arabic: "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ", text: "In the name of Allah, the Entirely Merciful." }, { number: 2, arabic: "ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ", text: "All praise is due to Allah, Lord of the worlds." }] }] },
+                todo: { tasks: [{ title: "Setup project workspace", category: "Work", completed: false }, { title: "Review documentation", category: "Study", completed: true }, { title: "Buy groceries", category: "Personal", completed: false }] },
+                ecommerce: { products: [{ title: "Wireless Headphones Pro", price: 149.99, rating: 4.8, description: "Premium ANC headphones with 40hr battery." }, { title: "Mechanical Keyboard RGB", price: 119.50, rating: 4.6, description: "Hot-swap switches with per-key RGB." }] },
+                weather: { locations: [{ city: "New York", temp: 22, condition: "Sunny", humidity: 50, wind: 10 }, { city: "London", temp: 14, condition: "Cloudy", humidity: 78, wind: 18 }] },
+                recipe: { recipes: [{ name: "Avocado Toast", time: "8 mins", servings: 2, ingredients: ["Sourdough bread", "Ripe avocado", "Lemon juice", "Red pepper flakes"], instructions: ["Toast the bread.", "Mash avocado with lemon.", "Spread and season."] }] },
+                expense: { budget: 1000, transactions: [{ title: "Coffee", amount: -4.50, category: "Food", date: "Today" }, { title: "Freelance Payment", amount: 500, category: "Income", date: "Yesterday" }] },
+                fitness: { workouts: [{ name: "Morning HIIT", duration: "25 mins", calories: 280, exercises: [{ name: "Jumping Jacks", sets: 3, reps: 30 }, { name: "Burpees", sets: 3, reps: 15 }] }] },
+                quiz: { questions: [{ question: "What language is Flutter written in?", options: ["Java", "Dart", "Swift", "Kotlin"], answer: "Dart" }, { question: "Which is NOT a NoSQL database?", options: ["MongoDB", "Redis", "PostgreSQL", "Cassandra"], answer: "PostgreSQL" }] },
+                notes: { notes: [{ title: "Meeting Notes", content: "Discuss Q3 roadmap and sprint planning for the next cycle.", category: "Work", date: "Today" }] },
+                news: { articles: [{ title: "Flutter 4.0 Released", author: "Google Dev", date: "Today", content: "Major performance improvements and new rendering engine.", category: "Tech" }] }
+            };
+
+            let activePayload = dbPayloads[tpl] || {};
+            try {
+                const editorContent = document.getElementById('customJsonEditor').value.trim();
+                if (editorContent && (editorContent.includes("{") || editorContent.includes("["))) {
+                    const parsed = JSON.parse(editorContent);
+                    if (tpl === 'plain') {
+                        activePayload = parsed.database || parsed.json_data || parsed;
+                    } else if (parsed.tasks || parsed.surahs || parsed.transactions || parsed.locations || parsed.workouts || parsed.recipes || parsed.articles || parsed.notes || parsed.questions || parsed.products || parsed.cities) {
+                        activePayload = parsed;
+                    } else if (parsed.database) {
+                        activePayload = parsed.database;
+                    } else if (parsed.json_data) {
+                        activePayload = parsed.json_data;
+                    } else {
+                        activePayload = parsed;
+                    }
+                }
+            } catch (e) { }
+
+            return { app_id: appId, app_name: appName, template: tpl, theme: { primary_color: primary, secondary_color: secondary }, admob_banner_id: admob, database: activePayload };
+        }
+
+        // ─── BATCH ───
+        function addToBatch() {
+            let payload;
+            if (builderTab === 'json') {
+                try { payload = JSON.parse(document.getElementById('customJsonEditor').value); }
+                catch (e) { alert('Invalid JSON. Please fix errors before adding to batch.'); return; }
+
+                if (payload.app_id && payload.template) {
+                    batchApps.push(payload);
+                } else {
+                    const cfg = buildConfig();
+                    cfg.database = payload;
+                    batchApps.push(cfg);
+                }
+            } else {
+                const appId = document.getElementById('customAppId').value.trim();
+                const appName = document.getElementById('customAppName').value.trim();
+                if (!appId || !appName) { alert('Fill in App ID and App Name.'); return; }
+                const config = buildConfig();
+                batchApps.push(config);
+            }
+            renderBatchQueue();
+            if (builderTab === 'form') {
+                document.getElementById('customAppId').value = 'custom_app_' + batchApps.length;
+            }
+        }
+
+        function renderBatchQueue() {
+            document.getElementById('batchCount').innerText = batchApps.length;
+            const q = document.getElementById('batchQueue');
+            if (batchApps.length === 0) {
+                q.innerHTML = '<p style="font-size:11px; color:var(--text3);">No apps added yet. Configure above and click Add.</p>';
+                return;
+            }
+            q.innerHTML = '';
+            batchApps.forEach((app, i) => {
+                const item = document.createElement('div');
+                item.className = 'batch-item';
+                const name = app.json_data ? (app.json_data.app_name || 'Custom App') : app.app_name;
+                const id = app.json_data ? (app.json_data.app_id || 'custom') : app.app_id;
+                const tpl = app.json_data ? (app.json_data.template || 'custom') : app.template;
+                item.innerHTML = `
+            <span class="batch-item-icon">${TEMPLATE_ICONS[tpl] || '📱'}</span>
+            <div class="batch-item-info">
+                <h4>${name}</h4>
+                <p>${tpl} · ${id}</p>
+            </div>
+            <button class="batch-remove" onclick="removeBatch(${i})">×</button>
+        `;
+                q.appendChild(item);
+            });
+        }
+
+        function removeBatch(i) {
+            batchApps.splice(i, 1);
+            renderBatchQueue();
+        }
+
+        async function launchBatchBuild() {
+            if (batchApps.length === 0) { addToBatch(); if (batchApps.length === 0) return; }
+            for (const item of batchApps) {
+                let body;
+                if (item.json_data) {
+                    body = JSON.stringify({ mode: 'custom', json_data: item.json_data });
+                } else {
+                    body = JSON.stringify({ mode: 'custom', config: item });
+                }
+                try {
+                    await fetch('/api/build', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
+                } catch (e) { console.error('Build error', e); }
+            }
+            batchApps = [];
+            renderBatchQueue();
+            showSection('queue');
+            fetchStatus();
+        }
+
+        // ─── CONTROLS ───
+        async function buildPreseeded() {
+            try {
+                const r = await fetch('/api/build', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'seeded' }) });
+                if (r.ok) { showSection('queue'); fetchStatus(); }
+                else alert('Failed to queue pre-seeded apps.');
+            } catch (e) { alert('Network error: ' + e); }
+        }
+
+        async function killJob(appId) {
+            await fetch('/api/kill', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ app_id: appId }) });
+            fetchStatus();
+        }
+
+        async function killAllJobs() {
+            if (!confirm('Terminate ALL active compilations?')) return;
+
+            // Fallback to killing apps individually as requested
+            const data = await fetch('/api/status').then(r => r.json());
+            for (let appId in data) {
+                if (data[appId].status === 'compiling' || data[appId].status === 'queued') {
+                    await fetch('/api/kill', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ app_id: appId }) });
+                }
+            }
+
+            fetchStatus();
+        }
+
+        // ─── PREVIEW MODAL ───
+        function openPreview(appId, appName) {
+            document.getElementById('previewIframe').src = `/app_${appId}/index.html`;
+            document.getElementById('previewAppName').innerText = appName;
+            document.getElementById('previewLaunchBtn').href = `/app_${appId}/index.html`;
+            document.getElementById('previewModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePreview() {
+            document.getElementById('previewModal').classList.remove('open');
+            document.getElementById('previewIframe').src = '';
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') { closePreview(); closeLogs(); } });
+        document.getElementById('previewModal').addEventListener('click', function (e) { if (e.target === this) closePreview(); });
+
+        // ─── LOGS ───
+        async function showLogs(appId) {
+            document.getElementById('logsTitle').innerText = `Build Log — ${appId}`;
+            document.getElementById('logsModal').classList.add('open');
+            try {
+                const data = await fetch('/api/status').then(r => r.json());
+                if (data[appId]) {
+                    document.getElementById('logsBody').innerText = data[appId].logs.join('\n') || 'No output yet.';
+                }
+            } catch (e) { document.getElementById('logsBody').innerText = 'Failed to load logs.'; }
+        }
+
+        function closeLogs() {
+            document.getElementById('logsModal').classList.remove('open');
+        }
+
+        document.getElementById('logsModal').addEventListener('click', function (e) { if (e.target === this) closeLogs(); });
+
+        // ─── PAUSE BTN VISIBILITY ───
+        document.getElementById('pauseBtn').style.display = 'inline-flex';
+
+        // ─── POLLING ───
+        setInterval(fetchTelemetry, 2000);
+        setInterval(fetchStatus, 1500);
+        fetchTelemetry();
+        fetchStatus();
+    </script>
+</body>
+
+</html>

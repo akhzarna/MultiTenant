@@ -1,0 +1,13 @@
+{
+    "app_id": "weather_now",
+    "app_name": "WeatherNow Europe",
+    "template": "weather",
+    "theme": {
+        "primary_color": "#0284c7",
+        "secondary_color": "#e0f2fe"
+    },
+    "admob_banner_id": "ca-app-pub-3940256099942544/1016242936",
+    "database_file": "D:\\6th semester\\PDC\\lab-final\\assets_input\\weather_now.json",
+    "launcher_icon": "D:\\6th semester\\PDC\\lab-final\\assets_input\\weather_now_logo.png",
+    "splash_screen": "D:\\6th semester\\PDC\\lab-final\\assets_input\\weather_now_splash.png"
+}

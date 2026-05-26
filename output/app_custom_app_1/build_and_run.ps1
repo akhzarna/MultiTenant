@@ -1,0 +1,28 @@
+# Automation script to compile/run donozeoooo
+Write-Host "=============================================" -ForegroundColor Green
+Write-Host "Launching Multi-Tenant Application: donozeoooo" -ForegroundColor Green
+Write-Host "App ID: custom_app_1" -ForegroundColor Cyan
+Write-Host "Template: plain" -ForegroundColor Magenta
+Write-Host "AdMob ID: ca-app-pub-3940256099942544/6300978111" -ForegroundColor Yellow
+Write-Host "=============================================" -ForegroundColor Green
+
+$localFlutter = Join-Path (Get-Location) "..\..\flutter_sdk\flutter\bin\flutter.bat"
+if (Test-Path $localFlutter) {
+    Write-Host "Running local Flutter SDK compilation..." -ForegroundColor Gray
+    & $localFlutter pub get
+    & $localFlutter run
+} elseIf (Get-Command flutter -ErrorAction SilentlyContinue) {
+    Write-Host "Running system Flutter SDK compilation..." -ForegroundColor Gray
+    flutter pub get
+    flutter run
+} else {
+    Write-Host "[WARNING] Flutter SDK not detected. Displaying dynamic config for verification:" -ForegroundColor Red
+    Write-Host "  Name:            donozeoooo"
+    Write-Host "  Template:        plain"
+    Write-Host "  Primary Theme:   #6366f1"
+    Write-Host "  Secondary Theme: #10b981"
+    Write-Host "  AdMob Banner ID: ca-app-pub-3940256099942544/6300978111"
+    Write-Host "  Database File: assets/quran.json"
+    Write-Host "=============================================" -ForegroundColor Green
+    Write-Host "Simulated project compilation completed successfully." -ForegroundColor Green
+}

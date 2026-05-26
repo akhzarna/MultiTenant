@@ -1,0 +1,13 @@
+{
+    "app_id": "ecommerce_shopperstop",
+    "app_name": "ShopperStop Fashion",
+    "template": "ecommerce",
+    "theme": {
+        "primary_color": "#4338ca",
+        "secondary_color": "#a855f7"
+    },
+    "admob_banner_id": "ca-app-pub-3940256099942544/1031176059",
+    "database_file": "D:\\6th semester\\PDC\\lab-final\\assets_input\\ecommerce_shopperstop.json",
+    "launcher_icon": "D:\\6th semester\\PDC\\lab-final\\assets_input\\ecommerce_shopperstop_logo.png",
+    "splash_screen": "D:\\6th semester\\PDC\\lab-final\\assets_input\\ecommerce_shopperstop_splash.png"
+}

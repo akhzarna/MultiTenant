@@ -1,0 +1,11 @@
+{
+  "app_id": "todo_quick",
+  "app_name": "Quick Tasks Manager",
+  "template": "todo",
+  "theme": {
+    "primary_color": "#6366f1",
+    "secondary_color": "#10b981"
+  },
+  "admob_banner_id": "ca-app-pub-3940256099942544/1052891906",
+  "database_file": "assets/quran.json"
+}

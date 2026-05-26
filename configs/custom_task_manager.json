@@ -1,0 +1,13 @@
+{
+  "app_id": "custom_task_manager",
+  "app_name": "Custom Task Manager",
+  "template": "todo",
+  "theme": {
+    "primary_color": "#0f766e",
+    "secondary_color": "#f59e0b"
+  },
+  "admob_banner_id": "ca-app-pub-3940256099942544/1016937994",
+  "database_file": "assets_input/custom_task_manager.json",
+  "launcher_icon": "assets_input/custom_task_icon.png",
+  "splash_screen": "assets_input/custom_task_splash.png"
+}

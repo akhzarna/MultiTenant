@@ -1,0 +1,4 @@
+=== PRE-COMPILED BUNDLE INTEGRATION SUCCESS ===
+App ID: weather_now
+App Name: WeatherNow Europe
+Timestamp: 1779330589.0099072

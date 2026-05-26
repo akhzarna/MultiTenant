@@ -1,0 +1,13 @@
+{
+    "app_id": "quran_arabic",
+    "app_name": "Quran Arabic Edition",
+    "template": "quran",
+    "theme": {
+        "primary_color": "#047857",
+        "secondary_color": "#fbbf24"
+    },
+    "admob_banner_id": "ca-app-pub-3940256099942544/1074948228",
+    "database_file": "D:\\6th semester\\PDC\\lab-final\\assets_input\\quran_arabic.json",
+    "launcher_icon": "D:\\6th semester\\PDC\\lab-final\\assets_input\\quran_arabic_logo.png",
+    "splash_screen": "D:\\6th semester\\PDC\\lab-final\\assets_input\\quran_arabic_splash.png"
+}
